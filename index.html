@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>代谢图谱 · Mermaid Link</title>
+  </head>
+  <body>
+    <header>
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#096e66" />
+        <path
+          d="M10 23L17 10L26 22Z"
+          fill="none"
+          stroke="white"
+          stroke-width="2"
+        />
+        <g fill="#bdffee">
+          <circle cx="10" cy="23" r="4" />
+          <circle cx="17" cy="10" r="4" />
+          <circle cx="26" cy="22" r="4" />
+        </g>
+      </svg>
+      <strong>代谢图谱</strong>
+      <div class="modes" role="group" aria-label="阅读方式">
+        <button id="flow" aria-pressed="true">流程图</button>
+        <button id="read" aria-pressed="false">文档</button>
+      </div>
+      <select id="map" aria-label="代谢途径"></select>
+      <label><input type="checkbox" id="ids" />显示编号</label>
+      <button id="search" aria-label="搜索文档">搜索</button>
+    </header>
+    <dialog aria-label="搜索文档">
+      <div>
+        <div class="bar">
+          <input
+            type="search"
+            aria-label="搜索反应或节点"
+            placeholder="输入代谢物、酶名或 R 编号"
+          /><button aria-label="关闭搜索">×</button>
+        </div>
+        <section></section>
+      </div>
+    </dialog>
+    <main id="stage"></main>
+    <nav>
+      <button id="minus" aria-label="缩小">−</button
+      ><button id="reset" title="适应窗口">全图</button
+      ><button id="plus" aria-label="放大">＋</button>
+    </nav>
+    <footer>点击节点、箭头或酶名查看详情 · 滚轮缩放 · 拖动平移</footer>
+    <aside hidden>
+      <div class="bar">
+        <button id="back">返回</button><button id="origin">新标签页 ↗</button
+        ><button id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="library">
+        <button id="reactions">反应索引</button>
+        <button id="nodes">节点索引</button>
+      </div>
+      <article></article>
+    </aside>
+    <div id="tip" hidden></div>
+    <script type="module" src="./renderer/main.ts"></script>
+  </body>
+</html>

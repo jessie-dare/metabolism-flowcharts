@@ -1,0 +1,327 @@
+import { setupSearch } from "./search.ts";
+import mermaid from "mermaid";
+import MarkdownIt from "markdown-it";
+import panZoom from "svg-pan-zoom";
+import { parse } from "./parser.ts";
+import "./style.css";
+
+const diagrams = import.meta.glob<string>("../diagrams/*.mmd", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+declare const __CATALOG__: ReturnType<typeof import("./catalog.ts").catalog>;
+const { files, aliases } = __CATALOG__;
+const md = new MarkdownIt({ html: false });
+const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
+  document.querySelector<T>(selector)!;
+const stage = get("#stage"),
+  panel = get("aside"),
+  tip = get("#tip");
+const map = get<HTMLSelectElement>("#map"),
+  ids = get<HTMLInputElement>("#ids");
+const names = [
+  "三大物质代谢总览",
+  "糖酵解与糖异生",
+  "三羧酸循环与呼吸链",
+  "氨基酸的七大代谢入口",
+  "脂肪代谢",
+];
+Object.keys(diagrams)
+  .sort()
+  .forEach((path, i) =>
+    map.add(new Option("0" + (i + 1) + "　" + names[i], path)),
+  );
+map.selectedIndex = 2;
+mermaid.initialize({
+  startOnLoad: false,
+  securityLevel: "strict",
+  theme: "base",
+  themeVariables: {
+    fontFamily: "system-ui, sans-serif",
+    primaryColor: "#ffffff",
+    primaryTextColor: "#163642",
+    primaryBorderColor: "#73969c",
+    lineColor: "#58727a",
+    edgeLabelBackground: "#f7fafb",
+    clusterBkg: "#ffffff",
+    clusterBorder: "#cededf",
+  },
+});
+let view: ReturnType<typeof panZoom> | undefined;
+let selected: Element[] = [];
+function select(items: Element[] = []) {
+  selected.forEach((el) => el.classList.remove("selected"));
+  selected = items;
+  selected.forEach((el) => el.classList.add("selected"));
+}
+let reading = false;
+function mode(value: boolean) {
+  reading = value;
+  document.body.classList.toggle("reading", value);
+  get("#flow").setAttribute("aria-pressed", String(!value));
+  get("#read").setAttribute("aria-pressed", String(value));
+  tip.hidden = true;
+  if (value && panel.hidden) openDoc("edges/README.md");
+}
+get("#flow").onclick = () => {
+  if (reading) close();
+};
+get("#read").onclick = () => mode(true);
+get("#nodes").onclick = () => openDoc("nodes/README.md");
+get("#reactions").onclick = () => openDoc("edges/README.md");
+function close() {
+  mode(false);
+  historyStack.length = 0;
+  panel.hidden = true;
+  select();
+}
+const available = new Set([...Object.keys(files), ...Object.keys(aliases)]);
+const canonical = (path: string) => aliases[path] ?? path;
+const historyStack: string[] = [];
+function renderDoc(path: string) {
+  const body = document.createElement("article");
+  body.innerHTML = md.render(files[canonical(path)]);
+  for (const a of body.querySelectorAll("a")) {
+    const url = new URL(
+      a.getAttribute("href")!,
+      "https://local.invalid/" + canonical(path),
+    );
+    const target = decodeURIComponent(url.pathname.slice(1));
+    if (url.origin === "https://local.invalid" && available.has(target)) {
+      a.href = "#" + encodeURIComponent(canonical(target));
+      a.onclick = (e) => {
+        e.preventDefault();
+        if (e.ctrlKey || e.metaKey) tab(target);
+        else openDoc(target);
+      };
+    } else if (target === "README.md") {
+      const idx = Number(url.hash.match(/map-(\d+)/)?.[1] ?? 1) - 1;
+      a.href = "#";
+      a.onclick = (e) => {
+        e.preventDefault();
+        if (map.selectedIndex === idx) close();
+        else {
+          map.selectedIndex = idx;
+          draw();
+        }
+      };
+      a.dataset.map = String(idx);
+    } else {
+      a.target = "_blank";
+      a.rel = "noopener";
+    }
+  }
+  return body;
+}
+function tab(path: string) {
+  const body = renderDoc(path);
+  // Include related documents as local anchors in the standalone reading tab.
+  const pages = [
+    canonical(path),
+    ...Object.keys(files).filter((p) => p !== canonical(path)),
+  ];
+  const html = pages
+    .map((p, i) => {
+      const el = i ? renderDoc(p) : body;
+      el.id = p;
+      el.hidden = i > 0;
+      el.querySelectorAll("[data-map]").forEach((link) => {
+        if (link.closest("li")) link.replaceWith(link.textContent ?? "");
+        else {
+          if (link.previousSibling?.textContent?.trim() === "·")
+            link.previousSibling.remove();
+          link.remove();
+        }
+      });
+      return el.outerHTML;
+    })
+    .join("");
+  const blob = new Blob(
+    [
+      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>代谢图谱</title><style>body{margin:5vh auto;padding:16px;max-width:680px;font:17px/1.9 system-ui;color:#173740}a{color:#08766c}blockquote{margin:0;padding:4px 16px;background:#e9f7f4}</style>',
+      "<button disabled>返回</button>",
+      html,
+      `<script>
+        const back=document.querySelector('button'), stack=[];
+        let current=document.querySelector('article');
+        function show(next){
+          current.hidden=true;
+          current=next;
+          current.hidden=false;
+          back.disabled=!stack.length;
+          scrollTo(0,0);
+        }
+        back.onclick=()=>show(stack.pop());
+        document.addEventListener('click',e=>{
+          const a=e.target.closest('a');
+          const href=a?.getAttribute('href');
+          if(!href?.startsWith('#')) return;
+          e.preventDefault();
+          const next=document.getElementById(decodeURIComponent(href.slice(1)));
+          if(next){ stack.push(current);show(next) }
+        });
+      <` + "/script>",
+    ],
+    { type: "text/html" },
+  );
+  const url = URL.createObjectURL(blob);
+  window.open(url, "_blank", "noopener");
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+const groups = new Map<string, Element[]>();
+setupSearch(files, openDoc);
+function openDoc(path: string, record = true, group?: Element[]) {
+  select(group ?? groups.get(canonical(path)) ?? []);
+
+  if (record && historyStack.at(-1) !== path) historyStack.push(path);
+  get("article").replaceWith(renderDoc(path));
+  get<HTMLButtonElement>("#back").disabled = historyStack.length < 2;
+  get("#origin").onclick = () => tab(path);
+  get("#reactions").setAttribute(
+    "aria-pressed",
+    String(path === "edges/README.md"),
+  );
+  get("#nodes").setAttribute(
+    "aria-pressed",
+    String(path === "nodes/README.md"),
+  );
+  panel.hidden = false;
+  panel.scrollTop = 0;
+}
+get("#back").onclick = () => {
+  historyStack.pop();
+  openDoc(historyStack.at(-1)!, false);
+};
+let start = [0, 0];
+stage.onpointerdown = (e) => {
+  start = [e.clientX, e.clientY];
+};
+const dragged = (e: MouseEvent) =>
+  Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 5 && e.detail > 0;
+stage.onclick = (e) => {
+  if (!dragged(e) && !(e.target as Element).closest(".node,.linked")) close();
+};
+get("#close").onclick = close;
+document.onkeydown = (e) => {
+  if (e.key === "Escape" && !document.querySelector("dialog[open]")) close();
+};
+get("#plus").onclick = () => view?.zoomIn();
+get("#minus").onclick = () => view?.zoomOut();
+get("#reset").onclick = () => view?.fit().center();
+window.onresize = () => view?.resize().fit().center();
+
+async function draw() {
+  close();
+  tip.hidden = true;
+  map.disabled = ids.disabled = true;
+  view?.destroy();
+  view = undefined;
+  stage.textContent = "正在绘制…";
+  try {
+    const { code, links, edges, hints } = parse(
+      diagrams[map.value],
+      ids.checked,
+      available,
+    );
+    const { svg } = await mermaid.render("plot", code);
+    stage.innerHTML = svg;
+    const root = stage.querySelector("svg")!;
+    root.style.cssText = "width:100%;height:100%;display:block";
+    const node = (id: string) =>
+      root.querySelector('[id^="plot-flowchart-' + id + '-"].node');
+    groups.clear();
+    for (const [id, path] of links) {
+      const doc = files[canonical(path)];
+      if (!doc) throw Error("找不到文档 " + path);
+      const ends = edges.get(id);
+      const shape = ends
+        ? root.querySelector<SVGPathElement>('path[id="plot-' + id + '"]')
+        : node(id);
+      if (!shape) throw Error("找不到图元 " + id);
+      const group = [shape];
+      const targets = [shape];
+      if (ends) {
+        for (const end of ends) {
+          const n = node(end);
+          if (n) group.push(n);
+        }
+        const hit = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path",
+        );
+        hit.setAttribute("d", shape.getAttribute("d")!);
+        hit.classList.add("hit");
+        shape.after(hit);
+        targets.push(hit);
+        const label = root.querySelector(
+          'g.label[data-id="' + id + '"]',
+        )?.parentElement;
+        if (label) {
+          targets.push(label);
+          group.push(label);
+        }
+      }
+      groups.set(canonical(path), group);
+      const summary =
+        hints.get(id) ||
+        doc.match(/^>\s*(.+)/m)?.[1] ||
+        doc.split("\n")[0].slice(2);
+      function activate(e: MouseEvent | KeyboardEvent) {
+        tip.hidden = true;
+        if (e.ctrlKey || e.metaKey) tab(path);
+        else {
+          openDoc(path, true, group);
+        }
+      }
+      shape.setAttribute("tabindex", "0");
+      shape.setAttribute("role", "link");
+      shape.setAttribute("aria-label", doc.split("\n")[0].slice(2));
+      shape.addEventListener("keydown", (event) => {
+        const e = event as KeyboardEvent;
+        if (e.key === "Enter") activate(e);
+      });
+      for (const el of targets) {
+        el.classList.add("linked");
+        el.setAttribute("data-doc", path);
+        el.addEventListener("mouseenter", () => {
+          group.forEach((item) => item.classList.add("hot"));
+          tip.textContent = summary;
+          tip.hidden = false;
+        });
+        el.addEventListener("mousemove", (event) => {
+          const e = event as MouseEvent;
+          tip.style.left =
+            Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 10) + "px";
+          tip.style.top =
+            Math.min(e.clientY + 16, innerHeight - tip.offsetHeight - 10) +
+            "px";
+        });
+        el.addEventListener("mouseleave", () => {
+          group.forEach((item) => item.classList.remove("hot"));
+          tip.hidden = true;
+        });
+        el.addEventListener("click", (event) => {
+          event.stopPropagation();
+          const e = event as MouseEvent;
+          if (!dragged(e)) activate(e);
+        });
+      }
+    }
+    view = panZoom(root, {
+      maxZoom: 32,
+      minZoom: 0.3,
+      dblClickZoomEnabled: false,
+      zoomScaleSensitivity: 0.25,
+    });
+  } catch (e) {
+    stage.textContent = String(e);
+    console.error(e);
+  } finally {
+    map.disabled = ids.disabled = false;
+  }
+}
+map.onchange = ids.onchange = draw;
+draw().then(() => {
+  if (location.hash === "#markdown") mode(true);
+});

@@ -1,0 +1,385 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px system-ui,
+    sans-serif;
+  color: #173740;
+  background: #f8fbfc;
+}
+header,
+nav,
+.bar,
+label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  height: 72px;
+  background: white;
+  border-bottom: 1px solid #dce6eb;
+  padding: 0 24px;
+}
+strong {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  background: white;
+  padding: 8px 12px;
+}
+select {
+  margin-left: 18px;
+  border: 1px solid #d4e1e7;
+  font-weight: 550;
+}
+label {
+  margin-left: auto;
+  gap: 5px;
+  white-space: nowrap;
+}
+input {
+  accent-color: #096e66;
+  width: 17px;
+  height: 17px;
+}
+main {
+  height: calc(100dvh - 72px);
+  background: radial-gradient(#d8e4e9 0.8px, transparent 1px) 0 0/18px 18px;
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  overflow: hidden;
+}
+main:active {
+  cursor: grabbing;
+}
+#stage .linked {
+  cursor: pointer;
+}
+#stage .hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 16px;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+}
+#stage .flowchart-link:is(.hot, .selected, :focus),
+#stage .node:is(.hot, .selected) rect {
+  stroke: #008c80 !important;
+  stroke-width: 3px !important;
+  vector-effect: non-scaling-stroke;
+}
+#stage .edgeLabel:is(.hot, .selected) span {
+  color: #006758 !important;
+  background: #bbf7e7 !important;
+}
+nav,
+aside,
+#tip {
+  position: fixed;
+  border: 1px solid #dce6eb;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 6px 24px #16364014;
+}
+nav {
+  bottom: 20px;
+  left: 20px;
+  padding: 4px;
+  gap: 2px;
+}
+button:hover {
+  background: #e3f6f2;
+}
+nav button:not(#reset),
+#close {
+  font-size: 21px;
+}
+footer {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  font-size: 13px;
+  color: #536e77;
+  pointer-events: none;
+  background: #f8fbfce6;
+  padding: 6px;
+}
+aside {
+  right: 16px;
+  top: 88px;
+  max-height: calc(100dvh - 104px);
+  width: min(420px, 95vw);
+  overflow: auto;
+  padding: 0 24px 24px;
+  line-height: 1.8;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  background: white;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #e0ebee;
+}
+a {
+  color: #08766c;
+  text-underline-offset: 4px;
+}
+h1 {
+  font-size: 22px;
+}
+h2 {
+  font-size: 16px;
+  margin-top: 24px;
+}
+blockquote {
+  margin: 0;
+  background: #e9f7f4;
+  border-left: 3px solid #129782;
+  padding: 1px 14px;
+  color: #095e57;
+}
+ul {
+  padding-left: 20px;
+}
+#tip {
+  pointer-events: none;
+  background: #173740;
+  color: white;
+  padding: 10px 14px;
+  max-width: min(440px, 92vw);
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  header {
+    gap: 6px;
+    padding: 0 10px;
+  }
+  strong,
+  footer {
+    display: none;
+  }
+  select {
+    margin: 0;
+    min-width: 0;
+    font-size: 14px;
+    padding: 8px 4px;
+  }
+  label {
+    font-size: 13px;
+  }
+  aside {
+    top: auto;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    max-height: 48dvh;
+    border-radius: 14px 14px 0 0;
+  }
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+#search {
+  background: #096e66;
+  color: white;
+  white-space: nowrap;
+}
+dialog {
+  padding: 0;
+  color: inherit;
+  border: none;
+  border-radius: 16px;
+  width: min(520px, 94vw);
+}
+dialog::backdrop {
+  background: #12343e55;
+}
+dialog > div {
+  padding: 6px 18px 16px;
+}
+dialog input {
+  font: inherit;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 8px;
+  border: none;
+  outline-color: #096e66;
+}
+dialog section {
+  overflow: auto;
+  height: min(55dvh, 430px);
+  padding-top: 8px;
+}
+dialog section button {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  text-align: left;
+  width: 100%;
+  padding: 12px;
+}
+dialog small {
+  color: #096e66;
+  white-space: nowrap;
+}
+article h1 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 500px) {
+  header {
+    flex-wrap: wrap;
+    height: 98px;
+    align-content: center;
+    gap: 4px 10px;
+  }
+  header svg {
+    width: 26px;
+  }
+  header strong {
+    display: block;
+    font-size: 16px;
+  }
+  select {
+    order: 1;
+    width: 100%;
+  }
+  main {
+    height: calc(100dvh - 98px);
+  }
+  .bar {
+    gap: 3px;
+  }
+  .bar button {
+    padding: 6px;
+  }
+  aside {
+    padding: 0 15px 16px;
+  }
+}
+.modes,
+#library {
+  display: flex;
+  gap: 2px;
+  background: #edf4f4;
+  border-radius: 12px;
+  padding: 4px;
+}
+.modes button,
+#library button {
+  white-space: nowrap;
+  background: transparent;
+  color: #426164;
+  padding: 7px 12px;
+  font-size: 14px;
+}
+.modes button[aria-pressed="true"],
+#library button[aria-pressed="true"] {
+  background: white;
+  color: #08665d;
+  box-shadow: 0 1px 4px #164c4b22;
+  font-weight: 650;
+}
+#library {
+  margin: 4px 0 20px;
+  width: fit-content;
+}
+.reading nav,
+.reading footer,
+.reading header label,
+.reading select {
+  display: none;
+}
+.reading #search {
+  margin-left: auto;
+}
+.reading aside {
+  inset: 92px 0 20px 0;
+  margin: auto;
+  width: min(820px, 94vw);
+  max-height: none;
+  padding: 0 clamp(16px, 4vw, 56px) 40px;
+  font-size: 17px;
+}
+.reading main {
+  visibility: hidden;
+}
+.reading article h1 {
+  font-size: 26px;
+}
+.reading article h2 {
+  font-size: 19px;
+}
+.reading article li {
+  margin: 7px 0;
+}
+.reading article li a {
+  text-decoration: none;
+}
+.reading article li a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 900px) {
+  header strong {
+    display: none;
+  }
+  header {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  select {
+    min-width: 0;
+    margin: 0;
+  }
+  .modes button {
+    padding: 6px 8px;
+  }
+}
+@media (max-width: 630px) {
+  header {
+    height: 102px;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 4px;
+  }
+  header svg {
+    display: none;
+  }
+  header label,
+  header #search {
+    font-size: 13px;
+  }
+  select {
+    order: 1;
+    width: 100%;
+    padding: 7px;
+  }
+  main {
+    height: calc(100dvh - 102px);
+  }
+  .reading header {
+    height: 62px;
+  }
+  .reading aside {
+    inset: 70px 0 6px;
+    font-size: 16px;
+  }
+  .reading article h1 {
+    font-size: 22px;
+  }
+}
