@@ -1,0 +1,32 @@
+article p:has(> .structure) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 8px;
+}
+article .structure {
+  width: min(100%, 320px);
+  height: auto;
+  box-sizing: border-box;
+  border: 1px solid #dae7e6;
+  border-radius: 10px;
+  background: white;
+}
+article p:has(> .structure) + p:has(> em) {
+  color: #506971;
+  font-size: 0.87em;
+  line-height: 1.6;
+  margin-top: 0;
+}
+article p:has(> .structure) + p > em {
+  font-style: normal;
+}
+article {
+  container-type: inline-size;
+}
+@container (min-width: 660px) {
+  article p:has(> .structure:nth-child(3):last-child) .structure {
+    width: calc((100% - 16px) / 3);
+  }
+}

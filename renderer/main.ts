@@ -4,6 +4,8 @@ import MarkdownIt from "markdown-it";
 import panZoom from "svg-pan-zoom";
 import { parse } from "./parser.ts";
 import "./style.css";
+import structureStyle from "./structures.css?inline";
+import "./structures.css";
 
 const diagrams = import.meta.glob<string>("../diagrams/*.mmd", {
   query: "?raw",
@@ -13,6 +15,23 @@ const diagrams = import.meta.glob<string>("../diagrams/*.mmd", {
 declare const __CATALOG__: ReturnType<typeof import("./catalog.ts").catalog>;
 const { files, aliases } = __CATALOG__;
 const md = new MarkdownIt({ html: false });
+const structures = import.meta.glob<string>("../assets/structures/*.svg", {
+  query: "?inline",
+  import: "default",
+  eager: true,
+});
+const renderImage = md.renderer.rules.image!;
+md.renderer.rules.image = (tokens, index, options, env, self) => {
+  const token = tokens[index];
+  const src = token.attrGet("src") ?? "";
+  if (Object.hasOwn(structures, src)) {
+    token.attrSet("src", structures[src]);
+    token.attrSet("class", "structure");
+    token.attrSet("width", "320");
+    token.attrSet("height", "186");
+  }
+  return renderImage(tokens, index, options, env, self);
+};
 const get = <T extends HTMLElement = HTMLElement>(selector: string) =>
   document.querySelector<T>(selector)!;
 const stage = get("#stage"),
@@ -140,6 +159,7 @@ function tab(path: string) {
   const blob = new Blob(
     [
       '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>代谢图谱</title><style>body{margin:5vh auto;padding:16px;max-width:680px;font:17px/1.9 system-ui;color:#173740}a{color:#08766c}blockquote{margin:0;padding:4px 16px;background:#e9f7f4}</style>',
+      "<style>" + structureStyle + "</style>",
       "<button disabled>返回</button>",
       html,
       `<script>

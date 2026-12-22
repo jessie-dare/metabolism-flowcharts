@@ -1,5 +1,9 @@
 # CO₂
 
+## 结构示意
+
+![CO₂结构示意图](../assets/structures/co2.svg)
+
 ## 相关反应与途径
 
 - [R17 · 丙酮酸氧化脱羧](../edges/丙酮酸--乙酰CoA.md)

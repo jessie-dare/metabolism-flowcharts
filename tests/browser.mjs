@@ -34,6 +34,10 @@ try {
   const before = await camera();
   await label.click();
   assert.match(await page.innerText("article"), /第 83 页/);
+  const figures = page.locator("article img.structure");
+  assert.equal(await figures.count(), 3);
+  await figures.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+  assert.ok(await figures.evaluateAll(images => images.every(img => img.src.startsWith("data:image/svg+xml") && img.width <= img.parentElement.clientWidth)));
   assert.equal(await camera(), before);
   await page.mouse.click(35, 150);
   assert.equal(await page.locator("aside").isVisible(), false);
@@ -68,6 +72,7 @@ try {
   await page.click("#origin");
   const tab = await popup;
   assert.match(await tab.innerText("article:visible h1"), /R21/);
+  await tab.locator("article:visible img.structure").first().evaluate(img => img.decode());
   await tab.locator("article:visible a").first().click();
   assert.equal(await tab.innerText("article:visible h1"), "反应索引");
   await tab.close();
@@ -103,6 +108,8 @@ try {
   await page.fill("dialog input", "R20");
   await page.press("dialog input", "Enter");
   assert.match(await page.innerText("article h1"), /R20/);
+  await figures.evaluateAll(images => Promise.all(images.map(img => img.decode())));
+  assert.ok(await figures.evaluateAll(images => images.every(img => img.width <= img.parentElement.clientWidth)));
   assert.ok(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

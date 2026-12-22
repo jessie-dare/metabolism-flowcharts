@@ -8,6 +8,14 @@
 
 氨基酸图合并了两步。琥珀酰CoA 合成酶催化底物水平磷酸化，随后琥珀酸脱氢酶把电子传向泛醌。
 
+## 结构示意
+
+![琥珀酰CoA结构示意图](../assets/structures/sucCoA.svg)
+![琥珀酸结构示意图](../assets/structures/suc.svg)
+![延胡索酸结构示意图](../assets/structures/fum.svg)
+
+*图示主要连接关系，省略部分立体信息与电荷。*
+
 ## 对应连线
 
 - [氨基酸的七大代谢入口](../README.md#map-4) · 琥珀酰CoA 4C → 延胡索酸 4C

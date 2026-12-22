@@ -8,6 +8,13 @@
 
 烯脂酰CoA 水合酶使双键加水，在 β 碳引入羟基，为再次脱氢做准备。
 
+## 结构示意
+
+![烯脂酰CoA结构示意图](../assets/structures/en.svg)
+![β-羟脂酰CoA结构示意图](../assets/structures/hy.svg)
+
+*R 或带编号的 R 表示烃链，各图链长可不同。图示主要连接关系，省略部分立体信息与电荷。*
+
 ## 对应连线
 
 - [脂肪代谢](../README.md#map-5) · 烯脂酰CoA nC → β-羟脂酰CoA nC

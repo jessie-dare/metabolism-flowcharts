@@ -8,6 +8,14 @@
 
 琥珀酰CoA 合成酶利用硫酯键断裂释放的能量合成 GTP。图中采用 GDP 型反应。
 
+## 结构示意
+
+![琥珀酰CoA结构示意图](../assets/structures/sucCoA.svg)
+![琥珀酸结构示意图](../assets/structures/suc.svg)
+![GTP结构示意图](../assets/structures/gtp.svg)
+
+*图示主要连接关系，省略部分立体信息与电荷。*
+
 ## 对应连线
 
 - [三大物质代谢总览](../README.md#map-1) · 琥珀酰CoA 4C → 琥珀酸 4C

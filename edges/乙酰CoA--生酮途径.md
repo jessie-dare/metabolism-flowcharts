@@ -8,6 +8,15 @@
 
 肝线粒体经乙酰乙酰CoA 和 HMG-CoA 形成乙酰乙酸。还原生成 β-羟丁酸，脱羧则生成丙酮和 CO₂。乙酰乙酸本身也属于酮体。
 
+## 结构示意
+
+![乙酰CoA结构示意图](../assets/structures/ac.svg)
+![乙酰乙酸结构示意图](../assets/structures/aa.svg)
+![β-羟丁酸结构示意图](../assets/structures/bhb.svg)
+![丙酮结构示意图](../assets/structures/ace.svg)
+
+*图示主要连接关系，省略部分立体信息与电荷。*
+
 ## 对应连线
 
 - [氨基酸的七大代谢入口](../README.md#map-4) · 乙酰CoA 2C → 生酮途径

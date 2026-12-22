@@ -8,6 +8,16 @@
 
 乙酰乙酸和乙酰乙酰CoA 是不同的四碳物质。亮氨酸可形成乙酰乙酸，赖氨酸可经氨基己二酸途径形成乙酰乙酰CoA。课件也将色氨酸列入生酮组。
 
+## 结构示意
+
+![苯丙氨酸结构示意图](../assets/structures/phe.svg)
+![酪氨酸结构示意图](../assets/structures/tyr.svg)
+![乙酰乙酸结构示意图](../assets/structures/aa.svg)
+![延胡索酸结构示意图](../assets/structures/fum.svg)
+![CO₂结构示意图](../assets/structures/co2.svg)
+
+*图示主要连接关系，省略部分立体信息与电荷。*
+
 ## 对应连线
 
 - [三大物质代谢总览](../README.md#map-1) · 赖氨酸 6C 等 → 乙酰乙酰CoA 4C

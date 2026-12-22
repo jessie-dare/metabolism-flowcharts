@@ -92,3 +92,15 @@ test("拒绝断链、循环和目录逃逸，支持 Git 将软链接检出为文
     rmSync(dir, { recursive: true });
   }
 });
+
+test("每篇反应和节点正文均有可访问的结构图", () => {
+  const docs = Object.entries(files).filter(([p]) => !p.endsWith("/README.md"));
+  assert.equal(docs.length, 137);
+  for (const [path, source] of docs) {
+    const figures = [...source.matchAll(/!\[([^\]]+)\]\(\.\.\/(assets\/structures\/[\w-]+\.svg)\)/g)];
+    assert.ok(figures.length, path);
+    for (const [, alt, asset] of figures) {
+      assert.match(readFileSync(asset, "utf8"), /<svg /, alt);
+    }
+  }
+});

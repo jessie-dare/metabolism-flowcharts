@@ -23,6 +23,10 @@
 
 > 柠檬酸 6C ⇌ 顺乌头酸 6C ⇌ 异柠檬酸 6C
 
+![柠檬酸](assets/structures/cit.svg)
+![顺乌头酸](assets/structures/acon.svg)
+![异柠檬酸](assets/structures/iso.svg)
+
 顺乌头酸酶先脱水再加水，改变羟基所在位置。这一步保留全部六个碳。到 [R22 · 异柠檬酸氧化脱羧](edges/异柠檬酸--α-酮戊二酸.md) 才释放 CO₂。
 
 [上一步 · 柠檬酸合成](edges/乙酰CoA--柠檬酸.md)　·　[查看柠檬酸相关反应](nodes/柠檬酸.md)　·　[在图中查看](#map-3)

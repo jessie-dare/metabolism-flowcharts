@@ -29,3 +29,9 @@ npm run snapshot
 4. 链接优先级从高到低为显式指令、按名称推断、旧 R 编号。指令使用以仓库根目录为基准的路径。文件须位于 edges、nodes、reactions 或 metabolites 目录的第一层。请参阅[设计记录和示例](DESIGN.md)。
 
 GitHub 的原生预览只显示标准图和下方的说明链接。交互版依赖 Mermaid 生成的 SVG 属性，升级 Mermaid 后请重新运行测试。
+
+## 结构图的维护
+
+反应页按反应式中的主要分子排列，途径页展示代表性分子。图中省略部分立体构型与电荷，不能用来判断生理 pH 下的质子化状态。课件页码对应反应说明，结构图由 RDKit 根据手工整理的 SMILES 绘制。
+
+在仓库根目录运行 `python -m pip install rdkit` 和 `python scripts/structures.py` 即可更新 SVG 与正文中的「结构示意」小节。手工说明请放在小节之外。运行 `npm run build && npm test && npm run snapshot` 将图片打包进离线阅读器。
