@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="186" viewBox="0 0 320 186" font-family="sans-serif">
+<title>呼吸链泵出质子，ATP 合酶介导回流</title>
+<rect width="320" height="186" fill="white"/>
+<text x="12" y="23" fill="#08665f" font-size="14" text-anchor="start">膜间隙</text>
+<text x="12" y="144" fill="#08665f" font-size="14" text-anchor="start">基质</text>
+<rect x="8" y="65" width="304" height="36" rx="6" fill="#dcefed"/>
+<text x="30" y="88" fill="#08665f" font-size="14" text-anchor="middle">内膜</text>
+<rect x="62" y="57" width="46" height="52" rx="8" fill="#215365"/>
+<text x="76" y="89" fill="white" font-size="15" text-anchor="middle">I</text>
+<path d="M94 124 L94 42" stroke="#cf6a30" stroke-width="3"/>
+<path d="M88 45 l6 -10 6 10Z" fill="#cf6a30"/>
+<rect x="122" y="57" width="46" height="52" rx="8" fill="#215365"/>
+<text x="136" y="89" fill="white" font-size="15" text-anchor="middle">III</text>
+<path d="M154 124 L154 42" stroke="#cf6a30" stroke-width="3"/>
+<path d="M148 45 l6 -10 6 10Z" fill="#cf6a30"/>
+<rect x="182" y="57" width="46" height="52" rx="8" fill="#215365"/>
+<text x="196" y="89" fill="white" font-size="15" text-anchor="middle">IV</text>
+<path d="M214 124 L214 42" stroke="#cf6a30" stroke-width="3"/>
+<path d="M208 45 l6 -10 6 10Z" fill="#cf6a30"/>
+<text x="85" y="23" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="123" y="23" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="161" y="23" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="199" y="23" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="237" y="23" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="275" y="23" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="270" y="88" fill="#08665f" font-size="12" text-anchor="middle">ATP 合酶</text>
+<path d="M270 35 L270 70" stroke="#08665f" stroke-width="3"/>
+<path d="M270 94 L270 118" stroke="#08665f" stroke-width="3"/>
+<path d="M264 115 l6 10 6 -10Z" fill="#08665f"/>
+<text x="270" y="144" fill="#b12d24" font-size="15" text-anchor="middle">H⁺</text>
+<text x="160" y="172" fill="#08665f" font-size="16" text-anchor="middle">呼吸链泵出质子，ATP 合酶介导回流</text>
+</svg>

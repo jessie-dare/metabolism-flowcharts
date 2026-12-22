@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="186" viewBox="0 0 320 186" font-family="sans-serif">
+<title>α-D-葡萄糖</title>
+<rect width="320" height="186" fill="white"/>
+<path d="M236 78 L200 106" stroke="#163544" stroke-width="2"/>
+<path d="M200 106 L118 106" stroke="#163544" stroke-width="4"/>
+<path d="M118 106 L82 78" stroke="#163544" stroke-width="2"/>
+<path d="M82 78 L118 50" stroke="#163544" stroke-width="2"/>
+<path d="M118 50 L200 50" stroke="#163544" stroke-width="2"/>
+<path d="M200 50 L236 78" stroke="#163544" stroke-width="2"/>
+<circle cx="200" cy="50" r="10" fill="white"/>
+<text x="200" y="56" fill="#b12d24" font-size="18" text-anchor="middle">O</text>
+<path d="M236 78 L236 98" stroke="#163544" stroke-width="2"/>
+<text x="230" y="113" fill="#b12d24" font-size="15" text-anchor="start">OH</text>
+<path d="M200 106 L200 126" stroke="#163544" stroke-width="2"/>
+<text x="194" y="141" fill="#b12d24" font-size="15" text-anchor="start">OH</text>
+<path d="M118 106 L118 86" stroke="#163544" stroke-width="2"/>
+<text x="112" y="81" fill="#b12d24" font-size="15" text-anchor="start">OH</text>
+<path d="M82 78 L82 98" stroke="#163544" stroke-width="2"/>
+<text x="76" y="113" fill="#b12d24" font-size="15" text-anchor="start">OH</text>
+<path d="M118 50 L118 30" stroke="#163544" stroke-width="2"/>
+<text x="113" y="25" fill="#b12d24" font-size="15" text-anchor="start">CH₂OH</text>
+<text x="160" y="172" fill="#08665f" font-size="16" text-anchor="middle">α-D-葡萄糖</text>
+</svg>

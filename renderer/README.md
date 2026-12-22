@@ -32,6 +32,6 @@ GitHub 的原生预览只显示标准图和下方的说明链接。交互版依�
 
 ## 结构图的维护
 
-反应页按反应式中的主要分子排列，途径页展示代表性分子。图中省略部分立体构型与电荷，不能用来判断生理 pH 下的质子化状态。课件页码对应反应说明，结构图由 RDKit 根据手工整理的 SMILES 绘制。
+反应页按反应式中的主要分子排列，途径页展示代表性分子。图中省略部分立体构型与电荷，不能用来判断生理 pH 下的质子化状态。课件页码对应反应说明，键线式由 RDKit 根据手工整理的 SMILES 绘制。糖环和质子转运示意图由 `scripts/course_figures.py` 绘制。节点页末的课件索引汇总相关反应的出处，页码按 PDF 阅读器从 1 开始计数。
 
-在仓库根目录运行 `python -m pip install rdkit` 和 `python scripts/structures.py` 即可更新 SVG 与正文中的「结构示意」小节。手工说明请放在小节之外。运行 `npm run build && npm test && npm run snapshot` 将图片打包进离线阅读器。
+在仓库根目录运行 `python -m pip install rdkit` 和 `python scripts/structures.py` 即可更新 SVG 与正文中的「结构示意」小节。请把手工说明放在生成的结构小节和页末课件索引之外。运行 `npm run build && npm test && npm run snapshot` 将图片打包进离线阅读器。

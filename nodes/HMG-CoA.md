@@ -10,3 +10,7 @@
 
 - [R43 · HMG-CoA 合成](../edges/乙酰乙酰CoA--HMG-CoA.md)
 - [R44 · HMG-CoA 裂解](../edges/HMG-CoA--乙酰乙酸.md)
+
+## 课件索引
+
+- 《7 脂质代谢》第 90–92 页

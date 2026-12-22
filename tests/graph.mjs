@@ -104,3 +104,16 @@ test("每篇反应和节点正文均有可访问的结构图", () => {
     }
   }
 });
+
+test("反应和节点都标有课件页码，糖环与开链图按反应切换", () => {
+  for (const [path, source] of Object.entries(files)) {
+    if (path.endsWith("/README.md")) continue;
+    assert.match(source, /^- 《.+》第 [0-9、–]+ 页/m, path);
+    assert.equal(source.match(/^## 结构示意$/gm)?.length, 1, path);
+  }
+  const reaction = (id) => files[resolve("reactions/" + id + ".md")];
+  assert.match(reaction("R04"), /fbp-ring\.svg/);
+  assert.match(reaction("R06"), /fbp\.svg/);
+  assert.match(reaction("R51"), /mm\.svg[\s\S]*mml\.svg/);
+  assert.match(reaction("R57"), /gradient\.svg/);
+});
