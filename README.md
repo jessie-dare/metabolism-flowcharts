@@ -9,9 +9,9 @@
 | 沿箭头追踪底物、产物与碳数变化。 | 按代谢物或反应查阅反应式、碳收支和课件页码。 |
 | [浏览五张图](#flowcharts)　·　[三羧酸循环](#map-3) | [反应索引](edges/README.md)　·　[节点索引](nodes/README.md) |
 
-[下载交互版 HTML](https://github.com/jessie-dare/metabolism-flowcharts/raw/refs/heads/main/docs/index.html) · [阅读器使用说明](renderer/README.md) · [文件命名规则](renderer/DESIGN.md)
+**[在线打开流程图](https://jessie-dare.github.io/metabolism-flowcharts/)**　·　**[在线阅读 Markdown](https://jessie-dare.github.io/metabolism-flowcharts/#markdown)**　·　[下载离线版 HTML](https://github.com/jessie-dare/metabolism-flowcharts/raw/refs/heads/main/docs/index.html) · [阅读器使用说明](renderer/README.md) · [文件命名规则](renderer/DESIGN.md)
 
-下载后用浏览器打开，点击箭头或酶名即可在右侧阅读反应，切换到「文档」可独立阅读。GitHub 内可直接浏览下方流程图，通过图下的 R 编号进入说明。
+在线版与离线版均可点击箭头或酶名，在右侧阅读反应。切换到「文档」可独立阅读。GitHub 内可直接浏览下方流程图，通过图下的 R 编号进入说明。
 
 ![交互版实测画面：左侧选中顺乌头酸酶连线，右侧打开 R21 柠檬酸异构化](assets/atlas.png)
 
