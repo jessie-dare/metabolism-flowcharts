@@ -1,89 +1,95 @@
 # 糖、脂肪与氨基酸代谢
 
-五张 Mermaid 流程图以丙酮酸、乙酰 CoA 和草酰乙酸为线索，串联主要代谢途径。图中省略了部分中间反应和跨膜运输步骤。双向箭头旁的能量变化按分解方向标注。
+箭头上的 **R 编号** 对应图下方的反应说明。相同编号表示同一反应或同一组反应。可在本页搜索编号，或从[全部反应](reactions/README.md)按名称查找。
 
-1. [三大物质代谢总览](diagrams/01-overview.mmd)
-2. [糖酵解与糖异生](diagrams/02-glycolysis-gluconeogenesis.mmd)
-3. [三羧酸循环与呼吸链](diagrams/03-tca-respiration.mmd)
-4. [氨基酸的七大代谢入口](diagrams/04-amino-acids.mmd)
-5. [脂肪代谢](diagrams/05-lipids.mmd)
+1. [三大物质代谢总览](#map-1) · [源码](diagrams/01-overview.mmd)
+2. [糖酵解与糖异生](#map-2) · [源码](diagrams/02-glycolysis-gluconeogenesis.mmd)
+3. [三羧酸循环与呼吸链](#map-3) · [源码](diagrams/03-tca-respiration.mmd)
+4. [氨基酸的七大代谢入口](#map-4) · [源码](diagrams/04-amino-acids.mmd)
+5. [脂肪代谢](#map-5) · [源码](diagrams/05-lipids.mmd)
+
+**碳数**按参与代谢的碳骨架标注。乙酰CoA 2C 只计乙酰基。脂肪酸的 n 表示当轮链长，甘油三酯的 Σn 表示三条脂酰链的总碳数，糖原的 m 表示葡萄糖残基数。ATP、NADH 等能量或电子载体不计入碳流。
+
+图中部分箭头合并了多步反应。虚线还可表示还原力或伴随产物。反应页侧重碳收支，省略部分质子、水和辅助底物。Pi 表示无机磷酸，PPi 表示焦磷酸。
+
+<a id="map-1"></a>
 
 ## 三大物质代谢总览
 
-红色节点标出三个代谢枢纽。 [查看源码](diagrams/01-overview.mmd)
+[Mermaid 源码](diagrams/01-overview.mmd) · [反应说明](#list-1)
 
 ```mermaid
 flowchart TD
     subgraph S1["糖代谢"]
-        A[葡萄糖] -->|己糖激酶 消耗ATP| B[葡萄糖-6-磷酸]
-        B -->|葡萄糖-6-磷酸酶| A
-        B <--> C[果糖-6-磷酸]
-        C -->|PFK-1 消耗ATP| D[果糖-1,6-二磷酸]
-        D -->|果糖-1,6-二磷酸酶| C
-        D <--> E[磷酸二羟丙酮]
-        D <--> F[甘油醛-3-磷酸]
-        E <--> F
-        F <-->|产生NADH| H[1,3-二磷酸甘油酸]
-        H <-->|产生ATP| I[3-磷酸甘油酸]
-        I <--> J[2-磷酸甘油酸]
-        J <--> K[磷酸烯醇式丙酮酸 PEP]
-        K -->|丙酮酸激酶 产生ATP| L[丙酮酸]
-        L <-->|乳酸脱氢酶| M[乳酸]
-        B <--> N[葡萄糖-1-磷酸]
-        N <-->|糖原合成与分解| O[糖原]
-        B --> PP[磷酸戊糖途径]
-        PP --> NADPH[NADPH]
-        PP --> R5P[核糖-5-磷酸]
+        A["葡萄糖 6C"] -->|R01 己糖激酶 消耗ATP| B["葡萄糖-6-磷酸 6C"]
+        B -->|R02 葡萄糖-6-磷酸酶| A
+        B <-->|R03| C["果糖-6-磷酸 6C"]
+        C -->|R04 PFK-1 消耗ATP| D["果糖-1,6-二磷酸 6C"]
+        D -->|R05 果糖-1,6-二磷酸酶| C
+        D <-->|R06| E["磷酸二羟丙酮 3C"]
+        D <-->|R06| F["甘油醛-3-磷酸 3C"]
+        E <-->|R07| F
+        F <-->|R08 产生NADH| H["1,3-二磷酸甘油酸 3C"]
+        H <-->|R09 产生ATP| I["3-磷酸甘油酸 3C"]
+        I <-->|R10| J["2-磷酸甘油酸 3C"]
+        J <-->|R11| K["磷酸烯醇式丙酮酸 PEP 3C"]
+        K -->|R12 丙酮酸激酶 产生ATP| L["丙酮酸 3C"]
+        L <-->|R13 乳酸脱氢酶| M["乳酸 3C"]
+        B <-->|R14| N["葡萄糖-1-磷酸 6C"]
+        N <-->|R15 糖原合成与分解| O["糖原 6mC"]
+        B -->|R16| PP["磷酸戊糖途径"]
+        PP -->|R16| NADPH["NADPH"]
+        PP -->|R16| R5P["核糖-5-磷酸 5C"]
     end
 
     subgraph S2["代谢枢纽"]
-        L -->|丙酮酸脱氢酶复合体| P[乙酰CoA]
-        L -->|丙酮酸羧化酶 消耗ATP| Q[草酰乙酸]
-        Q -->|PEP羧激酶 消耗GTP| K
+        L -->|R17 丙酮酸脱氢酶复合体| P["乙酰CoA 2C"]
+        L -->|R18 丙酮酸羧化酶 消耗ATP| Q["草酰乙酸 4C"]
+        Q -->|R19 PEP羧激酶 消耗GTP| K
     end
 
     subgraph S3["三羧酸循环 TCA"]
-        P -->|提供2C| R[柠檬酸 6C]
-        Q -->|提供4C| R
-        R <--> T[异柠檬酸 6C]
-        T -->|NADH + CO₂| U[α-酮戊二酸 5C]
-        U -->|NADH + CO₂| V[琥珀酰CoA 4C]
-        V -->|GTP| W[琥珀酸 4C]
-        W -->|FADH₂| X[延胡索酸 4C]
-        X <--> Y[苹果酸 4C]
-        Y <-->|NADH| Q
+        P -->|R20 提供2C| R["柠檬酸 6C"]
+        Q -->|R20 提供4C| R
+        R <-->|R21| T["异柠檬酸 6C"]
+        T -->|R22 NADH + CO₂| U["α-酮戊二酸 5C"]
+        U -->|R23 NADH + CO₂| V["琥珀酰CoA 4C"]
+        V -->|R24 GTP| W["琥珀酸 4C"]
+        W -->|R25 FADH₂| X["延胡索酸 4C"]
+        X <-->|R26| Y["苹果酸 4C"]
+        Y <-->|R27 NADH| Q
     end
 
     subgraph S4["脂肪代谢"]
-        E <--> FA[甘油-3-磷酸]
-        GL[甘油] --> FA
-        FA --> TG[甘油三酯]
-        FC[脂酰CoA] --> TG
-        TG -->|脂解| GL
-        TG -->|脂解| FF[脂肪酸]
-        FF -->|活化| FC
-        FC -->|β-氧化| P
-        P -->|转运后羧化| MC[丙二酰CoA]
-        MC -->|脂肪酸合酶| FF
-        NADPH -.->|提供还原力| FF
+        E <-->|R28| FA["甘油-3-磷酸 3C"]
+        GL["甘油 3C"] -->|R29| FA
+        FA -->|R30| TG["甘油三酯 3C + ΣnC"]
+        FC["脂酰CoA nC"] -->|R30| TG
+        TG -->|R31 脂解| GL
+        TG -->|R31 脂解| FF["脂肪酸 nC"]
+        FF -->|R32 活化| FC
+        FC -->|R38 β-氧化| P
+        P -->|R40 转运后羧化| MC["丙二酰CoA 3C"]
+        MC -->|R41 脂肪酸合酶| FF
+        NADPH -.->|R41 提供还原力| FF
     end
 
     subgraph S5["酮体代谢"]
-        P --> AC[乙酰乙酰CoA]
-        AC --> HM[HMG-CoA]
-        HM --> AA[乙酰乙酸]
-        AA <--> HB[β-羟丁酸]
-        AA --> AT[丙酮]
+        P -->|R42| AC["乙酰乙酰CoA 4C"]
+        AC -->|R43| HM["HMG-CoA 6C"]
+        HM -->|R44| AA["乙酰乙酸 4C"]
+        AA <-->|R45| HB["β-羟丁酸 4C"]
+        AA -->|R46| AT["丙酮 3C"]
     end
 
     subgraph S6["氨基酸代谢"]
-        A1[丙氨酸等] --> L
-        A2[天冬氨酸等] --> Q
-        A3[谷氨酸等] --> U
-        A4[缬氨酸等] --> V
-        A5[苯丙氨酸等] --> X
-        A6[亮氨酸等] --> P
-        A7[赖氨酸等] --> AC
+        A1["丙氨酸 3C 等"] -->|R47| L
+        A2["天冬氨酸 4C 等"] -->|R53| Q
+        A3["谷氨酸 5C 等"] -->|R50| U
+        A4["缬氨酸 5C 等"] -->|R51| V
+        A5["苯丙氨酸 9C 等"] -->|R52| X
+        A6["亮氨酸 6C 等"] -->|R48| P
+        A7["赖氨酸 6C 等"] -->|R49| AC
     end
 
     classDef sugar fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
@@ -101,40 +107,94 @@ flowchart TD
     class AC,HM,AA,HB,AT ketone
 ```
 
+<a id="list-1"></a>
+
+| 反应说明 | 图中连线 |
+| --- | --- |
+| [R01 葡萄糖磷酸化](reactions/R01.md) | 葡萄糖 6C → 葡萄糖-6-磷酸 6C |
+| [R02 葡萄糖-6-磷酸水解](reactions/R02.md) | 葡萄糖-6-磷酸 6C → 葡萄糖 6C |
+| [R03 磷酸己糖异构化](reactions/R03.md) | 葡萄糖-6-磷酸 6C ⇌ 果糖-6-磷酸 6C |
+| [R04 果糖-6-磷酸磷酸化](reactions/R04.md) | 果糖-6-磷酸 6C → 果糖-1,6-二磷酸 6C |
+| [R05 果糖-1,6-二磷酸水解](reactions/R05.md) | 果糖-1,6-二磷酸 6C → 果糖-6-磷酸 6C |
+| [R06 六碳糖裂解](reactions/R06.md) | 果糖-1,6-二磷酸 6C ⇌ 磷酸二羟丙酮 3C<br>果糖-1,6-二磷酸 6C ⇌ 甘油醛-3-磷酸 3C |
+| [R07 磷酸丙糖异构化](reactions/R07.md) | 磷酸二羟丙酮 3C ⇌ 甘油醛-3-磷酸 3C |
+| [R08 甘油醛-3-磷酸氧化](reactions/R08.md) | 甘油醛-3-磷酸 3C ⇌ 1,3-二磷酸甘油酸 3C |
+| [R09 糖酵解首次合成 ATP](reactions/R09.md) | 1,3-二磷酸甘油酸 3C ⇌ 3-磷酸甘油酸 3C |
+| [R10 磷酸甘油酸变位](reactions/R10.md) | 3-磷酸甘油酸 3C ⇌ 2-磷酸甘油酸 3C |
+| [R11 烯醇化酶脱水](reactions/R11.md) | 2-磷酸甘油酸 3C ⇌ 磷酸烯醇式丙酮酸 PEP 3C |
+| [R12 丙酮酸激酶反应](reactions/R12.md) | 磷酸烯醇式丙酮酸 PEP 3C → 丙酮酸 3C |
+| [R13 乳酸生成](reactions/R13.md) | 丙酮酸 3C ⇌ 乳酸 3C |
+| [R14 磷酸葡萄糖变位](reactions/R14.md) | 葡萄糖-6-磷酸 6C ⇌ 葡萄糖-1-磷酸 6C |
+| [R15 糖原合成与分解](reactions/R15.md) | 葡萄糖-1-磷酸 6C ⇌ 糖原 6mC |
+| [R16 磷酸戊糖途径](reactions/R16.md) | 葡萄糖-6-磷酸 6C → 磷酸戊糖途径<br>磷酸戊糖途径 → NADPH<br>磷酸戊糖途径 → 核糖-5-磷酸 5C |
+| [R17 丙酮酸氧化脱羧](reactions/R17.md) | 丙酮酸 3C → 乙酰CoA 2C |
+| [R18 丙酮酸羧化](reactions/R18.md) | 丙酮酸 3C → 草酰乙酸 4C |
+| [R19 草酰乙酸生成 PEP](reactions/R19.md) | 草酰乙酸 4C → 磷酸烯醇式丙酮酸 PEP 3C |
+| [R20 柠檬酸合成](reactions/R20.md) | 乙酰CoA 2C → 柠檬酸 6C<br>草酰乙酸 4C → 柠檬酸 6C |
+| [R21 柠檬酸异构化](reactions/R21.md) | 柠檬酸 6C ⇌ 异柠檬酸 6C |
+| [R22 异柠檬酸氧化脱羧](reactions/R22.md) | 异柠檬酸 6C → α-酮戊二酸 5C |
+| [R23 α-酮戊二酸氧化脱羧](reactions/R23.md) | α-酮戊二酸 5C → 琥珀酰CoA 4C |
+| [R24 琥珀酰CoA 的底物水平磷酸化](reactions/R24.md) | 琥珀酰CoA 4C → 琥珀酸 4C |
+| [R25 琥珀酸脱氢](reactions/R25.md) | 琥珀酸 4C → 延胡索酸 4C |
+| [R26 延胡索酸水合](reactions/R26.md) | 延胡索酸 4C ⇌ 苹果酸 4C |
+| [R27 苹果酸脱氢](reactions/R27.md) | 苹果酸 4C ⇌ 草酰乙酸 4C |
+| [R28 甘油-3-磷酸与糖代谢](reactions/R28.md) | 磷酸二羟丙酮 3C ⇌ 甘油-3-磷酸 3C |
+| [R29 甘油磷酸化](reactions/R29.md) | 甘油 3C → 甘油-3-磷酸 3C |
+| [R30 甘油三酯合成](reactions/R30.md) | 甘油-3-磷酸 3C → 甘油三酯 3C + ΣnC<br>脂酰CoA nC → 甘油三酯 3C + ΣnC |
+| [R31 甘油三酯水解](reactions/R31.md) | 甘油三酯 3C + ΣnC → 甘油 3C<br>甘油三酯 3C + ΣnC → 脂肪酸 nC |
+| [R32 脂肪酸活化](reactions/R32.md) | 脂肪酸 nC → 脂酰CoA nC |
+| [R38 脂肪酸 β-氧化总览](reactions/R38.md) | 脂酰CoA nC → 乙酰CoA 2C |
+| [R40 丙二酰CoA 合成](reactions/R40.md) | 乙酰CoA 2C → 丙二酰CoA 3C |
+| [R41 软脂酸合成](reactions/R41.md) | 丙二酰CoA 3C → 脂肪酸 nC<br>NADPH → 脂肪酸 nC |
+| [R42 乙酰乙酰CoA 形成](reactions/R42.md) | 乙酰CoA 2C → 乙酰乙酰CoA 4C |
+| [R43 HMG-CoA 合成](reactions/R43.md) | 乙酰乙酰CoA 4C → HMG-CoA 6C |
+| [R44 HMG-CoA 裂解](reactions/R44.md) | HMG-CoA 6C → 乙酰乙酸 4C |
+| [R45 β-羟丁酸生成](reactions/R45.md) | 乙酰乙酸 4C ⇌ β-羟丁酸 4C |
+| [R46 丙酮生成](reactions/R46.md) | 乙酰乙酸 4C → 丙酮 3C |
+| [R47 氨基酸进入丙酮酸](reactions/R47.md) | 丙氨酸 3C 等 → 丙酮酸 3C |
+| [R53 氨基酸进入草酰乙酸](reactions/R53.md) | 天冬氨酸 4C 等 → 草酰乙酸 4C |
+| [R50 氨基酸进入 α-酮戊二酸](reactions/R50.md) | 谷氨酸 5C 等 → α-酮戊二酸 5C |
+| [R51 氨基酸进入琥珀酰CoA](reactions/R51.md) | 缬氨酸 5C 等 → 琥珀酰CoA 4C |
+| [R52 氨基酸进入延胡索酸](reactions/R52.md) | 苯丙氨酸 9C 等 → 延胡索酸 4C |
+| [R48 氨基酸进入乙酰CoA](reactions/R48.md) | 亮氨酸 6C 等 → 乙酰CoA 2C |
+| [R49 氨基酸进入四碳生酮产物](reactions/R49.md) | 赖氨酸 6C 等 → 乙酰乙酰CoA 4C |
+
+<a id="map-2"></a>
+
 ## 糖酵解与糖异生
 
-红色箭头表示糖酵解的三个不可逆步骤，绿色箭头表示糖异生的绕行反应。 [查看源码](diagrams/02-glycolysis-gluconeogenesis.mmd)
+[Mermaid 源码](diagrams/02-glycolysis-gluconeogenesis.mmd) · [反应说明](#list-2)
 
 ```mermaid
 flowchart TD
-    A[葡萄糖]
-    B[葡萄糖-6-磷酸]
-    C[果糖-6-磷酸]
-    D[果糖-1,6-二磷酸]
-    E[磷酸二羟丙酮]
-    F[甘油醛-3-磷酸]
-    G[1,3-二磷酸甘油酸]
-    H[3-磷酸甘油酸]
-    I[2-磷酸甘油酸]
-    J[磷酸烯醇式丙酮酸]
-    K[丙酮酸]
-    L[草酰乙酸]
+    A["葡萄糖 6C"]
+    B["葡萄糖-6-磷酸 6C"]
+    C["果糖-6-磷酸 6C"]
+    D["果糖-1,6-二磷酸 6C"]
+    E["磷酸二羟丙酮 3C"]
+    F["甘油醛-3-磷酸 3C"]
+    G["1,3-二磷酸甘油酸 3C"]
+    H["3-磷酸甘油酸 3C"]
+    I["2-磷酸甘油酸 3C"]
+    J["磷酸烯醇式丙酮酸 3C"]
+    K["丙酮酸 3C"]
+    L["草酰乙酸 4C"]
 
-    A -->|① 己糖激酶| B
-    B -->|葡萄糖-6-磷酸酶| A
-    B <-->|② 磷酸葡萄糖异构酶| C
-    C -->|③ 磷酸果糖激酶-1| D
-    D -->|果糖-1,6-二磷酸酶| C
-    D <-->|④ 醛缩酶| E
-    D <-->|④ 醛缩酶| F
-    E <-->|⑤ 磷酸丙糖异构酶| F
-    F <-->|⑥ 甘油醛-3-磷酸脱氢酶| G
-    G <-->|⑦ 磷酸甘油酸激酶| H
-    H <-->|⑧ 磷酸甘油酸变位酶| I
-    I <-->|⑨ 烯醇化酶| J
-    J -->|⑩ 丙酮酸激酶| K
-    K -->|丙酮酸羧化酶| L
-    L -->|PEP羧激酶| J
+    A -->|R01 ① 己糖激酶| B
+    B -->|R02 葡萄糖-6-磷酸酶| A
+    B <-->|R03 ② 磷酸葡萄糖异构酶| C
+    C -->|R04 ③ 磷酸果糖激酶-1| D
+    D -->|R05 果糖-1,6-二磷酸酶| C
+    D <-->|R06 ④ 醛缩酶| E
+    D <-->|R06 ④ 醛缩酶| F
+    E <-->|R07 ⑤ 磷酸丙糖异构酶| F
+    F <-->|R08 ⑥ 甘油醛-3-磷酸脱氢酶| G
+    G <-->|R09 ⑦ 磷酸甘油酸激酶| H
+    H <-->|R10 ⑧ 磷酸甘油酸变位酶| I
+    I <-->|R11 ⑨ 烯醇化酶| J
+    J -->|R12 ⑩ 丙酮酸激酶| K
+    K -->|R18 丙酮酸羧化酶| L
+    L -->|R19 PEP羧激酶| J
 
     classDef key fill:#fee2e2,stroke:#dc2626,stroke-width:2px,color:#991b1b
     classDef bypass fill:#dcfce7,stroke:#16a34a,color:#14532d
@@ -145,41 +205,62 @@ flowchart TD
     linkStyle 1,4,13,14 stroke:#16a34a,stroke-width:3px
 ```
 
+<a id="list-2"></a>
+
+| 反应说明 | 图中连线 |
+| --- | --- |
+| [R01 葡萄糖磷酸化](reactions/R01.md) | 葡萄糖 6C → 葡萄糖-6-磷酸 6C |
+| [R02 葡萄糖-6-磷酸水解](reactions/R02.md) | 葡萄糖-6-磷酸 6C → 葡萄糖 6C |
+| [R03 磷酸己糖异构化](reactions/R03.md) | 葡萄糖-6-磷酸 6C ⇌ 果糖-6-磷酸 6C |
+| [R04 果糖-6-磷酸磷酸化](reactions/R04.md) | 果糖-6-磷酸 6C → 果糖-1,6-二磷酸 6C |
+| [R05 果糖-1,6-二磷酸水解](reactions/R05.md) | 果糖-1,6-二磷酸 6C → 果糖-6-磷酸 6C |
+| [R06 六碳糖裂解](reactions/R06.md) | 果糖-1,6-二磷酸 6C ⇌ 磷酸二羟丙酮 3C<br>果糖-1,6-二磷酸 6C ⇌ 甘油醛-3-磷酸 3C |
+| [R07 磷酸丙糖异构化](reactions/R07.md) | 磷酸二羟丙酮 3C ⇌ 甘油醛-3-磷酸 3C |
+| [R08 甘油醛-3-磷酸氧化](reactions/R08.md) | 甘油醛-3-磷酸 3C ⇌ 1,3-二磷酸甘油酸 3C |
+| [R09 糖酵解首次合成 ATP](reactions/R09.md) | 1,3-二磷酸甘油酸 3C ⇌ 3-磷酸甘油酸 3C |
+| [R10 磷酸甘油酸变位](reactions/R10.md) | 3-磷酸甘油酸 3C ⇌ 2-磷酸甘油酸 3C |
+| [R11 烯醇化酶脱水](reactions/R11.md) | 2-磷酸甘油酸 3C ⇌ 磷酸烯醇式丙酮酸 3C |
+| [R12 丙酮酸激酶反应](reactions/R12.md) | 磷酸烯醇式丙酮酸 3C → 丙酮酸 3C |
+| [R18 丙酮酸羧化](reactions/R18.md) | 丙酮酸 3C → 草酰乙酸 4C |
+| [R19 草酰乙酸生成 PEP](reactions/R19.md) | 草酰乙酸 4C → 磷酸烯醇式丙酮酸 3C |
+
+<a id="map-3"></a>
+
 ## 三羧酸循环与呼吸链
 
-虚线指向相应反应产生的还原当量、GTP 或二氧化碳。 [查看源码](diagrams/03-tca-respiration.mmd)
+[Mermaid 源码](diagrams/03-tca-respiration.mmd) · [反应说明](#list-3)
 
 ```mermaid
 flowchart TD
-    A[丙酮酸 3C] -->|丙酮酸脱氢酶复合体| B[乙酰CoA 2C]
-    A -.-> N[NADH]
-    A -.-> CO[CO₂]
+    A["丙酮酸 3C"] -->|R17 丙酮酸脱氢酶复合体| B["乙酰CoA 2C"]
+    A -.->|R17| N["NADH"]
+    A -.->|R17| CO["CO₂ 1C"]
 
-    B --> C[柠檬酸 6C]
-    K[草酰乙酸 4C] -->|① 柠檬酸合酶| C
-    C <-->|② 顺乌头酸酶| D[异柠檬酸 6C]
-    D -->|③ 异柠檬酸脱氢酶| E[α-酮戊二酸 5C]
-    E -->|④ α-酮戊二酸脱氢酶复合体| F[琥珀酰CoA 4C]
-    F <-->|⑤ 琥珀酰CoA合成酶| G[琥珀酸 4C]
-    G <-->|⑥ 琥珀酸脱氢酶| H[延胡索酸 4C]
-    H <-->|⑦ 延胡索酸酶| I[苹果酸 4C]
-    I <-->|⑧ 苹果酸脱氢酶| K
+    B -->|R20| C["柠檬酸 6C"]
+    K["草酰乙酸 4C"] -->|R20 ① 柠檬酸合酶| C
+    C <-->|R21 ② 顺乌头酸酶| D["异柠檬酸 6C"]
+    D -->|R22 ③ 异柠檬酸脱氢酶| E["α-酮戊二酸 5C"]
+    E -->|R23 ④ α-酮戊二酸脱氢酶复合体| F["琥珀酰CoA 4C"]
+    F <-->|R24 ⑤ 琥珀酰CoA合成酶| G["琥珀酸 4C"]
+    G <-->|R25 ⑥ 琥珀酸脱氢酶| H["延胡索酸 4C"]
+    H <-->|R26 ⑦ 延胡索酸酶| I["苹果酸 4C"]
+    I <-->|R27 ⑧ 苹果酸脱氢酶| K
 
-    D -.-> N
-    D -.-> CO
-    E -.-> N
-    E -.-> CO
-    F -.-> GT[GTP]
-    G -.-> FA[FADH₂]
-    I -.-> N
+    D -.->|R22| N
+    D -.->|R22| CO
+    E -.->|R23| N
+    E -.->|R23| CO
+    F -.->|R24| GT["GTP"]
+    G -.->|R25| FA["FADH₂"]
+    I -.->|R27| N
 
-    N --> R[呼吸链]
-    FA --> R
-    O[氧气] --> R
-    R --> W[水]
-    R --> P[质子电化学梯度]
-    P -->|ATP合酶| ATP[ATP]
-    GT --> ATP
+    N -->|R54| R["呼吸链"]
+    FA -->|R55| R
+    O["氧气"] -->|R56| R
+    R -->|R56| W["水"]
+    R -->|R57| P["质子电化学梯度"]
+    P -->|R58 ATP合酶| ATP["ATP"]
+    GT -->|R59| ATP
 
     classDef carbon fill:#dcfce7,stroke:#16a34a,color:#14532d
     classDef energy fill:#fef3c7,stroke:#d97706,color:#92400e
@@ -189,38 +270,60 @@ flowchart TD
     class A,B hub
 ```
 
+<a id="list-3"></a>
+
+| 反应说明 | 图中连线 |
+| --- | --- |
+| [R17 丙酮酸氧化脱羧](reactions/R17.md) | 丙酮酸 3C → 乙酰CoA 2C<br>丙酮酸 3C → NADH<br>丙酮酸 3C → CO₂ 1C |
+| [R20 柠檬酸合成](reactions/R20.md) | 乙酰CoA 2C → 柠檬酸 6C<br>草酰乙酸 4C → 柠檬酸 6C |
+| [R21 柠檬酸异构化](reactions/R21.md) | 柠檬酸 6C ⇌ 异柠檬酸 6C |
+| [R22 异柠檬酸氧化脱羧](reactions/R22.md) | 异柠檬酸 6C → α-酮戊二酸 5C<br>异柠檬酸 6C → NADH<br>异柠檬酸 6C → CO₂ 1C |
+| [R23 α-酮戊二酸氧化脱羧](reactions/R23.md) | α-酮戊二酸 5C → 琥珀酰CoA 4C<br>α-酮戊二酸 5C → NADH<br>α-酮戊二酸 5C → CO₂ 1C |
+| [R24 琥珀酰CoA 的底物水平磷酸化](reactions/R24.md) | 琥珀酰CoA 4C ⇌ 琥珀酸 4C<br>琥珀酰CoA 4C → GTP |
+| [R25 琥珀酸脱氢](reactions/R25.md) | 琥珀酸 4C ⇌ 延胡索酸 4C<br>琥珀酸 4C → FADH₂ |
+| [R26 延胡索酸水合](reactions/R26.md) | 延胡索酸 4C ⇌ 苹果酸 4C |
+| [R27 苹果酸脱氢](reactions/R27.md) | 苹果酸 4C ⇌ 草酰乙酸 4C<br>苹果酸 4C → NADH |
+| [R54 NADH 向呼吸链供电子](reactions/R54.md) | NADH → 呼吸链 |
+| [R55 复合体Ⅱ向泛醌供电子](reactions/R55.md) | FADH₂ → 呼吸链 |
+| [R56 氧还原成水](reactions/R56.md) | 氧气 → 呼吸链<br>呼吸链 → 水 |
+| [R57 质子电化学梯度形成](reactions/R57.md) | 呼吸链 → 质子电化学梯度 |
+| [R58 氧化磷酸化生成 ATP](reactions/R58.md) | 质子电化学梯度 → ATP |
+| [R59 GTP 与 ATP 交换磷酸基](reactions/R59.md) | GTP → ATP |
+
+<a id="map-4"></a>
+
 ## 氨基酸的七大代谢入口
 
-同一种氨基酸可以有多个代谢去向。图中汇总了不同物种的途径，尤其是苏氨酸的代谢存在物种差异。 [查看源码](diagrams/04-amino-acids.mmd)
+[Mermaid 源码](diagrams/04-amino-acids.mmd) · [反应说明](#list-4)
 
 ```mermaid
 flowchart LR
-    A["丙氨酸、半胱氨酸<br/>甘氨酸、丝氨酸<br/>色氨酸、苏氨酸"] --> P[丙酮酸]
+    A["丙氨酸 3C、半胱氨酸 3C<br/>甘氨酸 2C、丝氨酸 3C<br/>色氨酸 11C、苏氨酸 4C"] -->|R47| P["丙酮酸 3C"]
 
-    B["异亮氨酸、亮氨酸<br/>色氨酸、苏氨酸"] --> AC[乙酰CoA]
+    B["异亮氨酸 6C、亮氨酸 6C<br/>色氨酸 11C、苏氨酸 4C"] -->|R48| AC["乙酰CoA 2C"]
 
-    C["亮氨酸、赖氨酸<br/>苯丙氨酸、酪氨酸<br/>色氨酸"] --> AAC[乙酰乙酰CoA或乙酰乙酸]
+    C["亮氨酸 6C、赖氨酸 6C<br/>苯丙氨酸 9C、酪氨酸 9C<br/>色氨酸 11C"] -->|R49| AAC["乙酰乙酰CoA 4C 或乙酰乙酸 4C"]
 
-    D["谷氨酸、谷氨酰胺<br/>精氨酸、组氨酸<br/>脯氨酸"] --> AK[α-酮戊二酸]
+    D["谷氨酸 5C、谷氨酰胺 5C<br/>精氨酸 6C、组氨酸 6C<br/>脯氨酸 5C"] -->|R50| AK["α-酮戊二酸 5C"]
 
-    E["异亮氨酸、蛋氨酸<br/>苏氨酸、缬氨酸"] --> SC[琥珀酰CoA]
+    E["异亮氨酸 6C、蛋氨酸 5C<br/>缬氨酸 5C"] -->|R51| SC["琥珀酰CoA 4C"]
 
-    F["苯丙氨酸、酪氨酸"] --> FU[延胡索酸]
+    F["苯丙氨酸 9C、酪氨酸 9C"] -->|R52| FU["延胡索酸 4C"]
 
-    G["天冬氨酸、天冬酰胺"] --> OA[草酰乙酸]
+    G["天冬氨酸 4C、天冬酰胺 4C"] -->|R53| OA["草酰乙酸 4C"]
 
-    P --> OA
-    P --> AC
-    AK --> SC
-    SC --> FU
-    FU --> OA
+    P -->|R18| OA
+    P -->|R17| AC
+    AK -->|R23| SC
+    SC -->|R63| FU
+    FU -->|R64| OA
 
-    OA --> GL[糖异生]
-    GL --> GS[葡萄糖]
+    OA -->|R60| GL["糖异生"]
+    GL -->|R60| GS["葡萄糖 6C"]
 
-    AC --> KE[生酮途径]
-    AAC --> KE
-    KE --> KT[酮体]
+    AC -->|R61| KE["生酮途径"]
+    AAC -->|R61| KE
+    KE -->|R61| KT["酮体 4C 或 3C"]
 
     classDef amino fill:#f3e8ff,stroke:#9333ea,color:#581c87
     classDef glucogenic fill:#fee2e2,stroke:#dc2626,color:#991b1b
@@ -231,44 +334,65 @@ flowchart LR
     class AC,AAC,KE,KT ketogenic
 ```
 
+<a id="list-4"></a>
+
+| 反应说明 | 图中连线 |
+| --- | --- |
+| [R47 氨基酸进入丙酮酸](reactions/R47.md) | 丙氨酸 3C、半胱氨酸 3C、甘氨酸 2C、丝氨酸 3C、色氨酸 11C、苏氨酸 4C → 丙酮酸 3C |
+| [R48 氨基酸进入乙酰CoA](reactions/R48.md) | 异亮氨酸 6C、亮氨酸 6C、色氨酸 11C、苏氨酸 4C → 乙酰CoA 2C |
+| [R49 氨基酸进入四碳生酮产物](reactions/R49.md) | 亮氨酸 6C、赖氨酸 6C、苯丙氨酸 9C、酪氨酸 9C、色氨酸 11C → 乙酰乙酰CoA 4C 或乙酰乙酸 4C |
+| [R50 氨基酸进入 α-酮戊二酸](reactions/R50.md) | 谷氨酸 5C、谷氨酰胺 5C、精氨酸 6C、组氨酸 6C、脯氨酸 5C → α-酮戊二酸 5C |
+| [R51 氨基酸进入琥珀酰CoA](reactions/R51.md) | 异亮氨酸 6C、蛋氨酸 5C、缬氨酸 5C → 琥珀酰CoA 4C |
+| [R52 氨基酸进入延胡索酸](reactions/R52.md) | 苯丙氨酸 9C、酪氨酸 9C → 延胡索酸 4C |
+| [R53 氨基酸进入草酰乙酸](reactions/R53.md) | 天冬氨酸 4C、天冬酰胺 4C → 草酰乙酸 4C |
+| [R18 丙酮酸羧化](reactions/R18.md) | 丙酮酸 3C → 草酰乙酸 4C |
+| [R17 丙酮酸氧化脱羧](reactions/R17.md) | 丙酮酸 3C → 乙酰CoA 2C |
+| [R23 α-酮戊二酸氧化脱羧](reactions/R23.md) | α-酮戊二酸 5C → 琥珀酰CoA 4C |
+| [R63 琥珀酰CoA 到延胡索酸](reactions/R63.md) | 琥珀酰CoA 4C → 延胡索酸 4C |
+| [R64 延胡索酸到草酰乙酸](reactions/R64.md) | 延胡索酸 4C → 草酰乙酸 4C |
+| [R60 糖异生的碳流](reactions/R60.md) | 草酰乙酸 4C → 糖异生<br>糖异生 → 葡萄糖 6C |
+| [R61 肝脏生成酮体](reactions/R61.md) | 乙酰CoA 2C → 生酮途径<br>乙酰乙酰CoA 4C 或乙酰乙酸 4C → 生酮途径<br>生酮途径 → 酮体 4C 或 3C |
+
+<a id="map-5"></a>
+
 ## 脂肪代谢
 
-沿甘油和脂肪酸两条支路分别追踪甘油三酯分解后的碳骨架。 [查看源码](diagrams/05-lipids.mmd)
+[Mermaid 源码](diagrams/05-lipids.mmd) · [反应说明](#list-5)
 
 ```mermaid
 flowchart TD
-    A[甘油三酯] -->|脂解| B[甘油]
-    A -->|脂解| C[脂肪酸]
+    A["甘油三酯 3C + ΣnC"] -->|R31 脂解| B["甘油 3C"]
+    A -->|R31 脂解| C["脂肪酸 nC"]
 
-    B -->|甘油激酶 消耗ATP| D[甘油-3-磷酸]
-    D <-->|甘油-3-磷酸脱氢酶| E[磷酸二羟丙酮]
-    E --> F[糖异生]
-    F --> G[葡萄糖]
+    B -->|R29 甘油激酶 消耗ATP| D["甘油-3-磷酸 3C"]
+    D <-->|R28 甘油-3-磷酸脱氢酶| E["磷酸二羟丙酮 3C"]
+    E -->|R60| F["糖异生"]
+    F -->|R60| G["葡萄糖 6C"]
 
-    C -->|脂酰CoA合成酶| H[脂酰CoA]
-    H -->|长链脂酰基经肉碱穿梭| I[线粒体内脂酰CoA]
+    C -->|R32 脂酰CoA合成酶| H["脂酰CoA nC"]
+    H -->|R33 长链脂酰基经肉碱穿梭| I["线粒体内脂酰CoA nC"]
 
     subgraph Beta["β-氧化"]
-        I -->|① 脱氢 产生FADH₂| J[烯脂酰CoA]
-        J -->|② 加水| K[β-羟脂酰CoA]
-        K -->|③ 脱氢 产生NADH| L[β-酮脂酰CoA]
-        L -->|④ 硫解| M[乙酰CoA]
-        L --> N[缩短2C的脂酰CoA]
-        N --> I
+        I -->|R34 ① 脱氢 产生FADH₂| J["烯脂酰CoA nC"]
+        J -->|R35 ② 加水| K["β-羟脂酰CoA nC"]
+        K -->|R36 ③ 脱氢 产生NADH| L["β-酮脂酰CoA nC"]
+        L -->|R37 ④ 硫解| M["乙酰CoA 2C"]
+        L -->|R37| N["脂酰CoA (n−2)C"]
+        N -->|R37 下一轮| I
     end
 
-    M --> O[三羧酸循环]
-    M --> P[酮体合成]
-    M -->|经柠檬酸穿梭| Q[胞质乙酰CoA]
+    M -->|R62| O["三羧酸循环"]
+    M -->|R61| P["酮体合成"]
+    M -->|R39 经柠檬酸穿梭| Q["胞质乙酰CoA 2C"]
 
     subgraph Syn["脂肪酸合成"]
-        Q -->|乙酰CoA羧化酶| R[丙二酰CoA]
-        R -->|脂肪酸合酶 消耗NADPH| S[软脂酸 16C]
+        Q -->|R40 乙酰CoA羧化酶| R["丙二酰CoA 3C"]
+        R -->|R41 脂肪酸合酶 消耗NADPH| S["软脂酸 16C"]
     end
 
-    S --> C
-    H -->|酯化| A
-    D -->|提供甘油骨架| A
+    S -.->|R41 属于| C
+    H -->|R30 酯化| A
+    D -->|R30 提供甘油骨架| A
 
     classDef hub fill:#fee2e2,stroke:#dc2626,color:#991b1b
     classDef fat fill:#ffedd5,stroke:#ea580c,color:#9a3412
@@ -278,3 +402,24 @@ flowchart TD
     class A,C,H,I,J,K,L,N,R,S fat
     class B,D,E,F,G sugar
 ```
+
+<a id="list-5"></a>
+
+| 反应说明 | 图中连线 |
+| --- | --- |
+| [R31 甘油三酯水解](reactions/R31.md) | 甘油三酯 3C + ΣnC → 甘油 3C<br>甘油三酯 3C + ΣnC → 脂肪酸 nC |
+| [R29 甘油磷酸化](reactions/R29.md) | 甘油 3C → 甘油-3-磷酸 3C |
+| [R28 甘油-3-磷酸与糖代谢](reactions/R28.md) | 甘油-3-磷酸 3C ⇌ 磷酸二羟丙酮 3C |
+| [R60 糖异生的碳流](reactions/R60.md) | 磷酸二羟丙酮 3C → 糖异生<br>糖异生 → 葡萄糖 6C |
+| [R32 脂肪酸活化](reactions/R32.md) | 脂肪酸 nC → 脂酰CoA nC |
+| [R33 肉碱穿梭](reactions/R33.md) | 脂酰CoA nC → 线粒体内脂酰CoA nC |
+| [R34 β-氧化第一步脱氢](reactions/R34.md) | 线粒体内脂酰CoA nC → 烯脂酰CoA nC |
+| [R35 β-氧化第二步水合](reactions/R35.md) | 烯脂酰CoA nC → β-羟脂酰CoA nC |
+| [R36 β-氧化第三步脱氢](reactions/R36.md) | β-羟脂酰CoA nC → β-酮脂酰CoA nC |
+| [R37 β-氧化第四步硫解](reactions/R37.md) | β-酮脂酰CoA nC → 乙酰CoA 2C<br>β-酮脂酰CoA nC → 脂酰CoA (n−2)C<br>脂酰CoA (n−2)C → 线粒体内脂酰CoA nC |
+| [R62 三羧酸循环总览](reactions/R62.md) | 乙酰CoA 2C → 三羧酸循环 |
+| [R61 肝脏生成酮体](reactions/R61.md) | 乙酰CoA 2C → 酮体合成 |
+| [R39 柠檬酸穿梭](reactions/R39.md) | 乙酰CoA 2C → 胞质乙酰CoA 2C |
+| [R40 丙二酰CoA 合成](reactions/R40.md) | 胞质乙酰CoA 2C → 丙二酰CoA 3C |
+| [R41 软脂酸合成](reactions/R41.md) | 丙二酰CoA 3C → 软脂酸 16C<br>软脂酸 16C → 脂肪酸 nC |
+| [R30 甘油三酯合成](reactions/R30.md) | 脂酰CoA nC → 甘油三酯 3C + ΣnC<br>甘油-3-磷酸 3C → 甘油三酯 3C + ΣnC |
