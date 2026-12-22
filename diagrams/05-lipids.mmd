@@ -1,0 +1,41 @@
+flowchart TD
+    A[甘油三酯] -->|脂解| B[甘油]
+    A -->|脂解| C[脂肪酸]
+
+    B -->|甘油激酶 消耗ATP| D[甘油-3-磷酸]
+    D <-->|甘油-3-磷酸脱氢酶| E[磷酸二羟丙酮]
+    E --> F[糖异生]
+    F --> G[葡萄糖]
+
+    C -->|脂酰CoA合成酶| H[脂酰CoA]
+    H -->|长链脂酰基经肉碱穿梭| I[线粒体内脂酰CoA]
+
+    subgraph Beta["β-氧化"]
+        I -->|① 脱氢 产生FADH₂| J[烯脂酰CoA]
+        J -->|② 加水| K[β-羟脂酰CoA]
+        K -->|③ 脱氢 产生NADH| L[β-酮脂酰CoA]
+        L -->|④ 硫解| M[乙酰CoA]
+        L --> N[缩短2C的脂酰CoA]
+        N --> I
+    end
+
+    M --> O[三羧酸循环]
+    M --> P[酮体合成]
+    M -->|经柠檬酸穿梭| Q[胞质乙酰CoA]
+
+    subgraph Syn["脂肪酸合成"]
+        Q -->|乙酰CoA羧化酶| R[丙二酰CoA]
+        R -->|脂肪酸合酶 消耗NADPH| S[软脂酸 16C]
+    end
+
+    S --> C
+    H -->|酯化| A
+    D -->|提供甘油骨架| A
+
+    classDef hub fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    classDef fat fill:#ffedd5,stroke:#ea580c,color:#9a3412
+    classDef sugar fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
+
+    class M,Q hub
+    class A,C,H,I,J,K,L,N,R,S fat
+    class B,D,E,F,G sugar

@@ -1,0 +1,35 @@
+flowchart LR
+    A["丙氨酸、半胱氨酸<br/>甘氨酸、丝氨酸<br/>色氨酸、苏氨酸"] --> P[丙酮酸]
+
+    B["异亮氨酸、亮氨酸<br/>色氨酸、苏氨酸"] --> AC[乙酰CoA]
+
+    C["亮氨酸、赖氨酸<br/>苯丙氨酸、酪氨酸<br/>色氨酸"] --> AAC[乙酰乙酰CoA或乙酰乙酸]
+
+    D["谷氨酸、谷氨酰胺<br/>精氨酸、组氨酸<br/>脯氨酸"] --> AK[α-酮戊二酸]
+
+    E["异亮氨酸、蛋氨酸<br/>苏氨酸、缬氨酸"] --> SC[琥珀酰CoA]
+
+    F["苯丙氨酸、酪氨酸"] --> FU[延胡索酸]
+
+    G["天冬氨酸、天冬酰胺"] --> OA[草酰乙酸]
+
+    P --> OA
+    P --> AC
+    AK --> SC
+    SC --> FU
+    FU --> OA
+
+    OA --> GL[糖异生]
+    GL --> GS[葡萄糖]
+
+    AC --> KE[生酮途径]
+    AAC --> KE
+    KE --> KT[酮体]
+
+    classDef amino fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef glucogenic fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    classDef ketogenic fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+    class A,B,C,D,E,F,G amino
+    class P,AK,SC,FU,OA,GL,GS glucogenic
+    class AC,AAC,KE,KT ketogenic

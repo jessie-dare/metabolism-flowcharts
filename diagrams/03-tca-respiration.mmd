@@ -1,0 +1,37 @@
+flowchart TD
+    A[丙酮酸 3C] -->|丙酮酸脱氢酶复合体| B[乙酰CoA 2C]
+    A -.-> N[NADH]
+    A -.-> CO[CO₂]
+
+    B --> C[柠檬酸 6C]
+    K[草酰乙酸 4C] -->|① 柠檬酸合酶| C
+    C <-->|② 顺乌头酸酶| D[异柠檬酸 6C]
+    D -->|③ 异柠檬酸脱氢酶| E[α-酮戊二酸 5C]
+    E -->|④ α-酮戊二酸脱氢酶复合体| F[琥珀酰CoA 4C]
+    F <-->|⑤ 琥珀酰CoA合成酶| G[琥珀酸 4C]
+    G <-->|⑥ 琥珀酸脱氢酶| H[延胡索酸 4C]
+    H <-->|⑦ 延胡索酸酶| I[苹果酸 4C]
+    I <-->|⑧ 苹果酸脱氢酶| K
+
+    D -.-> N
+    D -.-> CO
+    E -.-> N
+    E -.-> CO
+    F -.-> GT[GTP]
+    G -.-> FA[FADH₂]
+    I -.-> N
+
+    N --> R[呼吸链]
+    FA --> R
+    O[氧气] --> R
+    R --> W[水]
+    R --> P[质子电化学梯度]
+    P -->|ATP合酶| ATP[ATP]
+    GT --> ATP
+
+    classDef carbon fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef energy fill:#fef3c7,stroke:#d97706,color:#92400e
+    classDef hub fill:#fee2e2,stroke:#dc2626,color:#991b1b
+    class C,D,E,F,G,H,I,K carbon
+    class N,FA,GT,ATP energy
+    class A,B hub
