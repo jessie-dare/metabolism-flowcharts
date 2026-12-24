@@ -1,3 +1,4 @@
+import { anchorFor, createBubble } from "./bubble.ts";
 import { setupSearch } from "./search.ts";
 import mermaid from "mermaid";
 import MarkdownIt from "markdown-it";
@@ -74,8 +75,10 @@ function select(items: Element[] = []) {
   selected = items;
   selected.forEach((el) => el.classList.add("selected"));
 }
+const bubble = createBubble(get("#bubble"), stage);
 let reading = false;
 function mode(value: boolean) {
+  bubble.clear();
   reading = value;
   document.body.classList.toggle("reading", value);
   get("#flow").setAttribute("aria-pressed", String(!value));
@@ -190,7 +193,14 @@ function tab(path: string) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 const groups = new Map<string, Element[]>();
-setupSearch(files, openDoc);
+setupSearch(files, path => {
+  openDoc(path);
+  if (!reading) {
+    const target = selected.find(el => el.matches(".edgeLabel")) ?? selected[0];
+    if (target) bubble.show(anchorFor(target));
+    else bubble.clear();
+  }
+});
 function openDoc(path: string, record = true, group?: Element[]) {
   select(group ?? groups.get(canonical(path)) ?? []);
 
@@ -208,6 +218,7 @@ function openDoc(path: string, record = true, group?: Element[]) {
   );
   panel.hidden = false;
   panel.scrollTop = 0;
+  if (!group) bubble.place();
 }
 get("#back").onclick = () => {
   historyStack.pop();
@@ -286,6 +297,7 @@ async function draw() {
         if (e.ctrlKey || e.metaKey) tab(path);
         else {
           openDoc(path, true, group);
+          bubble.show(anchorFor(e.currentTarget as Element, e instanceof MouseEvent ? e : undefined));
         }
       }
       shape.setAttribute("tabindex", "0");
@@ -322,7 +334,7 @@ async function draw() {
         });
       }
     }
-    view = navigation(root, tip);
+    view = navigation(root, tip, bubble.place);
   } catch (e) {
     stage.textContent = String(e);
     console.error(e);

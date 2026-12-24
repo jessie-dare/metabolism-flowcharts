@@ -34,6 +34,13 @@ try {
     page.locator(".svg-pan-zoom_viewport").getAttribute("transform");
   const before = await camera();
   await label.click();
+  const bubble = page.locator("#bubble");
+  await bubble.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  const target = await label.boundingBox();
+  const card = await bubble.boundingBox();
+  assert.equal(await bubble.getAttribute("data-edge"), "left");
+  assert.ok(Math.abs(card.x - target.x - target.width - 26) < 1);
+  assert.ok(card.y >= 72 && card.y + card.height <= 840);
   assert.match(await page.innerText("article"), /第 83 页/);
   assert.doesNotMatch(await page.innerText("article"), / 6C/);
   const figures = page.locator("article img.structure");
@@ -166,7 +173,15 @@ try {
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   );
+  await page.keyboard.press("Escape");
+  await settle();
+  await page.locator(".node.linked").first().click();
+  await bubble.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  const mobileCard = await bubble.boundingBox();
+  assert.ok(mobileCard.x >= 0 && mobileCard.x + mobileCard.width <= 375);
+  assert.ok(mobileCard.y >= 98 && mobileCard.y + mobileCard.height <= 750);
   await page.click("#read");
+  assert.equal(await bubble.getAttribute("data-edge"), null);
   assert.equal(
     await page.locator("#read").getAttribute("aria-pressed"),
     "true",

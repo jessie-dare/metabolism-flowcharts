@@ -1,10 +1,11 @@
 import panZoom from "svg-pan-zoom";
 
-export function navigation(svg: SVGSVGElement, tip: HTMLElement) {
+export function navigation(svg: SVGSVGElement, tip: HTMLElement, reposition: () => void) {
   const points = new Map<number, PointerEvent>();
   let moved = false;
   let fitted = true;
   const camera = panZoom(svg, {
+    onUpdatedCTM: reposition,
     maxZoom: 32, minZoom: 0.3, zoomScaleSensitivity: 0.25,
     mouseWheelZoomEnabled: false, dblClickZoomEnabled: false,
     customEventsHandler: {

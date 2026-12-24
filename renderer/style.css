@@ -386,3 +386,44 @@ article h1 {
     font-size: 22px;
   }
 }
+
+#bubble:not([data-edge]) { display: contents; }
+#bubble[data-edge] {
+  position: fixed;
+  z-index: 2;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 0 0 1px #d6e4e8, 0 10px 36px #16364021, 0 2px 6px #1636400a;
+}
+#bubble[data-edge] aside {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  max-height: var(--limit);
+  overscroll-behavior: contain;
+  border: none;
+  border-radius: inherit;
+  box-shadow: none;
+  padding: 0 18px 18px;
+  font-size: 14px;
+}
+#bubble[data-edge] .bar { padding: 5px 0; z-index: 1; }
+#bubble[data-edge] h1 { font-size: 19px; margin: 16px 0 10px; }
+#bubble[data-edge] h2 { margin: 16px 0 8px; }
+#bubble[data-edge] #library { margin: 8px 0 0; padding: 3px; }
+#bubble[data-edge] #library button { padding: 4px 10px; font-size: 13px; }
+#bubble[data-edge] .bar button:not(#close) { padding: 6px; font-size: 13px; }
+#bubble[data-edge] article { line-height: 1.65; }
+#bubble[data-edge]:not(.detached)::before {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  box-shadow: -1px -1px #d6e4e8;
+  pointer-events: none;
+}
+#bubble[data-edge=left]::before { left: -10px; top: calc(var(--pointer) - 10px); transform: rotate(-45deg); }
+#bubble[data-edge=right]::before { right: -10px; top: calc(var(--pointer) - 10px); transform: rotate(135deg); }
+#bubble[data-edge=top]::before { top: -10px; left: calc(var(--pointer) - 10px); transform: rotate(45deg); }
+#bubble[data-edge=bottom]::before { bottom: -10px; left: calc(var(--pointer) - 10px); transform: rotate(225deg); }
