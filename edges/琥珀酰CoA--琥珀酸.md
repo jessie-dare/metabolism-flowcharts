@@ -4,15 +4,9 @@
 
 ## 反应与碳流
 
-> 琥珀酰CoA + GDP + Pi ⇌ 琥珀酸 + GTP + CoA-SH
+> ![琥珀酰CoA](../assets/structures/sucCoA.svg) + GDP + Pi ⇌ ![琥珀酸](../assets/structures/suc.svg) + ![GTP](../assets/structures/gtp.svg) + CoA-SH
 
 琥珀酰CoA 合成酶利用硫酯键断裂释放的能量合成 GTP。图中采用 GDP 型反应。
-
-## 结构示意
-
-![琥珀酰CoA结构示意图](../assets/structures/sucCoA.svg)
-![琥珀酸结构示意图](../assets/structures/suc.svg)
-![GTP结构示意图](../assets/structures/gtp.svg)
 
 *循环中间物的羧基按课件画作 COO⁻。图示主要连接关系，省略部分立体信息与电荷。*
 

@@ -138,74 +138,8 @@ for line in data.strip().splitlines():
     Path('assets/structures',key+'.svg').write_text(svg)
     names[key]=name
 
-# Each line follows the carbon skeleton or principal redox pair in R01–R64.
-reactions = """
-glu-ring g6p-ring
-g6p-ring glu-ring
-g6p-ring f6p-ring
-f6p-ring fbp-ring
-fbp-ring f6p-ring
-fbp dhap gap
-dhap gap
-gap bpg
-bpg pg3
-pg3 pg2
-pg2 pep
-pep pyr
-pyr lac
-g6p-ring g1p-ring
-g1p-ring udpg glyc
-g6p lactone pg6 ru5p co2 r5p
-pyr ac co2
-pyr oaa
-oaa pep co2
-ac oaa cit
-cit acon iso
-iso akg co2
-akg sucCoA co2
-sucCoA suc gtp
-suc fum
-fum mal
-mal oaa
-dhap g3p
-gol g3p
-g3p pa dag tag
-tag gol fa
-fa fac
-fac car
-fac en
-en hy
-hy keto
-keto ac short
-fac ac
-ac oaa cit
-ac mco
-ac mco pal co2
-ac aac
-aac ac hmg
-hmg aa ac
-aa bhb
-aa ace co2
-ala akg pyr glt
-leu ac aa
-phe tyr aa fum co2
-gln glt akg
-prop mm mml sucCoA
-phe tyr fum aa co2
-asp akg oaa glt
-nadh q nad qh
-fadh q fad qh
-o2 water
-gradient
-adp pi atp water
-gtp adp gdp atp
-pyr oaa pep glu
-ac aa bhb ace
-ac oaa cit co2
-sucCoA suc fum
-fum mal oaa
-""".strip().splitlines()
-assert len(reactions)==64
+# Edges use inline Markdown images as terms of their equations. Only the node
+# pages have a separate, generated collection of structures.
 course_figures.generate()
 nodes = {v:k for k,v in names.items()}
 names['gradient']='质子跨膜转运'
@@ -248,28 +182,26 @@ def figures(keys):
         notes.append('图示主要连接关系，省略部分立体信息与电荷。')
     return '## 结构示意\n\n'+imgs+'\n\n*'+''.join(notes)+'*\n\n' if notes else '## 结构示意\n\n'+imgs+'\n\n'
 
-def insert(path,marker,keys):
+def update_node(path,keys):
+    marker = '## 相关反应与途径'
     source=path.read_text()
     assert marker in source
     source=re.sub(r'## 结构示意\n\n.*?(?='+marker+')','',source,flags=re.S)
     block=figures(keys)
-    if path.parent.name == 'nodes':
-        # Derive lecture references from linked reaction pages, including aliases.
-        refs = []
-        for reaction in re.findall(r'\[(R\d+) ·',source):
-            text = Path('reactions',reaction+'.md').read_text()
-            for ref in re.findall(r'^- 《.+$',text,re.M):
-                if ref not in refs:
-                    refs.append(ref)
-        if path.stem in {'NADH','NADPH','FADH₂'}:
-            refs.insert(0,'- 《4 维生素与辅酶》第 '+('14' if path.stem=='FADH₂' else '15')+' 页')
-        source=source.split('\n## 课件索引')[0].rstrip()+'\n'
-        if refs:
-            source+='\n## 课件索引\n\n'+'\n'.join(dict.fromkeys(refs))+'\n'
+    # Derive lecture references from linked reaction pages, including aliases.
+    refs = []
+    for reaction in re.findall(r'\[(R\d+) ·',source):
+        text = Path('reactions',reaction+'.md').read_text()
+        for ref in re.findall(r'^- 《.+$',text,re.M):
+            if ref not in refs:
+                refs.append(ref)
+    if path.stem in {'NADH','NADPH','FADH₂'}:
+        refs.insert(0,'- 《4 维生素与辅酶》第 '+('14' if path.stem=='FADH₂' else '15')+' 页')
+    source=source.split('\n## 课件索引')[0].rstrip()+'\n'
+    if refs:
+        source+='\n## 课件索引\n\n'+'\n'.join(dict.fromkeys(refs))+'\n'
     path.write_text(source.replace(marker,block+marker))
 
-for i,keys in enumerate(reactions,1):
-    insert(Path(f'reactions/R{i:02}.md').resolve(),'## 对应连线',keys)
 for path in Path('nodes').glob('*.md'):
     if path.stem!='README':
-        insert(path,'## 相关反应与途径',nodes[path.stem.removesuffix('等')])
+        update_node(path,nodes[path.stem.removesuffix('等')])

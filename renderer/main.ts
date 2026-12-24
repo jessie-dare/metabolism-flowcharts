@@ -2,6 +2,9 @@ import { themeDiagram } from "./theme";
 import themeStyle from "./theme.css?inline";
 import "./theme.css";
 import { anchorFor, createBubble } from "./bubble.ts";
+import { layoutReaction, plainFormula } from "./equation.ts";
+import "./zoom.js";
+import zoomScript from "./zoom.js?raw";
 import { setupSearch } from "./search.ts";
 import mermaid from "mermaid";
 import MarkdownIt from "markdown-it";
@@ -27,8 +30,12 @@ const structures = import.meta.glob<string>("../assets/structures/*.svg", {
 const renderImage = md.renderer.rules.image!;
 md.renderer.rules.image = (tokens, index, options, env, self) => {
   const token = tokens[index];
-  const src = token.attrGet("src") ?? "";
+  const src = String(token.attrGet("src") ?? "");
   if (Object.hasOwn(structures, src)) {
+    // Centre the smaller drawings without the wide margins of a node card.
+    if (/\/(ac|ace|ala|bhb|cit|glyc|iso|lac|nad|nadh|o2|pg2|pi|pyr|q|qh|short|water)\.svg$/.test(src))
+      token.attrSet("data-compact", "");
+    if (src.endsWith("-ring.svg")) token.attrSet("data-ring", "");
     token.attrSet("src", structures[src]);
     token.attrSet("class", "structure");
     token.attrSet("width", "320");
@@ -107,6 +114,7 @@ const historyStack: string[] = [];
 function renderDoc(path: string) {
   const body = document.createElement("article");
   body.innerHTML = md.render(files[canonical(path)]);
+  if (canonical(path).startsWith("edges/")) layoutReaction(body);
   for (const a of body.querySelectorAll("a")) {
     const url = new URL(
       a.getAttribute("href")!,
@@ -165,10 +173,12 @@ function tab(path: string) {
   const blob = new Blob(
     [
       `<!doctype html><html class="${document.documentElement.classList.contains("dark") ? "dark" : ""}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>代谢图谱</title><style>body{margin:5vh auto;padding:16px;max-width:680px;font:17px/1.9 system-ui;color:#173740}a{color:#08766c}blockquote{margin:0;padding:4px 16px;background:#e9f7f4}</style>`,
+      "<style>body:has(> .reaction:not([hidden])){max-width:820px}</style>",
       "<style>" + structureStyle + themeStyle + "</style>",
       "<button disabled>返回</button>",
       html,
       `<script>
+        ${zoomScript}
         const back=document.querySelector('button'), stack=[];
         let current=document.querySelector('article');
         function show(next){
@@ -199,7 +209,7 @@ const groups = new Map<string, Element[]>();
 setupSearch(files, path => {
   openDoc(path);
   if (!reading) {
-    const target = selected.find(el => el.matches(".edgeLabel")) ?? selected[0];
+    const target = selected.find(el => el.matches(".edgeLabel") && el.getBoundingClientRect().width) ?? selected[0];
     if (target) bubble.show(anchorFor(target));
     else bubble.clear();
   }
@@ -291,7 +301,10 @@ async function draw() {
           group.push(label);
         }
       }
-      groups.set(canonical(path), group);
+      // A reaction may also have edges to by-products. Search should point
+      // to the principal conversion, even when its aliases are drawn later.
+      const key = canonical(path);
+      if (path === key || !groups.has(key)) groups.set(key, group);
       const summary =
         hints.get(id) ||
         doc.match(/^>\s*(.+)/m)?.[1] ||
@@ -316,7 +329,7 @@ async function draw() {
         el.setAttribute("data-doc", path);
         el.addEventListener("mouseenter", () => {
           group.forEach((item) => item.classList.add("hot"));
-          tip.textContent = summary;
+          tip.textContent = plainFormula(summary);
           tip.hidden = false;
         });
         el.addEventListener("mousemove", (event) => {

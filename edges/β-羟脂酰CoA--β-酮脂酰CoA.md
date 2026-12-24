@@ -4,14 +4,9 @@
 
 ## 反应与碳流
 
-> L-β-羟脂酰CoA + NAD⁺ → β-酮脂酰CoA + NADH + H⁺
+> ![L-β-羟脂酰CoA](../assets/structures/hy.svg) + NAD⁺ → ![β-酮脂酰CoA](../assets/structures/keto.svg) + NADH + H⁺
 
 L-β-羟脂酰CoA 脱氢酶将 β 位羟基氧化为酮基。该步电子受体为 NAD⁺。
-
-## 结构示意
-
-![β-羟脂酰CoA结构示意图](../assets/structures/hy.svg)
-![β-酮脂酰CoA结构示意图](../assets/structures/keto.svg)
 
 *R 或带编号的 R 表示烃链，各图链长可不同。图示主要连接关系，省略部分立体信息与电荷。*
 

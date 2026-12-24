@@ -4,15 +4,9 @@
 
 ## 反应与碳流
 
-> α-酮戊二酸 + CoA-SH + NAD⁺ → 琥珀酰CoA + CO₂ + NADH + H⁺
+> ![α-酮戊二酸](../assets/structures/akg.svg) + CoA-SH + NAD⁺ → ![琥珀酰CoA](../assets/structures/sucCoA.svg) + CO₂ + NADH + H⁺
 
 α-酮戊二酸脱氢酶复合体催化第二次氧化脱羧，部分能量保存在琥珀酰CoA 的硫酯键中。
-
-## 结构示意
-
-![α-酮戊二酸结构示意图](../assets/structures/akg.svg)
-![琥珀酰CoA结构示意图](../assets/structures/sucCoA.svg)
-![CO₂结构示意图](../assets/structures/co2.svg)
 
 *循环中间物的羧基按课件画作 COO⁻。图示主要连接关系，省略部分立体信息与电荷。*
 

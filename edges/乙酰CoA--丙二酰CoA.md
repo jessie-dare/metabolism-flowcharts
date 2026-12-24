@@ -4,14 +4,9 @@
 
 ## 反应与碳流
 
-> 乙酰CoA + HCO₃⁻ + ATP → 丙二酰CoA + ADP + Pi
+> ![乙酰CoA](../assets/structures/ac.svg) + HCO₃⁻ + ATP → ![丙二酰CoA](../assets/structures/mco.svg) + ADP + Pi
 
 胞质乙酰CoA 羧化酶以生物素为辅基。新增的碳在脂肪酸合成的缩合步骤释放。总览将上游柠檬酸穿梭合并在同一箭头中。
-
-## 结构示意
-
-![乙酰CoA结构示意图](../assets/structures/ac.svg)
-![丙二酰CoA结构示意图](../assets/structures/mco.svg)
 
 *图示主要连接关系，省略部分立体信息与电荷。*
 

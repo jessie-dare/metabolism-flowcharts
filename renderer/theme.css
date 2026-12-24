@@ -52,10 +52,23 @@
   background: #101e25e6;
   color: #bcd0d7;
 }
-.dark article p:has(> .structure) + p:has(> em) {
+.dark article p:has(> .structure) + p:has(> em),
+.dark .reaction > p:has(> em:only-child) {
   color: #bcd0d7;
 }
-.dark article .structure {
+.dark .reaction blockquote {
+  background: #10232b;
+  color: var(--ink);
+}
+.dark .structure-zoom button {
+  background: var(--surface);
+}
+.dark .reaction button.drawing,
+.dark .structure-zoom img {
+  mix-blend-mode: screen;
+}
+.dark article .structure,
+.dark .structure-zoom img {
   filter: invert(1) hue-rotate(180deg) brightness(1.1);
   background: #e6e6e6;
 }

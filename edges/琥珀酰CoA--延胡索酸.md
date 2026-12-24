@@ -4,15 +4,9 @@
 
 ## 反应与碳流
 
-> 琥珀酰CoA → 琥珀酸 → 延胡索酸
+> ![琥珀酰CoA](../assets/structures/sucCoA.svg) → ![琥珀酸](../assets/structures/suc.svg) → ![延胡索酸](../assets/structures/fum.svg)
 
 氨基酸图合并了两步。琥珀酰CoA 合成酶催化底物水平磷酸化，随后琥珀酸脱氢酶把电子传向泛醌。
-
-## 结构示意
-
-![琥珀酰CoA结构示意图](../assets/structures/sucCoA.svg)
-![琥珀酸结构示意图](../assets/structures/suc.svg)
-![延胡索酸结构示意图](../assets/structures/fum.svg)
 
 *循环中间物的羧基按课件画作 COO⁻。图示主要连接关系，省略部分立体信息与电荷。*
 

@@ -9,11 +9,11 @@
 | 沿箭头追踪底物、产物与碳数变化。 | 按代谢物或反应查阅反应式、碳收支和课件页码。 |
 | [浏览五张图](#flowcharts)　·　[三羧酸循环](#map-3) | [反应索引](edges/README.md)　·　[节点索引](nodes/README.md) |
 
-**[在线打开流程图](https://jessie-dare.github.io/metabolism-flowcharts/)**　·　**[在线阅读 Markdown](https://jessie-dare.github.io/metabolism-flowcharts/#markdown)**　·　[下载离线版 HTML](https://github.com/jessie-dare/metabolism-flowcharts/raw/refs/heads/main/docs/index.html) · [阅读器使用说明](renderer/README.md) · [文件命名规则](renderer/DESIGN.md)
+**[在线打开流程图](https://jessie-dare.github.io/metabolism-flowcharts/)**　·　**[在线阅读 Markdown](https://jessie-dare.github.io/metabolism-flowcharts/#markdown)**　·　[下载离线版 HTML](https://github.com/jessie-dare/metabolism-flowcharts/raw/refs/heads/gh-pages/index.html) · [阅读器使用说明](renderer/README.md) · [文件命名规则](renderer/DESIGN.md)
 
-在线版与离线版均可点击箭头或酶名，在右侧阅读反应。切换到「文档」可独立阅读。GitHub 内可直接浏览下方流程图，通过图下的 R 编号进入说明。
+在线版与离线版均可点击箭头或酶名，在气泡中阅读反应。主要分子的结构直接显示在反应式中，点击可放大。切换到「文档」可独立阅读。GitHub 内可直接浏览下方流程图，通过图下的 R 编号进入说明。
 
-![交互版实测画面：左侧选中顺乌头酸酶连线，右侧打开 R21 柠檬酸异构化](assets/atlas.png)
+![选中丙酮酸脱氢酶复合体连线，气泡内展示 R17 丙酮酸氧化脱羧的图文反应式](assets/atlas.png)
 
 <a id="markdown"></a>
 
@@ -21,11 +21,7 @@
 
 **柠檬酸变成异柠檬酸时，少了一个碳吗？** 打开 [R21 · 柠檬酸异构化](edges/柠檬酸--异柠檬酸.md) 可以看到这一步的碳收支。
 
-> 柠檬酸 6C ⇌ 顺乌头酸 6C ⇌ 异柠檬酸 6C
-
-![柠檬酸](assets/structures/cit.svg)
-![顺乌头酸](assets/structures/acon.svg)
-![异柠檬酸](assets/structures/iso.svg)
+> <img src="assets/structures/cit.svg" width="28%" align="middle" alt="柠檬酸"> ⇌ <img src="assets/structures/acon.svg" width="28%" align="middle" alt="顺乌头酸"> ⇌ <img src="assets/structures/iso.svg" width="28%" align="middle" alt="异柠檬酸">
 
 顺乌头酸酶先脱水再加水，改变羟基所在位置。这一步保留全部六个碳。到 [R22 · 异柠檬酸氧化脱羧](edges/异柠檬酸--α-酮戊二酸.md) 才释放 CO₂。
 

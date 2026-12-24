@@ -4,16 +4,9 @@
 
 ## 反应与碳流
 
-> NADH + H⁺ + Q → NAD⁺ + QH₂
+> ![NADH](../assets/structures/nadh.svg) + H⁺ + ![Q](../assets/structures/q.svg) → ![NAD⁺](../assets/structures/nad.svg) + ![QH₂](../assets/structures/qh.svg)
 
 复合体Ⅰ将电子经黄素和铁硫中心交给泛醌，同时驱动质子由基质移向膜间隙。碳骨架不参与电子传递。
-
-## 结构示意
-
-![NADH结构示意图](../assets/structures/nadh.svg)
-![泛醌（Q）结构示意图](../assets/structures/q.svg)
-![NAD⁺结构示意图](../assets/structures/nad.svg)
-![泛醇（QH₂）结构示意图](../assets/structures/qh.svg)
 
 *R 省略其余基团，仅展示参与氧化还原的部分。图示主要连接关系，省略部分立体信息与电荷。*
 

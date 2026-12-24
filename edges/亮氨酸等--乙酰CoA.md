@@ -4,15 +4,9 @@
 
 ## 反应与碳流
 
-> 亮氨酸 → 多步转化 → 乙酰CoA 与乙酰乙酸
+> ![亮氨酸](../assets/structures/leu.svg) → 多步转化 → ![乙酰CoA](../assets/structures/ac.svg) 与![乙酰乙酸](../assets/structures/aa.svg)
 
 图中按碳片段的去向分组。异亮氨酸还有丙酰CoA 分支；苏氨酸可经乙醛、乙酸形成乙酰CoA；色氨酸可经犬尿氨酸途径分解。不同物种的途径有差异。
-
-## 结构示意
-
-![亮氨酸结构示意图](../assets/structures/leu.svg)
-![乙酰CoA结构示意图](../assets/structures/ac.svg)
-![乙酰乙酸结构示意图](../assets/structures/aa.svg)
 
 *图示主要连接关系，省略部分立体信息与电荷。*
 

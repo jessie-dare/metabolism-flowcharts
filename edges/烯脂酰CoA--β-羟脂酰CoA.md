@@ -4,14 +4,9 @@
 
 ## 反应与碳流
 
-> 反式 Δ²-烯脂酰CoA + 水 → L-β-羟脂酰CoA
+> ![反式 Δ²-烯脂酰CoA](../assets/structures/en.svg) + 水 → ![L-β-羟脂酰CoA](../assets/structures/hy.svg)
 
 烯脂酰CoA 水合酶使双键加水，在 β 碳引入羟基，为再次脱氢做准备。
-
-## 结构示意
-
-![烯脂酰CoA结构示意图](../assets/structures/en.svg)
-![β-羟脂酰CoA结构示意图](../assets/structures/hy.svg)
 
 *R 或带编号的 R 表示烃链，各图链长可不同。图示主要连接关系，省略部分立体信息与电荷。*
 

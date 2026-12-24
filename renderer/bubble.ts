@@ -24,13 +24,19 @@ export function createBubble(box: HTMLElement, stage: HTMLElement) {
     const cx = clamp(r.left + r.width / 2, left, right);
     const cy = clamp(r.top + r.height / 2, top, bottom);
     const gap = 26;
-    const width = Math.min(380, right - left);
-    const east = right - r.right - gap >= width;
-    const west = !east && r.left - left - gap >= width;
+    const reaction = box.querySelector("article.reaction") !== null;
+    const roomRight = right - r.right - gap, roomLeft = r.left - left - gap;
+    const room = Math.max(roomRight, roomLeft);
+    // A reaction can use the available space beside its anchor. When neither
+    // side fits a legible equation, use the full width above or below instead.
+    const preferred = reaction ? 820 : 380;
+    const width = Math.min(preferred, right - left, reaction && room >= 560 ? room : Infinity);
+    const east = roomRight >= width;
+    const west = !east && roomLeft >= width;
     const side = east || west;
     const below = bottom - r.bottom >= r.top - top;
     const space = below ? bottom - r.bottom : r.top - top;
-    const height = Math.min(482, bottom - top, side ? Infinity : Math.max(180, space - gap));
+    const height = Math.min(reaction ? 560 : 482, bottom - top, side ? Infinity : Math.max(180, space - gap));
     const edge = east ? "left" : west ? "right" : below ? "top" : "bottom";
     box.dataset.edge = edge;
     box.style.width = width + "px";

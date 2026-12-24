@@ -4,16 +4,9 @@
 
 ## 反应与碳流
 
-> GTP + ADP ⇌ GDP + ATP
+> ![GTP](../assets/structures/gtp.svg) + ![ADP](../assets/structures/adp.svg) ⇌ ![GDP](../assets/structures/gdp.svg) + ![ATP](../assets/structures/atp.svg)
 
 核苷二磷酸激酶将末端磷酸基转给 ADP。琥珀酰CoA 反应生成的 GTP 可折算为一个 ATP 当量，不能重复计入两次。
-
-## 结构示意
-
-![GTP结构示意图](../assets/structures/gtp.svg)
-![ADP结构示意图](../assets/structures/adp.svg)
-![GDP结构示意图](../assets/structures/gdp.svg)
-![ATP结构示意图](../assets/structures/atp.svg)
 
 *图示主要连接关系，省略部分立体信息与电荷。*
 

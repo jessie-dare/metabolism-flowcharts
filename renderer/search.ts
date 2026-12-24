@@ -1,3 +1,5 @@
+import { plainFormula } from "./equation.ts";
+
 export function setupSearch(
   files: Record<string, string>,
   open: (path: string) => void,
@@ -10,7 +12,7 @@ export function setupSearch(
     .map(([path, body]) => ({
       path,
       title: body.split("\n")[0].slice(2),
-      text: body.split("## 对应连线")[0].toLowerCase(),
+      text: plainFormula(body.split("## 对应连线")[0]).toLowerCase(),
     }));
   function update() {
     const q = input.value.trim().toLowerCase();

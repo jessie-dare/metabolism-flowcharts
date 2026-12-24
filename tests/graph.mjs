@@ -10,6 +10,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { catalog } from "../renderer/catalog.ts";
+import { plainFormula } from "../renderer/equation.ts";
 import { parse } from "../renderer/parser.ts";
 const { files, aliases } = catalog(".");
 const available = new Set([...Object.keys(files), ...Object.keys(aliases)]);
@@ -105,13 +106,32 @@ test("每篇反应和节点正文均有可访问的结构图", () => {
   }
 });
 
-test("反应和节点都标有课件页码，糖环与开链图按反应切换", () => {
+test("反应和节点都有课件页码，只有节点保留独立的结构图小节", () => {
   for (const [path, source] of Object.entries(files)) {
     if (path.endsWith("/README.md")) continue;
     assert.match(source, /^- 《.+》第 [0-9、–]+ 页/m, path);
-    assert.equal(source.match(/^## 结构示意$/gm)?.length, 1, path);
+    if (path.startsWith("nodes/")) {
+      assert.equal(source.match(/^## 结构示意$/gm)?.length, 1, path);
+      continue;
+    }
+    assert.doesNotMatch(source, /结构示意|\/co2\.svg/i, path);
+    const quote = source.match(/^## 反应与碳流\n\n((?:>.*\n)+)/m)?.[1];
+    assert.ok(quote?.match(/[→⇌]/), path);
+    assert.match(quote, /!\[.+?\]\(\.\.\/assets\/structures\//, path);
+    assert.doesNotMatch(source.replace(quote, ""), /!\[/, path);
+    assert.doesNotMatch(plainFormula(quote), /!\[|\.svg/, path);
   }
+  assert.match(files["nodes/CO₂.md"], /co2\.svg/);
+});
+
+test("反应式保留系数、方向和中间体，悬浮与搜索使用图注还原文字", () => {
   const reaction = (id) => files[resolve("reactions/" + id + ".md")];
+  const formula = (id) => plainFormula(reaction(id).match(/^> (.+)/m)[1]);
+  assert.equal(formula("R17"), "丙酮酸 + CoA-SH + NAD⁺ → 乙酰CoA + CO₂ + NADH + H⁺");
+  assert.equal(formula("R21"), "柠檬酸 ⇌ 顺乌头酸 ⇌ 异柠檬酸");
+  assert.match(formula("R41"), /\+ 7 CO₂$/);
+  assert.match(reaction("R16"), /lactone\.svg.*→.*pg6\.svg/);
+  assert.match(reaction("R30"), /pa\.svg.*→.*dag\.svg/);
   assert.match(reaction("R04"), /fbp-ring\.svg/);
   assert.match(reaction("R06"), /fbp\.svg/);
   assert.match(reaction("R51"), /mm\.svg[\s\S]*mml\.svg/);
