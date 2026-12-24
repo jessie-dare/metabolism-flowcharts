@@ -7,6 +7,9 @@ import { parse } from "./parser.ts";
 import "./style.css";
 import structureStyle from "./structures.css?inline";
 import "./structures.css";
+import themeStyle from "./theme.css?inline";
+import "./theme.css";
+import { themeDiagram } from "./theme.ts";
 
 const diagrams = import.meta.glob<string>("../diagrams/*.mmd", {
   query: "?raw",
@@ -165,8 +168,8 @@ function tab(path: string) {
     .join("");
   const blob = new Blob(
     [
-      '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>代谢图谱</title><style>body{margin:5vh auto;padding:16px;max-width:680px;font:17px/1.9 system-ui;color:#173740}a{color:#08766c}blockquote{margin:0;padding:4px 16px;background:#e9f7f4}</style>',
-      "<style>" + structureStyle + "</style>",
+      `<!doctype html><html class="${document.documentElement.classList.contains("dark") ? "dark" : ""}"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>代谢图谱</title><style>body{margin:5vh auto;padding:16px;max-width:680px;font:17px/1.9 system-ui;color:#173740}a{color:#08766c}blockquote{margin:0;padding:4px 16px;background:#e9f7f4}</style>`,
+      "<style>" + structureStyle + themeStyle + "</style>",
       "<button disabled>返回</button>",
       html,
       `<script>
@@ -256,6 +259,7 @@ async function draw() {
     const { svg } = await mermaid.render("plot", code);
     stage.innerHTML = svg;
     const root = stage.querySelector("svg")!;
+    themeDiagram(root);
     root.style.cssText = "width:100%;height:100%;display:block";
     const node = (id: string) =>
       root.querySelector('[id^="plot-flowchart-' + id + '-"].node');

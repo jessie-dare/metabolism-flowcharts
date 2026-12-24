@@ -1,0 +1,153 @@
+/* Dark theme tokens override the light palette from style.css. */
+:root.dark {
+  color-scheme: dark;
+  --bg: #0a161c;
+  --canvas: #0d1a21;
+  --dot: #253a43;
+  --surface: #14262e;
+  --surface-glass: rgba(17, 33, 40, 0.86);
+  --surface-muted: #0c1a21;
+  --surface-hover: rgba(255, 255, 255, 0.08);
+  --border: #2a414b;
+  --border-strong: #3d5a66;
+
+  --text: #e6f1f4;
+  --text-2: #b4c9d1;
+  --text-3: #7f99a4;
+
+  --accent: #69e0ce;
+  --accent-strong: #98f2e3;
+  --accent-soft: #183c39;
+  --accent-softer: #112b2c;
+  --accent-ring: rgba(105, 224, 206, 0.35);
+  --accent-solid: #5fd8c6;
+  --accent-solid-hover: #7ee6d6;
+  --accent-contrast: #0d2328;
+  --canvas-glow: rgba(105, 224, 206, 0.06);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-bubble: 0 0 0 1px var(--border), 0 18px 50px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+:root.dark body {
+  background: var(--bg);
+  color: var(--text);
+}
+:root.dark a {
+  color: var(--accent);
+}
+:root.dark #search kbd {
+  color: rgba(13, 35, 40, 0.72);
+  background: rgba(13, 35, 40, 0.1);
+  border-color: rgba(13, 35, 40, 0.14);
+}
+:root.dark #search {
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+:root.dark #tip {
+  background: #223f4a;
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+}
+:root.dark .switch input {
+  background: #3a535e;
+}
+:root.dark .switch input::after {
+  background: #eef7f9;
+}
+
+/* Standalone reading tab opened via 「新标签页」. */
+:root.dark body > button {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+}
+:root.dark blockquote {
+  background: var(--accent-softer);
+  color: var(--text);
+  border-left-color: var(--accent);
+}
+:root.dark article .structure {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+  background: transparent;
+}
+:root.dark .search-shell section button[aria-selected="true"] small {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Mermaid diagram palette. themeDiagram() rewrites inline classDef colors to
+   the --node-* variables below, so switching themes keeps the same SVG. */
+#stage .flowchart-link {
+  stroke: var(--edge-color, #7b98a2);
+}
+:root.dark #stage .node {
+  --node-fill: #1d343d;
+  --node-stroke: #8fb3be;
+  --node-color: #e6f1f4;
+}
+:root.dark #stage .node:is(.hub, .key, .glucogenic) {
+  --node-fill: #4a2229;
+  --node-stroke: #ff8b8b;
+  --node-color: #ffdadb;
+}
+:root.dark #stage .node:is(.carbon, .bypass, .ketogenic, .tca) {
+  --node-fill: #12382d;
+  --node-stroke: #5fe0a4;
+  --node-color: #c2fbe0;
+}
+:root.dark #stage .node:is(.energy, .ketone) {
+  --node-fill: #463616;
+  --node-stroke: #f2c45e;
+  --node-color: #ffecb0;
+}
+:root.dark #stage .node.sugar {
+  --node-fill: #1a3457;
+  --node-stroke: #7fb2ff;
+  --node-color: #d8ebff;
+}
+:root.dark #stage .node.amino {
+  --node-fill: #35294f;
+  --node-stroke: #c39cff;
+  --node-color: #eedcff;
+}
+:root.dark #stage .node.fat {
+  --node-fill: #472d1c;
+  --node-stroke: #ff9c5e;
+  --node-color: #ffdec4;
+}
+:root.dark #stage .node rect {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.45));
+}
+:root.dark #stage .node:is(.hot, .selected) rect {
+  filter: drop-shadow(0 4px 12px rgba(105, 224, 206, 0.35));
+}
+:root.dark #stage .node .label p {
+  color: var(--node-color);
+}
+:root.dark #stage .flowchart-link {
+  stroke: var(--dark-edge, #93b2bd);
+}
+:root.dark #stage marker path {
+  fill: #93b2bd;
+  stroke: #93b2bd;
+}
+:root.dark #stage .cluster rect {
+  fill: rgba(255, 255, 255, 0.03) !important;
+  stroke: var(--border) !important;
+}
+:root.dark #stage :is(.edgeLabel, .cluster-label, .nodeLabel, .label, .label p) {
+  color: var(--text);
+}
+:root.dark #stage :is(span.edgeLabel, .labelBkg) {
+  background: #12242c;
+}

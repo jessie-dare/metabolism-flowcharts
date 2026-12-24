@@ -13,6 +13,7 @@
   --surface: #ffffff;
   --surface-glass: rgba(255, 255, 255, 0.84);
   --surface-muted: #edf4f5;
+  --surface-hover: rgba(255, 255, 255, 0.6);
   --border: #dce7eb;
   --border-strong: #c8d9df;
 
@@ -25,10 +26,16 @@
   --accent-soft: #e0f4f0;
   --accent-softer: #f0faf8;
   --accent-ring: rgba(8, 122, 112, 0.3);
+  --accent-solid: #087a70;
+  --accent-solid-hover: #05635a;
+  --accent-contrast: #ffffff;
+  --canvas-glow: rgba(8, 122, 112, 0.07);
 
   --shadow-sm: 0 1px 2px rgba(16, 46, 56, 0.07);
   --shadow-md: 0 2px 6px rgba(16, 46, 56, 0.07), 0 1px 2px rgba(16, 46, 56, 0.05);
   --shadow-lg: 0 18px 50px rgba(16, 46, 56, 0.16), 0 2px 8px rgba(16, 46, 56, 0.06);
+  --shadow-bubble: 0 0 0 1px var(--border), 0 18px 50px rgba(16, 46, 56, 0.2),
+    0 2px 6px rgba(16, 46, 56, 0.05);
 
   --radius-sm: 8px;
   --radius-md: 12px;
@@ -144,7 +151,7 @@ header strong {
   gap: 2px;
   padding: 3px;
   background: var(--surface-muted);
-  border: 1px solid rgba(200, 217, 223, 0.65);
+  border: 1px solid var(--border);
   border-radius: 12px;
 }
 .modes button {
@@ -169,7 +176,7 @@ header strong {
   opacity: 0.75;
 }
 .modes button:hover {
-  background: rgba(255, 255, 255, 0.6);
+  background: var(--surface-hover);
   color: var(--text);
 }
 .modes button[aria-pressed="true"] {
@@ -229,6 +236,63 @@ header strong {
   pointer-events: none;
 }
 
+.theme-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.theme-field .theme-icon {
+  position: absolute;
+  left: 10px;
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.theme-field select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  height: 38px;
+  padding: 0 28px 0 31px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--text-2);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color 0.16s var(--ease),
+    color 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+.theme-field select:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+.theme-field select:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  outline: none;
+}
+.theme-field .chevron {
+  position: absolute;
+  right: 9px;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: var(--text-3);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
 .switch {
   margin-left: auto;
   display: inline-flex;
@@ -278,8 +342,8 @@ header strong {
   gap: 7px;
   padding: 9px 12px;
   border-radius: 10px;
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-solid);
+  color: var(--accent-contrast);
   font-size: 13.5px;
   font-weight: 600;
   white-space: nowrap;
@@ -288,7 +352,7 @@ header strong {
     inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 #search:hover {
-  background: var(--accent-strong);
+  background: var(--accent-solid-hover);
 }
 #search svg {
   width: 15px;
@@ -311,7 +375,7 @@ main {
   position: relative;
   height: calc(100dvh - var(--header-h));
   background:
-    radial-gradient(1100px 460px at 50% -8%, rgba(8, 122, 112, 0.07), transparent 62%),
+    radial-gradient(1100px 460px at 50% -8%, var(--canvas-glow), transparent 62%),
     radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 0) 0 0 / 20px 20px,
     var(--canvas);
   cursor: grab;
@@ -348,6 +412,9 @@ main {
   stroke-width: 2.5px !important;
   vector-effect: non-scaling-stroke;
 }
+#stage .node:is(.hot, .selected) {
+  --node-stroke: var(--accent) !important;
+}
 #stage .edgeLabel span {
   font-size: 12px;
   font-weight: 500;
@@ -359,6 +426,11 @@ main {
 #stage .edgeLabel:is(.hot, .selected) span {
   color: var(--accent-strong) !important;
   background: var(--accent-soft) !important;
+}
+#stage .edgeLabel span p {
+  margin: 0;
+  background: transparent;
+  color: inherit;
 }
 
 /* Soften Mermaid's default primitives into a modern card-like look. */
@@ -410,7 +482,7 @@ nav {
   gap: 2px;
   padding: 5px;
   background: var(--surface-glass);
-  border: 1px solid rgba(200, 217, 223, 0.85);
+  border: 1px solid var(--border);
   border-radius: 14px;
   box-shadow: var(--shadow-md);
   backdrop-filter: blur(14px) saturate(1.3);
@@ -444,9 +516,9 @@ footer {
   bottom: 22px;
   z-index: 1;
   padding: 7px 12px;
-  border: 1px solid rgba(208, 224, 229, 0.8);
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--surface-glass);
   color: var(--text-3);
   font-size: 12.5px;
   line-height: 1.4;
@@ -602,7 +674,7 @@ article blockquote {
   background: var(--accent-softer);
   border-left: 3px solid var(--accent);
   border-radius: 0 10px 10px 0;
-  color: #0a5c54;
+  color: var(--accent-strong);
 }
 article code {
   font-family: var(--font-mono);
@@ -731,10 +803,7 @@ dialog::backdrop {
   z-index: 2;
   border-radius: 18px;
   background: var(--surface);
-  box-shadow:
-    0 0 0 1px var(--border),
-    0 18px 50px rgba(16, 46, 56, 0.2),
-    0 2px 6px rgba(16, 46, 56, 0.05);
+  box-shadow: var(--shadow-bubble);
 }
 #bubble[data-edge] aside {
   position: relative;
@@ -813,8 +882,11 @@ dialog::backdrop {
 .reading .map-field {
   display: none;
 }
-.reading #search {
+.reading .theme-field {
   margin-left: auto;
+}
+.reading #search {
+  margin-left: 0;
 }
 .reading main {
   visibility: hidden;
@@ -893,8 +965,12 @@ dialog::backdrop {
     width: 150px;
     font-size: 13.5px;
   }
-  .switch span {
+  .theme-field select {
+    padding: 0 26px 0 29px;
     font-size: 13px;
+  }
+  .switch span {
+    display: none;
   }
 }
 
@@ -903,7 +979,8 @@ dialog::backdrop {
     --header-h: 102px;
   }
   header {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
     align-content: center;
     gap: 6px;
     padding: 0 10px;
@@ -915,26 +992,44 @@ dialog::backdrop {
     padding: 6px 8px;
     font-size: 13px;
   }
+  .modes {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+  }
   .map-field {
-    order: 1;
-    flex: 1 0 100%;
+    grid-column: 1 / 4;
+    grid-row: 2;
+    width: 100%;
     margin-left: 0;
   }
   .map-field select {
     width: 100%;
   }
+  .theme-field {
+    grid-column: 4;
+    grid-row: 2;
+    justify-self: end;
+  }
   .switch {
-    margin-left: auto;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin-left: 0;
     gap: 6px;
   }
   .switch span {
-    font-size: 12.5px;
+    display: inline;
   }
   #search {
+    grid-column: 4;
+    grid-row: 1;
+    justify-self: end;
     padding: 8px 9px;
     font-size: 13px;
   }
   .reading header {
+    display: flex;
     height: 62px;
     flex-wrap: nowrap;
   }
@@ -959,11 +1054,39 @@ dialog::backdrop {
   .modes button span {
     font-size: 12.5px;
   }
+  .theme-field .theme-icon {
+    left: 8px;
+    width: 14px;
+    height: 14px;
+  }
+  .theme-field select {
+    padding: 0 24px 0 27px;
+    font-size: 12.5px;
+  }
   .search-shell section {
     height: min(50dvh, 360px);
   }
   .reading aside {
     padding: 0 15px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .modes button svg,
+  .theme-field .theme-icon {
+    display: none;
+  }
+  .modes button {
+    padding: 6px 7px;
+  }
+  #search {
+    padding: 8px;
+  }
+  #search span {
+    display: none;
+  }
+  .theme-field select {
+    padding: 0 22px 0 9px;
   }
 }
 
