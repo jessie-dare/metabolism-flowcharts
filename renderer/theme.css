@@ -36,7 +36,7 @@
   background: var(--bg);
   color: var(--text);
 }
-:root.dark a {
+:root.dark a:not([class]) {
   color: var(--accent);
 }
 :root.dark #search kbd {

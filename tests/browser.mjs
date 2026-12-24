@@ -21,6 +21,15 @@ try {
   );
   assert.ok(await page.locator("#wiki-page").isVisible());
   assert.equal(await page.locator("#atlas-chapter").isVisible(), false);
+  await page.selectOption("#theme", "dark");
+  assert.equal(
+    await page
+      .locator(".wiki-btn.primary")
+      .first()
+      .evaluate((btn) => getComputedStyle(btn).color),
+    "rgb(13, 35, 40)",
+  );
+  await page.selectOption("#theme", "system");
   const sugarToggle = page.locator(
     '.wiki-chapter[data-chapter="sugar"] .wiki-chapter-toggle',
   );
