@@ -4,18 +4,11 @@
 
 ## 反应与碳流
 
-> 乙酰基 + 7 个丙二酰基 → 软脂酸 + 7 CO₂
+> ![乙酰基](../assets/structures/ac.svg) + 7 个![丙二酰基](../assets/structures/mco.svg) → ![软脂酸](../assets/structures/pal.svg) + 7 CO₂
 
 脂肪酸合酶以乙酰基起始，每轮脱羧缩合、还原、脱水、再还原，净延长 2C。七轮共使用 14 NADPH。软脂酸属于脂肪酸，图中的归类连线不代表额外反应。
 
-## 结构示意
-
-![乙酰CoA结构示意图](../assets/structures/ac.svg)
-![丙二酰CoA结构示意图](../assets/structures/mco.svg)
-![软脂酸结构示意图](../assets/structures/pal.svg)
-![CO₂结构示意图](../assets/structures/co2.svg)
-
-*图示主要连接关系，省略部分立体信息与电荷。*
+*乙酰基和丙二酰基用相应的 CoA 硫酯表示。图示主要连接关系，省略部分立体信息与电荷。*
 
 ## 对应连线
 

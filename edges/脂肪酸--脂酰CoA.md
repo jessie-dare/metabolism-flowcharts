@@ -4,14 +4,9 @@
 
 ## 反应与碳流
 
-> 脂肪酸 + CoA-SH + ATP → 脂酰CoA + AMP + PPi
+> ![脂肪酸](../assets/structures/fa.svg) + CoA-SH + ATP → ![脂酰CoA](../assets/structures/fac.svg) + AMP + PPi
 
 脂酰CoA 合成酶经脂酰腺苷酸中间体形成硫酯。焦磷酸随后水解，活化消耗相当于两个高能磷酸键的能量。
-
-## 结构示意
-
-![脂肪酸结构示意图](../assets/structures/fa.svg)
-![脂酰CoA结构示意图](../assets/structures/fac.svg)
 
 *R 或带编号的 R 表示烃链，各图链长可不同。图示主要连接关系，省略部分立体信息与电荷。*
 

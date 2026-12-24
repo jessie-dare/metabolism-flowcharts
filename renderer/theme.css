@@ -151,3 +151,23 @@
 :root.dark #stage :is(span.edgeLabel, .labelBkg) {
   background: #12242c;
 }
+
+/* Inline reaction equations */
+:root.dark .reaction > p:has(> em:only-child) {
+  color: var(--text-2);
+}
+:root.dark .reaction blockquote {
+  background: #10232b;
+  color: var(--text);
+}
+:root.dark .structure-zoom button {
+  background: var(--surface);
+}
+:root.dark .reaction button.drawing,
+:root.dark .structure-zoom img {
+  mix-blend-mode: screen;
+}
+:root.dark .structure-zoom img {
+  filter: invert(1) hue-rotate(180deg);
+  background: transparent;
+}

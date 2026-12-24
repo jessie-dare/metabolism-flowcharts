@@ -4,14 +4,9 @@
 
 ## 反应与碳流
 
-> 膜外长链脂酰CoA → 脂酰肉碱 → 基质脂酰CoA
+> ![膜外长链脂酰CoA](../assets/structures/fac.svg) → ![脂酰肉碱](../assets/structures/car.svg) → ![基质脂酰CoA](../assets/structures/fac.svg)
 
 肉碱脂酰转移酶Ⅰ将脂酰基转给肉碱，经转位酶过内膜后，转移酶Ⅱ再将脂酰基交给基质内的 CoA。转运中链长不变。
-
-## 结构示意
-
-![脂酰CoA结构示意图](../assets/structures/fac.svg)
-![脂酰肉碱结构示意图](../assets/structures/car.svg)
 
 *R 或带编号的 R 表示烃链，各图链长可不同。图示主要连接关系，省略部分立体信息与电荷。*
 

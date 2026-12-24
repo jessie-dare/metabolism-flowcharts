@@ -14,13 +14,15 @@ article .structure {
   background: var(--surface, #ffffff);
   box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 46, 56, 0.07));
 }
-article p:has(> .structure) + p:has(> em) {
+article p:has(> .structure) + p:has(> em),
+.reaction > p:has(> em:only-child) {
   color: #506971;
   font-size: 0.87em;
   line-height: 1.6;
   margin-top: 0;
 }
-article p:has(> .structure) + p > em {
+article p:has(> .structure) + p > em,
+.reaction > p > em {
   font-style: normal;
 }
 article {
@@ -29,5 +31,135 @@ article {
 @container (min-width: 660px) {
   article p:has(> .structure:nth-child(3):last-child) .structure {
     width: calc((100% - 20px) / 3);
+  }
+}
+
+/* The same Markdown is used by the anchored bubble, reader and offline tab. */
+.reaction > p {
+  text-wrap: pretty;
+}
+.reaction blockquote {
+  margin: 10px 0 16px;
+  border: 0;
+  border-radius: 10px;
+  padding: clamp(8px, 1.8cqi, 16px);
+  background: #f4f9f8;
+  color: inherit;
+}
+.reaction blockquote > strong {
+  display: block;
+  margin: 14px 0 4px;
+  font-size: .9em;
+  letter-spacing: 0;
+  text-align: center;
+}
+.equation,
+.terms {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(5px, 1.2cqi, 12px);
+}
+.equation {
+  flex-direction: var(--direction, row);
+  margin: 0;
+  font-size: clamp(14px, 2.55cqi, 18px);
+  line-height: 1.45;
+}
+.equation + .equation {
+  margin-top: 12px;
+}
+.terms {
+  display: var(--group, contents);
+  width: 100%;
+}
+.reagent {
+  white-space: nowrap;
+  word-spacing: .15em;
+}
+.reaction-arrow {
+  color: var(--accent, #08766c);
+  font: 1.85em/1 system-ui, sans-serif;
+  font-variant-emoji: text;
+  transform: rotate(var(--turn, 0deg));
+}
+.molecule {
+  --paper: 288;
+  flex: var(--paper) 1 0;
+  min-width: 0;
+  max-width: calc(var(--paper) * var(--scale, .84px));
+  text-align: center;
+  color: var(--accent, #08665f);
+}
+.molecule:has([data-compact]) {
+  --paper: 226;
+}
+.molecule:has([data-ring]) {
+  --paper: 320;
+}
+/* The drawings occupy the upper 154 of 186 SVG units. Crop the baked-in
+   caption and only the empty horizontal margin, keeping bonds proportional. */
+.reaction button.drawing {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: zoom-in;
+  aspect-ratio: var(--paper) / 154;
+  overflow: hidden;
+  mix-blend-mode: multiply;
+}
+.drawing img.structure {
+  display: block;
+  width: 100%;
+  height: calc(100% * 186 / 154);
+  object-fit: cover;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.compound {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(12px, 2cqi, 15px);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+dialog.structure-zoom {
+  width: min(94vw, 560px, 145dvh);
+  max-width: none;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+}
+dialog.structure-zoom::backdrop {
+  background: #08191fb3;
+}
+.structure-zoom button,
+.structure-zoom img {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 0;
+  cursor: zoom-out;
+  background: white;
+}
+@container (width < 640px) {
+  .equation.long {
+    --direction: column;
+    --group: flex;
+    --turn: 90deg;
+    --scale: .64px;
+  }
+}
+@container (width < 524px) {
+  .equation:not(.short) {
+    --direction: column;
+    --group: flex;
+    --turn: 90deg;
+    --scale: .64px;
   }
 }

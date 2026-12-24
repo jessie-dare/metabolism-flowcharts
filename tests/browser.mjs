@@ -26,6 +26,31 @@ try {
   const label = page.locator(
     '.edgeLabel[data-doc="edges/柠檬酸--异柠檬酸.md"]',
   );
+  const bubble = page.locator("#bubble");
+  const waitForBubble = () =>
+    bubble.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  const r17 = page.locator('.edgeLabel[data-doc="edges/丙酮酸--乙酰CoA.md"]');
+  const equation = page.locator("article blockquote .equation").first();
+  const formula = "丙酮酸 + CoA-SH + NAD⁺ → 乙酰CoA + CO₂ + NADH + H⁺";
+  await r17.hover();
+  assert.equal(await page.innerText("#tip"), formula);
+  await r17.click();
+  await waitForBubble();
+  assert.equal(await equation.textContent(), formula);
+  assert.deepEqual(await equation.locator("img").evaluateAll(images => images.map(img => img.alt)),
+    ["丙酮酸", "乙酰CoA"]);
+  const direction = () => equation.evaluate(line => getComputedStyle(line).flexDirection);
+  assert.equal(await direction(), "row");
+  assert.ok((await bubble.boundingBox()).width > 540);
+  const zoom = page.locator("dialog.structure-zoom[open] img");
+  await equation.getByRole("button", { name: "放大丙酮酸的结构图" }).click();
+  await zoom.evaluate(img => img.decode());
+  assert.equal(await zoom.getAttribute("alt"), "丙酮酸");
+  assert.ok((await zoom.boundingBox()).width > 320);
+  await page.keyboard.press("Escape");
+  assert.equal(await zoom.count(), 0);
+  assert.ok(await equation.isVisible());
+  await page.keyboard.press("Escape");
 
   assert.match(await page.locator(".nodes").first().textContent(), /柠檬酸 6C/);
   await label.hover();
@@ -34,8 +59,7 @@ try {
     page.locator(".svg-pan-zoom_viewport").getAttribute("transform");
   const before = await camera();
   await label.click();
-  const bubble = page.locator("#bubble");
-  await bubble.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  await waitForBubble();
   await page.emulateMedia({ colorScheme: "dark" });
   const scheme = () => page.evaluate(() => getComputedStyle(document.body).colorScheme);
   await page.waitForSelector("html.dark");
@@ -132,6 +156,7 @@ try {
   assert.match(await page.innerText("article"), /第 83 页/);
   await page.click("#back");
   assert.equal(await page.innerText("article h1"), "柠檬酸");
+  assert.match(await page.innerText("article"), /结构示意/);
   await page.click("#search");
   await page.fill("dialog input", "顺乌头酸酶");
   await page.press("dialog input", "Enter");
@@ -142,7 +167,27 @@ try {
   const tab = await popup;
   assert.match(await tab.innerText("article:visible h1"), /R21/);
   assert.equal(await tab.evaluate(() => getComputedStyle(document.body).colorScheme), "dark");
-  await tab.locator("article:visible img.structure").first().evaluate(img => img.decode());
+  await tab.locator("article:visible button.drawing").first().click();
+  await tab.locator("dialog.structure-zoom img").click();
+  assert.equal(await tab.locator("dialog[open]").count(), 0);
+  const reactions = tab.locator("article.reaction");
+  assert.equal(await reactions.count(), 64);
+  await reactions.locator("img.structure").evaluateAll(images =>
+    Promise.all(images.map(img => img.decode())));
+  for (const width of [1360, 640, 375, 320]) {
+    await tab.setViewportSize({ width, height: 800 });
+    const overflow = await reactions.evaluateAll(articles => {
+      const hidden = articles.filter(a => a.hidden);
+      hidden.forEach(a => a.hidden = false);
+      const bad = articles.filter(a => {
+        const quote = a.querySelector("blockquote");
+        return !quote.querySelector(".equation") || quote.scrollWidth > quote.clientWidth + 1;
+      }).map(a => a.id);
+      hidden.forEach(a => a.hidden = true);
+      return bad;
+    });
+    assert.deepEqual(overflow, [], "反应式超出页面宽度 " + width);
+  }
   await tab.locator("article:visible a").first().click();
   assert.equal(await tab.innerText("article:visible h1"), "反应索引");
   await tab.close();
@@ -152,6 +197,7 @@ try {
     await ready();
     assert.ok(await page.locator(".node rect").evaluateAll(nodes =>
       nodes.length > 0 && nodes.every(node => getComputedStyle(node).fill !== "rgb(255, 255, 255)")));
+    // Some diagrams have only reaction IDs, hidden by default.
     assert.ok(await page.locator(".edgeLabel span p").evaluateAll(labels =>
       labels.every(el => getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)")));
     const file = await page.inputValue("#map");
@@ -192,7 +238,7 @@ try {
   await page.keyboard.press("Escape");
   await settle();
   await page.locator(".node.linked").first().click();
-  await bubble.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  await waitForBubble();
   const mobileCard = await bubble.boundingBox();
   assert.ok(mobileCard.x >= 0 && mobileCard.x + mobileCard.width <= 375);
   assert.ok(mobileCard.y >= 98 && mobileCard.y + mobileCard.height <= 750);
@@ -229,6 +275,20 @@ try {
   const map = await page.locator("#map").boundingBox();
   assert.ok(picker.x + picker.width <= 320 && map.x + map.width <= picker.x);
   assert.ok(Math.abs(picker.y - map.y) < 4);
+  await page.click("#search");
+  await page.fill("dialog input", "丙酮酸 + CoA-SH + NAD⁺");
+  await page.press("dialog input", "Enter");
+  await waitForBubble();
+  assert.equal(await r17.evaluate(el => el.classList.contains("selected")), true);
+  assert.equal(await equation.textContent(), formula);
+  assert.equal(await direction(), "column");
+  const mobileFormula = await equation.boundingBox();
+  const panel = await page.locator("aside").boundingBox();
+  assert.ok(mobileFormula.y + mobileFormula.height <= panel.y + panel.height);
+  await equation.getByRole("button", { name: "放大乙酰CoA的结构图" }).click();
+  assert.ok((await zoom.boundingBox()).width <= 320);
+  await zoom.click();
+  assert.ok(await equation.isVisible());
   const example = parse(
     "flowchart TD\n A e1@--> B\n B e2@<-->|酶| C\n %% @link e1 ./reactions/R20.md\n %% @link e2 ./edges/柠檬酸--异柠檬酸.md",
   );

@@ -4,14 +4,9 @@
 
 ## 反应与碳流
 
-> 2 乙酰CoA ⇌ 乙酰乙酰CoA + CoA-SH
+> 2 ![乙酰CoA](../assets/structures/ac.svg) ⇌ ![乙酰乙酰CoA](../assets/structures/aac.svg) + CoA-SH
 
 肝线粒体内，两分子乙酰CoA 经硫解酶催化缩合，得到四碳骨架。
-
-## 结构示意
-
-![乙酰CoA结构示意图](../assets/structures/ac.svg)
-![乙酰乙酰CoA结构示意图](../assets/structures/aac.svg)
 
 *图示主要连接关系，省略部分立体信息与电荷。*
 

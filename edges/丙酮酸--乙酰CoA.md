@@ -4,15 +4,9 @@
 
 ## 反应与碳流
 
-> 丙酮酸 + CoA-SH + NAD⁺ → 乙酰CoA + CO₂ + NADH + H⁺
+> ![丙酮酸](../assets/structures/pyr.svg) + CoA-SH + NAD⁺ → ![乙酰CoA](../assets/structures/ac.svg) + CO₂ + NADH + H⁺
 
 线粒体丙酮酸脱氢酶复合体完成脱羧、氧化和乙酰基转移。这一步不可逆，生成的 NADH 和 CO₂ 要与循环本身的产物分开计算。
-
-## 结构示意
-
-![丙酮酸结构示意图](../assets/structures/pyr.svg)
-![乙酰CoA结构示意图](../assets/structures/ac.svg)
-![CO₂结构示意图](../assets/structures/co2.svg)
 
 *图示主要连接关系，省略部分立体信息与电荷。*
 

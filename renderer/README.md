@@ -2,7 +2,7 @@
 
 ## 阅读
 
-[下载交互版](https://github.com/jessie-dare/metabolism-flowcharts/raw/refs/heads/main/docs/index.html)，或打开构建好的 `dist/index.html`。在「流程图」中点击箭头阅读气泡，切到「文档」可在较宽的页面上阅读。两种模式都支持反应索引和节点索引。默认进入三羧酸循环与呼吸链。点击「顺乌头酸酶」或箭头查看反应，点击「柠檬酸」查看相关反应。按 Esc 或点击画布空白处关闭气泡。滚轮以指针为中心缩放，拖动平移，Shift + 滚轮横移。触屏上可单指拖动、双指缩放和平移。点击「全图」复位。
+[下载交互版](https://github.com/jessie-dare/metabolism-flowcharts/raw/refs/heads/gh-pages/index.html)，或打开构建好的 `dist/index.html`。在「流程图」中点击箭头阅读气泡，切到「文档」可在较宽的页面上阅读。两种模式都支持反应索引和节点索引。默认进入三羧酸循环与呼吸链。点击「顺乌头酸酶」或箭头查看反应，点击「柠檬酸」查看相关反应。按 Esc 或点击画布空白处关闭气泡。滚轮以指针为中心缩放，拖动平移，Shift + 滚轮横移。触屏上可单指拖动、双指缩放和平移。点击「全图」复位。
 
 搜索支持节点名、反应标题、反应正文中的酶名和 R 编号。按 Ctrl/⌘ + K 或 / 快速打开搜索，上下方向键切换条目，按回车打开当前条目。点击文档中的图名可切换流程图。顶部的颜色主题默认跟随系统，也可选择「浅色」或「暗色」；浏览器允许本地存储时会记住选择，切换主题保留当前视野和打开的详情，新标签页沿用打开时的配色。气泡「返回」回到上一篇，Ctrl 或 Cmd 加点击图元可在新标签页阅读。内嵌文档和搜索均可离线使用。
 
@@ -34,4 +34,12 @@ GitHub 的原生预览只显示标准图和下方的说明链接。交互版依�
 
 反应页按反应式中的主要分子排列，途径页展示代表性分子。图中省略部分立体构型与电荷，不能用来判断生理 pH 下的质子化状态。课件页码对应反应说明，键线式由 RDKit 根据手工整理的 SMILES 绘制。糖环和质子转运示意图由 `scripts/course_figures.py` 绘制。节点页末的课件索引汇总相关反应的出处，页码按 PDF 阅读器从 1 开始计数。
 
-在仓库根目录运行 `python -m pip install rdkit` 和 `python scripts/structures.py` 即可更新 SVG 与正文中的「结构示意」小节。请把手工说明放在生成的结构小节和页末课件索引之外。运行 `npm run build && npm test && npm run snapshot` 将图片打包进离线阅读器。
+在反应页「反应与碳流」下的首个引用块里，直接用 Markdown 图片表示主要分子。图片的替代文字会用作图注、悬浮摘要和搜索文本。点击分子可以放大查看完整的 SVG 和原图注，再次点击或按 Esc 关闭。辅因子和系数可直接写在式中，CO₂ 只用文字。R17 的写法如下。
+
+```md
+> ![丙酮酸](../assets/structures/pyr.svg) + CoA-SH + NAD⁺ → ![乙酰CoA](../assets/structures/ac.svg) + CO₂ + NADH + H⁺
+```
+
+不可逆和可逆步骤分别使用 → 和 ⇌。多个反应式用中文分号分开，阅读器会另起一行。总反应略去的中间体可放在同一引用块的下一段，参考 [R16](../reactions/R16.md)。
+
+在仓库根目录运行 `python -m pip install rdkit` 和 `python scripts/structures.py` 可更新 SVG、节点页的「结构示意」和课件索引。脚本保留反应页手工编写的图文反应式。运行 `npm run build && npm test && npm run snapshot` 将图片打包进离线阅读器。
