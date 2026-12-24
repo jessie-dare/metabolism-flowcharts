@@ -59,9 +59,9 @@ export function createBubble(box: HTMLElement, stage: HTMLElement) {
       animation?.cancel();
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         animation = box.animate([
-          { opacity: 0, transform: "scale(.84)" },
-          { opacity: 1, transform: "scale(1)" },
-        ], { duration: 260, easing: "cubic-bezier(.2,.85,.25,1)" });
+          { opacity: 0, transform: "scale(.94) translateY(4px)" },
+          { opacity: 1, transform: "scale(1) translateY(0)" },
+        ], { duration: 220, easing: "cubic-bezier(.2,.85,.25,1)" });
       }
     },
   };

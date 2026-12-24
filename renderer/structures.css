@@ -2,16 +2,17 @@ article p:has(> .structure) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin: 12px 0 8px;
+  gap: 10px;
+  margin: 14px 0 8px;
 }
 article .structure {
   width: min(100%, 320px);
   height: auto;
   box-sizing: border-box;
-  border: 1px solid #dae7e6;
-  border-radius: 10px;
-  background: white;
+  border: 1px solid var(--border, #dce7eb);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  box-shadow: var(--shadow-sm, 0 1px 2px rgba(16, 46, 56, 0.07));
 }
 article p:has(> .structure) + p:has(> em) {
   color: #506971;
@@ -27,6 +28,6 @@ article {
 }
 @container (min-width: 660px) {
   article p:has(> .structure:nth-child(3):last-child) .structure {
-    width: calc((100% - 16px) / 3);
+    width: calc((100% - 20px) / 3);
   }
 }

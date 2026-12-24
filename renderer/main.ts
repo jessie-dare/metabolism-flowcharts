@@ -58,14 +58,18 @@ mermaid.initialize({
   securityLevel: "strict",
   theme: "base",
   themeVariables: {
-    fontFamily: "system-ui, sans-serif",
+    fontFamily:
+      '"Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+    fontSize: "14px",
     primaryColor: "#ffffff",
-    primaryTextColor: "#163642",
-    primaryBorderColor: "#73969c",
-    lineColor: "#58727a",
-    edgeLabelBackground: "#f7fafb",
-    clusterBkg: "#ffffff",
-    clusterBorder: "#cededf",
+    primaryTextColor: "#102e38",
+    primaryBorderColor: "#b6cbd2",
+    lineColor: "#7b98a2",
+    textColor: "#102e38",
+    edgeLabelBackground: "#ffffff",
+    clusterBkg: "#f8fbfc",
+    clusterBorder: "#c6dbe1",
+    tertiaryColor: "#eef5f6",
   },
 });
 let view: ReturnType<typeof navigation> | undefined;

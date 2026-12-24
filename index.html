@@ -3,56 +3,112 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <title>代谢图谱 · Mermaid Link</title>
   </head>
   <body>
     <header>
-      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
-        <rect width="36" height="36" rx="10" fill="#096e66" />
+      <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#10a596" />
+            <stop offset="1" stop-color="#06665d" />
+          </linearGradient>
+        </defs>
+        <rect width="36" height="36" rx="11" fill="url(#brandGrad)" />
         <path
-          d="M10 23L17 10L26 22Z"
+          d="M10.5 23.5 17 10.5l9 11.5"
           fill="none"
-          stroke="white"
-          stroke-width="2"
+          stroke="rgba(255,255,255,.88)"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
         />
-        <g fill="#bdffee">
-          <circle cx="10" cy="23" r="4" />
-          <circle cx="17" cy="10" r="4" />
-          <circle cx="26" cy="22" r="4" />
+        <g fill="#c8fff2">
+          <circle cx="10.5" cy="23.5" r="3.4" />
+          <circle cx="17" cy="10.5" r="3.4" />
+          <circle cx="26" cy="22" r="3.4" />
         </g>
       </svg>
       <strong>代谢图谱</strong>
       <div class="modes" role="group" aria-label="阅读方式">
-        <button id="flow" aria-pressed="true">流程图</button>
-        <button id="read" aria-pressed="false">文档</button>
+        <button id="flow" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3.5" width="6" height="4.5" rx="1.4" />
+            <rect x="15" y="9.5" width="6" height="4.5" rx="1.4" />
+            <rect x="3" y="16" width="6" height="4.5" rx="1.4" />
+            <path d="M9 5.75h3.2a2.8 2.8 0 0 1 2.8 2.8M9 18.25h3.2a2.8 2.8 0 0 0 2.8-2.8" />
+          </svg>
+          <span>流程图</span>
+        </button>
+        <button id="read" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 3.5h6.2L18 8.8V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z" />
+            <path d="M12.7 3.5V9H18M9 13h6M9 17h4" />
+          </svg>
+          <span>文档</span>
+        </button>
       </div>
-      <select id="map" aria-label="代谢途径"></select>
-      <label><input type="checkbox" id="ids" />显示编号</label>
-      <button id="search" aria-label="搜索文档">搜索</button>
+      <div class="map-field">
+        <select id="map" aria-label="代谢途径"></select>
+        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+      <label class="switch" title="在流程图上显示 R 编号">
+        <input type="checkbox" id="ids" />
+        <span>显示编号</span>
+      </label>
+      <button id="search" aria-label="搜索文档">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5" />
+          <path d="m15.5 15.5 4 4" />
+        </svg>
+        <span>搜索</span>
+        <kbd>⌘K</kbd>
+      </button>
     </header>
     <dialog aria-label="搜索文档">
-      <div>
-        <div class="bar">
+      <div class="search-shell">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 4 4" />
+          </svg>
           <input
             type="search"
             aria-label="搜索反应或节点"
-            placeholder="输入代谢物、酶名或 R 编号"
-          /><button aria-label="关闭搜索">×</button>
+            placeholder="搜索代谢物、酶名或 R 编号"
+          />
+          <kbd>Esc</kbd>
+          <button class="icon-btn" aria-label="关闭搜索">×</button>
         </div>
         <section></section>
+        <div class="search-meta">
+          <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+          <span><kbd>Enter</kbd> 打开</span>
+        </div>
       </div>
     </dialog>
     <main id="stage"></main>
-    <nav>
-      <button id="minus" aria-label="缩小">−</button
-      ><button id="reset" title="适应窗口">全图</button
-      ><button id="plus" aria-label="放大">＋</button>
+    <nav aria-label="缩放控制">
+      <button id="minus" aria-label="缩小" title="缩小">−</button>
+      <button id="reset" title="适应窗口">全图</button>
+      <button id="plus" aria-label="放大" title="放大">＋</button>
     </nav>
     <footer>点击节点、箭头或酶名查看详情 · 滚轮缩放 · 拖动平移</footer>
     <div id="bubble"><aside hidden>
       <div class="bar">
-        <button id="back">返回</button><button id="origin">新标签页 ↗</button
-        ><button id="close" aria-label="关闭">×</button>
+        <button id="back" class="ghost">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.5 5.5 8 12l6.5 6.5" />
+          </svg>
+          返回
+        </button>
+        <button id="origin" class="ghost">
+          新标签页 <span aria-hidden="true">↗</span>
+        </button>
+        <button id="close" class="icon-btn" aria-label="关闭">×</button>
       </div>
       <div id="library">
         <button id="reactions">反应索引</button>
