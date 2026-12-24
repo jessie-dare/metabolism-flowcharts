@@ -147,6 +147,30 @@ dialog.structure-zoom::backdrop {
   cursor: zoom-out;
   background: white;
 }
+.equation.dense {
+  --direction: column;
+  --group: flex;
+  --turn: 90deg;
+  --scale: .64px;
+}
+.equation.dense .terms {
+  flex-wrap: wrap;
+}
+.equation.dense .reagent:last-child {
+  white-space: normal;
+  text-wrap: balance;
+  max-width: 60%;
+  text-align: center;
+}
+.inline-term {
+  white-space: nowrap;
+}
+@container (width < 460px) {
+  .equation.dense .terms:has(.molecule) .reagent:last-child {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
+}
 @container (width < 640px) {
   .equation.long {
     --direction: column;

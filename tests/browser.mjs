@@ -2,6 +2,7 @@ import { chromium } from "playwright-core";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { parse } from "../renderer/parser.ts";
+import {catalog} from "../renderer/catalog.ts";
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM || "/usr/bin/chromium",
   args: ["--no-sandbox"],
@@ -23,6 +24,9 @@ try {
     await page.waitForTimeout(160);
   };
   await ready();
+  const atlas = page.getByRole("tab", { name: "代谢流程图", selected: true });
+  assert.equal(await atlas.count(), 1);
+  assert.ok(await page.getByRole("tabpanel", { name: "代谢流程图" }).locator("#stage").isVisible());
   const label = page.locator(
     '.edgeLabel[data-doc="edges/柠檬酸--异柠檬酸.md"]',
   );
@@ -171,7 +175,19 @@ try {
   await tab.locator("dialog.structure-zoom img").click();
   assert.equal(await tab.locator("dialog[open]").count(), 0);
   const reactions = tab.locator("article.reaction");
-  assert.equal(await reactions.count(), 64);
+  const {data,files}=catalog(".");
+  const illustrated=data.reactions.filter(r=>/^> /m.test(files[r.path]));
+  assert.equal(await reactions.count(),illustrated.length);
+  // Every stoichiometric term must navigate to its own compound in the
+  // standalone tab, including inline cofactors and reversible intermediates.
+  const actualLinks=await reactions.evaluateAll(articles=>Object.fromEntries(articles.map(el=>[el.id,
+    [...el.querySelectorAll("blockquote a")].map(a=>decodeURIComponent(a.hash.slice(1))).sort()
+  ])));
+  const compoundPaths=new Map(data.compounds.map(c=>[c.id,c.path]));
+  for(const r of data.reactions.filter(r=>r.kind!=="overview")){
+    const expected=[...r.inputs,...r.outputs].map(t=>t.compound).concat(r.intermediates).map(id=>compoundPaths.get(id)).sort();
+    assert.deepEqual(actualLinks[r.path],expected,r.id+" 反应式链接");
+  }
   await reactions.locator("img.structure").evaluateAll(images =>
     Promise.all(images.map(img => img.decode())));
   for (const width of [1360, 640, 375, 320]) {
@@ -181,12 +197,13 @@ try {
       hidden.forEach(a => a.hidden = false);
       const bad = articles.filter(a => {
         const quote = a.querySelector("blockquote");
-        return !quote.querySelector(".equation") || quote.scrollWidth > quote.clientWidth + 1;
+        return !quote.querySelector(".equation") || quote.scrollWidth > quote.clientWidth + 1 ||
+          [...quote.querySelectorAll("button.drawing")].some(button=>button.getBoundingClientRect().width < 50);
       }).map(a => a.id);
       hidden.forEach(a => a.hidden = true);
       return bad;
     });
-    assert.deepEqual(overflow, [], "反应式超出页面宽度 " + width);
+    assert.deepEqual(overflow, [], "反应式溢出或结构图被挤压 " + width);
   }
   await tab.locator("article:visible a").first().click();
   assert.equal(await tab.innerText("article:visible h1"), "反应索引");

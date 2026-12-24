@@ -42,7 +42,9 @@
   --radius-lg: 18px;
   --radius-xl: 22px;
 
-  --header-h: 72px;
+  --tabs-h: 50px;
+  --toolbar-h: 62px;
+  --header-h: calc(var(--tabs-h) + var(--toolbar-h));
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -123,7 +125,7 @@ kbd {
 header {
   position: relative;
   z-index: 5;
-  height: var(--header-h);
+  height: var(--toolbar-h);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -134,10 +136,38 @@ header {
   -webkit-backdrop-filter: blur(16px) saturate(1.35);
 }
 .brand-logo {
-  border-radius: 11px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
   box-shadow: 0 2px 8px rgba(6, 102, 93, 0.28);
 }
-header strong {
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: var(--tabs-h);
+  padding: 0 clamp(10px, 2vw, 22px);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.app-bar [role="tablist"] {
+  display: flex;
+  height: 100%;
+  margin-left: 12px;
+  overflow-x: auto;
+}
+.app-bar [role="tab"] {
+  flex: none;
+  padding: 0 14px;
+  border-radius: 0;
+  color: var(--text-2);
+  font-weight: 600;
+}
+.app-bar [aria-selected="true"] {
+  color: var(--accent-strong);
+  box-shadow: inset 0 -3px var(--accent);
+}
+.app-bar strong {
   font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.02em;
@@ -611,6 +641,8 @@ aside {
 
 #library {
   display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   gap: 2px;
   width: fit-content;
   margin: 14px 0 18px;
@@ -927,9 +959,7 @@ dialog::backdrop {
     gap: 8px;
     padding: 0 12px;
   }
-  header strong {
-    display: none;
-  }
+
   .map-field select {
     min-width: 0;
     width: 180px;
@@ -944,7 +974,8 @@ dialog::backdrop {
 
 @media (max-width: 700px) {
   :root {
-    --header-h: 64px;
+    --tabs-h: 44px;
+    --toolbar-h: 58px;
   }
   header {
     gap: 6px;
@@ -976,7 +1007,7 @@ dialog::backdrop {
 
 @media (max-width: 630px) {
   :root {
-    --header-h: 102px;
+    --toolbar-h: 102px;
   }
   header {
     display: grid;
@@ -985,9 +1016,7 @@ dialog::backdrop {
     gap: 6px;
     padding: 0 10px;
   }
-  .brand-logo {
-    display: none;
-  }
+
   .modes button {
     padding: 6px 8px;
     font-size: 13px;
@@ -1034,7 +1063,7 @@ dialog::backdrop {
     flex-wrap: nowrap;
   }
   .reading aside {
-    inset: 70px 0 6px;
+    inset: calc(var(--tabs-h) + 70px) 0 6px;
     width: auto;
     margin: 0;
     border-radius: 0;

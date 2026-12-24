@@ -9,5 +9,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": ["renderer", "vite.config.ts"]
+  "include": ["renderer", "scripts/*.ts", "vite.config.ts"]
 }

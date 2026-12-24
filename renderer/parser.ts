@@ -1,3 +1,11 @@
+export const diagramNames = [
+  "三大物质代谢总览",
+  "糖酵解与糖异生",
+  "三羧酸循环与呼吸链",
+  "氨基酸的七大代谢入口",
+  "脂肪代谢",
+];
+
 // One edge per line. Resolve labels in a first pass so forward references work.
 export function nodeName(label: string) {
   return label
@@ -11,17 +19,19 @@ export function parse(
   source: string,
   showIds = false,
   available: ReadonlySet<string> = new Set(),
+  aliases: Readonly<Record<string, string>> = {},
 ) {
   const links = new Map<string, string>(),
     hints = new Map<string, string>();
   const edges = new Map<string, [string, string]>();
   const nodes = new Map<string, string>();
+  const arrows = new Map<string, string>();
   const lines = source.split(/\r?\n/);
   const pattern =
     /^(\s*([\w-]+)(?:\[.*?\])?\s+)(?:([\w-]+)@)?(<-->|-->|-\.->)(?:\|([^|]*)\|)?\s+([\w-]+)/;
   for (const line of lines) {
     const link = line.match(
-      /^\s*%%\s*@link\s+([\w-]+)\s+(?:\.\/)?((?:nodes|edges|reactions|metabolites)\/[^/\\]+\.md)\s*$/,
+      /^\s*%%\s*@link\s+([\w-]+)\s+(?:\.\/)?((?:nodes|edges|reactions|metabolites|database\/(?:compounds|reactions))\/[^/\\]+\.md)\s*$/,
     );
     const tip = line.match(/^\s*%%\s*@tooltip\s+([\w-]+)\s+"(.+)"\s*$/);
     if (link) {
@@ -47,13 +57,20 @@ export function parse(
           const id = explicit || "autoEdge" + i;
           if (edges.has(id) || nodes.has(id)) throw Error("重复 ID " + id);
           edges.set(id, [from, to]);
+          arrows.set(id, arrow === "<-->" ? "⇌" : "→");
           const r = label.match(/^(R\d+)\b\s*/);
           const file =
             "edges/" + nodes.get(from) + "--" + nodes.get(to) + ".md";
           if (!links.has(id)) {
-            if (available.has(file)) links.set(id, file);
-            else if (r && available.has("reactions/" + r[1] + ".md"))
-              links.set(id, "reactions/" + r[1] + ".md");
+            const byId = r && "reactions/" + r[1] + ".md";
+            if (
+              byId &&
+              available.has(byId) &&
+              (!available.has(file) ||
+                (aliases[byId] ?? byId) !== (aliases[file] ?? file))
+            )
+              links.set(id, byId);
+            else if (available.has(file)) links.set(id, file);
           }
           if (!links.has(id)) return raw;
           const title = r && !showIds ? label.slice(r[0].length) : label;
@@ -70,5 +87,5 @@ export function parse(
       ),
     )
     .join("\n");
-  return { code, links, hints, edges, nodes };
+  return { code, links, hints, edges, nodes, arrows };
 }

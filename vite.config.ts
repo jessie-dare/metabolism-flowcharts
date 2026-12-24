@@ -7,8 +7,13 @@ export default defineConfig({
     viteSingleFile(),
     {
       name: "watch-markdown",
-      handleHotUpdate({ file, server }) {
-        if (file.endsWith(".md")) return server.restart().then(() => []);
+      // The catalog is evaluated with the config. Include file creation and
+      // removal, as well as edits, and only restart once per client update.
+      async hotUpdate({ file, server }) {
+        if (this.environment.name !== "client" || !/\.(md|mmd)$/.test(file))
+          return;
+        await server.restart();
+        return [];
       },
     },
   ],

@@ -1,20 +1,40 @@
+import type { Index } from "./database/index.ts";
 import { plainFormula } from "./equation.ts";
 
 export function setupSearch(
   files: Record<string, string>,
+  db: Index,
   open: (path: string) => void,
 ) {
-  const dialog = document.querySelector("dialog")!;
+  const dialog = document.querySelector(
+    "#atlas-panel dialog",
+  ) as HTMLDialogElement;
   const input = dialog.querySelector("input")!;
   const results = dialog.querySelector("section")!;
   const close = dialog.querySelector("button")!;
   const entries = Object.entries(files)
     .filter(([p]) => !p.endsWith("/README.md"))
-    .map(([path, body]) => ({
-      path,
-      title: body.split("\n")[0].slice(2),
-      text: plainFormula(body.split("## 对应连线")[0]).toLowerCase(),
-    }));
+    .map(([path, body]) => {
+      const item = db.byPath.get(path);
+      const name = body.split("\n")[0].slice(2);
+      const keys = item
+        ? [
+            item.id,
+            item.name,
+            ...("aliases" in item
+              ? [...item.aliases, item.english]
+              : [item.enzyme]),
+          ]
+        : [];
+      return {
+        path,
+        title: name,
+        category: !item ? "节点" : "inputs" in item ? "反应" : "化合物",
+        keys: keys.map((k) => k?.toLowerCase()),
+        keywords: item ? db.keywords(item) : "",
+        text: plainFormula(body.split("## 对应连线")[0]).toLowerCase(),
+      };
+    });
   let buttons: HTMLButtonElement[] = [];
   let active = 0;
 
@@ -38,9 +58,14 @@ export function setupSearch(
     const q = input.value.trim().toLowerCase();
     const rank = (e: (typeof entries)[number]) => {
       const title = e.title.toLowerCase();
-      if (title === q || title.startsWith(q + " ")) return 0;
+      if (title === q || title.startsWith(q + " ") || e.keys.includes(q))
+        return 0;
       if (title.includes(q)) return 1;
-      if (e.path.startsWith("edges/") && e.text.includes(q)) return 2;
+      if (
+        e.keywords.includes(q) ||
+        (e.category === "反应" && e.text.includes(q))
+      )
+        return 2;
       return 3;
     };
     const found = entries
@@ -53,7 +78,7 @@ export function setupSearch(
     for (const e of found) {
       const button = document.createElement("button");
       const badge = document.createElement("small");
-      badge.textContent = e.path.startsWith("edges/") ? "反应" : "节点";
+      badge.textContent = e.category;
       button.append(badge, e.title);
       button.dataset.path = e.path;
       button.setAttribute("aria-selected", "false");
@@ -100,21 +125,17 @@ export function setupSearch(
     if (e.target === dialog) dialog.close();
   };
   document.addEventListener("keydown", (e) => {
-    if (dialog.open) return;
+    if (dialog.open || document.getElementById("atlas-panel")!.hidden) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       openSearch();
       return;
     }
     const target = e.target as HTMLElement | null;
-    const editing = target?.closest("input, textarea, select, [contenteditable]");
-    if (
-      e.key === "/" &&
-      !editing &&
-      !e.ctrlKey &&
-      !e.metaKey &&
-      !e.altKey
-    ) {
+    const editing = target?.closest(
+      "input, textarea, select, [contenteditable]",
+    );
+    if (e.key === "/" && !editing && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
       openSearch();
     }

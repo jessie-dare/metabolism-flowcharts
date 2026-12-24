@@ -1,11 +1,15 @@
+import { setupGuide } from "./guide.ts";
+import { indexDatabase } from "./database/index.ts";
+import { setupTree } from "./tree/ui.ts";
+import { setupTabs } from "./tabs.ts";
 import { anchorFor, createBubble } from "./bubble.ts";
-import { layoutReaction, plainFormula } from "./equation.ts";
+import { layoutReaction, plainFormula, linkEquation } from "./equation.ts";
 import { setupSearch } from "./search.ts";
 import { themeDiagram } from "./theme.ts";
 import mermaid from "mermaid";
 import MarkdownIt from "markdown-it";
 import { navigation } from "./navigation.ts";
-import { parse } from "./parser.ts";
+import { diagramNames, parse } from "./parser.ts";
 import "./style.css";
 import structureStyle from "./structures.css?inline";
 import "./structures.css";
@@ -14,26 +18,38 @@ import "./theme.css";
 import "./zoom.js";
 import zoomScript from "./zoom.js?raw";
 
+setupTabs(document.querySelector<HTMLElement>('.app-bar [role="tablist"]')!);
+
 const diagrams = import.meta.glob<string>("../diagrams/*.mmd", {
   query: "?raw",
   import: "default",
   eager: true,
 });
 declare const __CATALOG__: ReturnType<typeof import("./catalog.ts").catalog>;
-const { files, aliases } = __CATALOG__;
+const { files, aliases, data } = __CATALOG__;
+const db = indexDatabase(data);
 const md = new MarkdownIt({ html: false });
 const structures = import.meta.glob<string>("../assets/structures/*.svg", {
   query: "?inline",
   import: "default",
   eager: true,
 });
+const structureUrl = (file: string) =>
+  structures["../assets/structures/" + file];
 const renderImage = md.renderer.rules.image!;
 md.renderer.rules.image = (tokens, index, options, env, self) => {
   const token = tokens[index];
-  const src = String(token.attrGet("src") ?? "");
+  const src = String(token.attrGet("src") ?? "").replace(
+    /^\.\.\/\.\.\/assets\//,
+    "../assets/",
+  );
   if (Object.hasOwn(structures, src)) {
     // Centre the smaller drawings without the wide margins of a node card.
-    if (/\/(ac|ace|ala|bhb|cit|glyc|iso|lac|nad|nadh|o2|pg2|pi|pyr|q|qh|short|water)\.svg$/.test(src))
+    if (
+      /\/(ac|ace|ala|bhb|cit|glyc|iso|lac|nad|nadh|o2|pg2|pi|pyr|q|qh|short|water)\.svg$/.test(
+        src,
+      )
+    )
       token.attrSet("data-compact", "");
     if (src.endsWith("-ring.svg")) token.attrSet("data-ring", "");
     token.attrSet("src", structures[src]);
@@ -50,17 +66,10 @@ const stage = get("#stage"),
   tip = get("#tip");
 const map = get<HTMLSelectElement>("#map"),
   ids = get<HTMLInputElement>("#ids");
-const names = [
-  "三大物质代谢总览",
-  "糖酵解与糖异生",
-  "三羧酸循环与呼吸链",
-  "氨基酸的七大代谢入口",
-  "脂肪代谢",
-];
 Object.keys(diagrams)
   .sort()
   .forEach((path, i) =>
-    map.add(new Option("0" + (i + 1) + "　" + names[i], path)),
+    map.add(new Option("0" + (i + 1) + "　" + diagramNames[i], path)),
   );
 map.selectedIndex = 2;
 mermaid.initialize({
@@ -113,12 +122,18 @@ function close() {
   select();
 }
 const available = new Set([...Object.keys(files), ...Object.keys(aliases)]);
+const fromGuide = setupTree(db, tab);
 const canonical = (path: string) => aliases[path] ?? path;
 const historyStack: string[] = [];
-function renderDoc(path: string) {
+const inspect = setupGuide(db, structureUrl, renderDoc, tab, fromGuide);
+function renderDoc(path: string, navigate: (path: string) => void = openDoc) {
   const body = document.createElement("article");
   body.innerHTML = md.render(files[canonical(path)]);
-  if (canonical(path).startsWith("edges/")) layoutReaction(body);
+  const item = db.byPath.get(canonical(path));
+  if (item && "inputs" in item) {
+    layoutReaction(body);
+    linkEquation(body, item, db);
+  }
   for (const a of body.querySelectorAll("a")) {
     const url = new URL(
       a.getAttribute("href")!,
@@ -126,17 +141,20 @@ function renderDoc(path: string) {
     );
     const target = decodeURIComponent(url.pathname.slice(1));
     if (url.origin === "https://local.invalid" && available.has(target)) {
+      const linked = db.byPath.get(canonical(target));
+      if (linked && "role" in linked) a.dataset.compound = linked.id;
       a.href = "#" + encodeURIComponent(canonical(target));
       a.onclick = (e) => {
         e.preventDefault();
         if (e.ctrlKey || e.metaKey) tab(target);
-        else openDoc(target);
+        else navigate(canonical(target));
       };
     } else if (target === "README.md") {
       const idx = Number(url.hash.match(/map-(\d+)/)?.[1] ?? 1) - 1;
       a.href = "#";
       a.onclick = (e) => {
         e.preventDefault();
+        get("#atlas-tab").click();
         if (map.selectedIndex === idx) close();
         else {
           map.selectedIndex = idx;
@@ -210,10 +228,13 @@ function tab(path: string) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 const groups = new Map<string, Element[]>();
-setupSearch(files, path => {
+setupSearch(files, db, (path) => {
   openDoc(path);
   if (!reading) {
-    const target = selected.find(el => el.matches(".edgeLabel") && el.getBoundingClientRect().width) ?? selected[0];
+    const target =
+      selected.find(
+        (el) => el.matches(".edgeLabel") && el.getBoundingClientRect().width,
+      ) ?? selected[0];
     if (target) bubble.show(anchorFor(target));
     else bubble.clear();
   }
@@ -222,9 +243,14 @@ function openDoc(path: string, record = true, group?: Element[]) {
   select(group ?? groups.get(canonical(path)) ?? []);
 
   if (record && historyStack.at(-1) !== path) historyStack.push(path);
-  get("article").replaceWith(renderDoc(path));
+  get("#bubble article").replaceWith(renderDoc(path));
   get<HTMLButtonElement>("#back").disabled = historyStack.length < 2;
   get("#origin").onclick = () => tab(path);
+  const entry = db.byPath.get(canonical(path));
+  const shortcut = get<HTMLButtonElement>("#inspect");
+  shortcut.hidden = !entry;
+  shortcut.textContent = entry && "role" in entry ? "合成与用途" : "查看图鉴";
+  shortcut.onclick = entry ? () => inspect(entry) : null;
   get("#reactions").setAttribute(
     "aria-pressed",
     String(path === "edges/README.md"),
@@ -246,12 +272,15 @@ stage.onclick = (e) => {
 };
 get("#close").onclick = close;
 document.onkeydown = (e) => {
+  if (get("#atlas-panel").hidden) return;
   if (e.key === "Escape" && !document.querySelector("dialog[open]")) close();
 };
 get("#plus").onclick = () => view?.zoom(1.25);
 get("#minus").onclick = () => view?.zoom(0.8);
 get("#reset").onclick = () => view?.reset();
-window.onresize = () => view?.resize();
+new ResizeObserver(() => {
+  if (stage.clientWidth && stage.clientHeight && view) view.resize();
+}).observe(stage);
 
 async function draw() {
   close();
@@ -265,6 +294,7 @@ async function draw() {
       diagrams[map.value],
       ids.checked,
       available,
+      aliases,
     );
     const { svg } = await mermaid.render("plot", code);
     stage.innerHTML = svg;
@@ -318,7 +348,12 @@ async function draw() {
         if (e.ctrlKey || e.metaKey) tab(path);
         else {
           openDoc(path, true, group);
-          bubble.show(anchorFor(e.currentTarget as Element, e instanceof MouseEvent ? e : undefined));
+          bubble.show(
+            anchorFor(
+              e.currentTarget as Element,
+              e instanceof MouseEvent ? e : undefined,
+            ),
+          );
         }
       }
       shape.setAttribute("tabindex", "0");

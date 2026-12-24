@@ -3,13 +3,15 @@ const system = matchMedia("(prefers-color-scheme: dark)");
 const picker = document.querySelector<HTMLSelectElement>("#theme")!;
 
 function applyTheme() {
-  const dark = picker.value === "system" ? system.matches : picker.value === "dark";
+  const dark =
+    picker.value === "system" ? system.matches : picker.value === "dark";
   document.documentElement.classList.toggle("dark", dark);
 }
 
 try {
   const saved = localStorage.getItem(storageKey);
-  if (saved === "system" || saved === "light" || saved === "dark") picker.value = saved;
+  if (saved === "system" || saved === "light" || saved === "dark")
+    picker.value = saved;
 } catch {
   // Offline files and private browsing may disable storage.
 }
@@ -51,4 +53,19 @@ export function themeDiagram(root: SVGSVGElement) {
       }
     }
   }
+}
+
+// Keep the selectors on all three tabs in sync without affecting the diagram.
+export function themePicker() {
+  const copy = picker.cloneNode(true) as HTMLSelectElement;
+  copy.removeAttribute("id");
+  copy.value = picker.value;
+  copy.onchange = () => {
+    picker.value = copy.value;
+    picker.dispatchEvent(new Event("change"));
+  };
+  picker.addEventListener("change", () => {
+    copy.value = picker.value;
+  });
+  return copy;
 }

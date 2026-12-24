@@ -1,0 +1,398 @@
+#guide-panel {
+  height: calc(100dvh - var(--tabs-h));
+  --gutter: clamp(12px, 2vw, 30px);
+  background: var(--bg);
+}
+#guide-panel:not([hidden]) {
+  display: flex;
+}
+.gd-browser {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.gd-tools,
+.gd-filters,
+.gd-meta,
+.gd-badges,
+.gd-navigation,
+.gd-subtabs,
+.gd-side,
+.gd-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.gd-tools,
+.gd-filters,
+.gd-navigation {
+  background: var(--surface);
+}
+.gd-tools {
+  padding: 14px var(--gutter);
+  flex-wrap: wrap;
+}
+.gd-tools .modes button {
+  white-space: nowrap;
+}
+.gd-tools select,
+.gd-search {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text-2);
+  height: 40px;
+  font-size: 14px;
+  padding: 0 10px;
+}
+.gd-search {
+  flex: 1;
+  min-width: 150px;
+  max-width: 540px;
+  background: var(--bg);
+  margin-left: auto;
+}
+.gd-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+.gd-search input {
+  border: 0;
+  outline: none;
+  background: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--text);
+}
+.gd-search input::placeholder {
+  color: var(--text-3);
+}
+.gd-filters {
+  padding: 0 var(--gutter) 12px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  gap: 4px;
+  scrollbar-width: thin;
+}
+.gd-filters button,
+.gd-subtabs button {
+  flex: none;
+  padding: 6px 12px;
+  border-radius: 18px;
+  color: var(--text-2);
+  font-size: 14px;
+}
+.gd-filters button[aria-pressed="true"],
+.gd-subtabs button[aria-pressed="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+.gd-meta {
+  justify-content: space-between;
+  padding: 16px var(--gutter) 12px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.gd-keys {
+  font-size: 12px;
+}
+.gd-keys kbd {
+  background: var(--surface);
+  color: var(--text-2);
+}
+.gd-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(164px, 1fr));
+  align-content: start;
+  padding: 3px var(--gutter) 28px;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.gd-grid.gd-reactions {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 266px), 1fr));
+}
+.gd-grid .gd-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  box-shadow: var(--shadow-sm);
+  color: var(--text);
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.gd-card[aria-pressed="true"],
+.gd-grid .gd-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-ring);
+}
+.gd-card[aria-pressed="true"] {
+  background: var(--accent-softer);
+}
+.gd-badges {
+  justify-content: space-between;
+  color: var(--text-2);
+  font-size: 12px;
+  width: 100%;
+}
+.gd-badges b {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-weight: 600;
+}
+.gd-picture {
+  display: grid;
+  place-items: start center;
+  align-self: center;
+  width: min(100%, 199px);
+  aspect-ratio: 320/154;
+  color: var(--accent);
+  font-size: 32px;
+  overflow: hidden;
+}
+.gd-picture:not(:has(img)) {
+  place-items: center;
+}
+.gd-picture img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+:root.dark .gd-picture img {
+  filter: invert(1) hue-rotate(180deg);
+  mix-blend-mode: screen;
+}
+.gd-card strong {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.gd-card small,
+.gd-route small {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.45;
+}
+.gd-card small {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gd-reactions .gd-card {
+  padding: 16px;
+  gap: 8px;
+}
+.gd-formula {
+  color: var(--accent-strong);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.gd-empty {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 10vh 6px;
+  color: var(--text-2);
+}
+.gd-empty button,
+.gd-use {
+  display: block;
+  color: var(--accent-strong);
+  margin: 10px auto;
+}
+.gd-detail {
+  flex: none;
+  width: clamp(420px, 43%, 720px);
+  border-left: 1px solid var(--border);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+  background: var(--surface);
+}
+.gd-navigation {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-2);
+}
+.gd-navigation button:first-child {
+  margin-right: auto;
+}
+.gd-content {
+  padding: 18px var(--gutter) 40px;
+}
+.gd-content h2[tabindex] {
+  margin: 0 0 14px;
+  font-size: 22px;
+  outline: none;
+  line-height: 1.4;
+}
+.gd-content h3 {
+  font-size: 15px;
+  margin: 22px 0 6px;
+  color: var(--text-2);
+}
+.gd-subtabs {
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.gd-subtabs button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.gd-primary {
+  font-size: 14px;
+  color: var(--accent-contrast);
+  background: var(--accent-solid);
+  font-weight: 600;
+  padding: 9px 14px;
+  margin-bottom: 8px;
+}
+.gd-primary:hover {
+  background: var(--accent-solid-hover);
+}
+.gd-route {
+  padding: 14px 16px;
+  border-radius: 14px;
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.gd-rtitle,
+.gd-reference {
+  display: block;
+  font-weight: 600;
+  color: var(--accent-strong);
+  text-align: left;
+  padding: 4px 0;
+}
+.gd-reference {
+  font-size: 14px;
+  font-weight: 500;
+}
+.gd-conversion {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.gd-side {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+.gd-term {
+  padding: 5px 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow-wrap: anywhere;
+}
+.gd-highlight {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  font-weight: bold;
+  background: var(--accent-soft);
+}
+.gd-arrow {
+  font-size: 22px;
+  color: var(--accent-strong);
+}
+.gd-use {
+  margin: 12px 0 0 auto;
+  padding: 5px 8px;
+  font-size: 13px;
+  border: 1px solid var(--accent-ring);
+}
+.gd-none {
+  color: var(--text-2);
+}
+.gd-note {
+  font-size: 13px;
+  color: var(--text-2);
+  margin: 0 0 14px;
+}
+@media (max-width: 1120px) {
+  #guide-panel:has(.gd-detail:not([hidden])) .gd-keys {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  .gd-detail:not([hidden]) {
+    position: fixed;
+    inset: var(--tabs-h) 0 0;
+    width: 100%;
+    border: 0;
+    z-index: 6;
+  }
+  .gd-keys {
+    display: none;
+  }
+  .gd-grid {
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .gd-meta {
+    padding: 10px var(--gutter);
+  }
+  .gd-grid .gd-card {
+    padding: 10px 12px 12px;
+  }
+  .gd-card strong {
+    font-size: 14px;
+  }
+  .gd-tools {
+    padding: 10px var(--gutter);
+  }
+  .gd-search input {
+    font-size: 16px;
+  }
+  .gd-filters button {
+    font-size: 13px;
+    padding: 5px 10px;
+  }
+}
+@media (max-width: 580px) {
+  .gd-tools select {
+    margin-left: auto;
+    font-size: 13px;
+  }
+  .gd-search {
+    order: 1;
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .gd-grid:not(.gd-reactions) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .gd-subtabs button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .gd-route {
+    padding: 10px;
+  }
+  .gd-navigation {
+    padding: 8px 10px;
+  }
+}
+@media (max-width: 400px) {
+  .app-bar strong {
+    display: none;
+  }
+}

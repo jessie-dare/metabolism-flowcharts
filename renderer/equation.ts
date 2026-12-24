@@ -1,6 +1,10 @@
+import type { Index, Reaction } from "./database/index.ts";
 // An image's alt text is the corresponding term in the plain-text equation.
 export function plainFormula(source: string) {
-  return source.replace(/!\[([^\]]+)\]\(\.\.\/assets\/structures\/[\w-]+\.svg\)/g, "$1");
+  return source.replace(
+    /!\[([^\]]+)\]\((?:\.\.\/){1,2}assets\/structures\/[\w-]+\.svg\)/g,
+    "$1",
+  );
 }
 
 function span(className: string, text = "") {
@@ -30,7 +34,7 @@ function molecule(image: HTMLImageElement) {
 // gets its own row, keeping coefficients, charge signs and cofactors together.
 export function layoutReaction(article: HTMLElement) {
   const quote = article.querySelector("blockquote");
-  if (!quote?.querySelector("img.structure")) return;
+  if (!quote) return;
   article.classList.add("reaction");
   for (const p of quote.querySelectorAll("p")) {
     if (!/[→⇌]/.test(p.textContent)) continue; // e.g. the membrane diagram
@@ -39,10 +43,18 @@ export function layoutReaction(article: HTMLElement) {
     line.append(side);
     function finishLine() {
       const count = line.querySelectorAll(".molecule").length;
-      const text = [...line.querySelectorAll(".reagent")].map(el => el.textContent).join("");
+      const reagents = [...line.querySelectorAll(".reagent")].map(
+        (el) => el.textContent,
+      );
+      const text = reagents.join("");
       line.className = "equation";
       if (!count || (count === 2 && !text)) line.classList.add("short");
-      if (count >= 4 || (count === 3 && text.length > 10)) line.classList.add("long");
+      if (count >= 4 || (count === 3 && text.length > 10))
+        line.classList.add("long");
+      // A long list of supporting terms can otherwise shrink a structure to
+      // a few pixels even when the overall equation fits its container.
+      if (reagents.some((part) => part.length > 22))
+        line.classList.add("dense");
       p.before(line);
     }
     for (const node of [...p.childNodes]) {
@@ -69,5 +81,45 @@ export function layoutReaction(article: HTMLElement) {
     }
     finishLine();
     p.remove();
+  }
+}
+
+// Keep the drawing's zoom action and give the caption its own document link.
+// The same anchors work in the flowchart, the guide and the standalone reader.
+export function linkEquation(
+  article: HTMLElement,
+  reaction: Reaction,
+  db: Index,
+) {
+  const names = new Map<string, string>();
+  for (const id of [...reaction.inputs, ...reaction.outputs]
+    .map((t) => t.compound)
+    .concat(reaction.intermediates, reaction.related)) {
+    const c = db.get(id);
+    for (const name of [c.name, ...c.aliases]) names.set(name, c.path);
+  }
+  function anchor(name: string) {
+    const a = document.createElement("a");
+    a.textContent = name;
+    a.href = "/" + names.get(name)!;
+    return a;
+  }
+  for (const caption of article.querySelectorAll(".compound")) {
+    const name = caption.textContent!;
+    if (names.has(name)) caption.replaceChildren(anchor(name));
+  }
+  for (const reagent of article.querySelectorAll(".reagent")) {
+    const parts = reagent.textContent!.split(/(\s+\+\s+|^\s*\+\s+|\s+\+\s*$)/);
+    reagent.replaceChildren();
+    for (const piece of parts) {
+      const [, prefix, name, space] = piece.match(
+        /^(\s*(?:\d+\s+)?)(.*?)(\s*)$/s,
+      )!;
+      if (names.has(name)) {
+        const term = span("inline-term", prefix);
+        term.append(anchor(name));
+        reagent.append(term, space);
+      } else reagent.append(piece);
+    }
   }
 }

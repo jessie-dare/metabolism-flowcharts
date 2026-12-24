@@ -1,94 +1,78 @@
 # 反应索引
 
-[返回代谢图](../README.md)
+[返回代谢图](../README.md) · [按物质查阅](../nodes/README.md)
 
-页码按 PDF 阅读器从 1 开始计数。每页列出对应的图和连线，部分反应合并展示。
+单步反应和净反应按计量式列出物质。多步与过程说明仅供阅读。
 
-![丙酮酸结构示意图](../assets/structures/pyr.svg)
+## 单步反应
 
-*以丙酮酸为例。结构图依据文中反应式绘制，部分电荷、立体构型和辅酶侧链已简化。*
+- [R01 · 葡萄糖磷酸化](../database/reactions/R01-葡萄糖磷酸化.md)
+- [R02 · 葡萄糖-6-磷酸水解](../database/reactions/R02-葡萄糖-6-磷酸水解.md)
+- [R03 · 磷酸己糖异构化](../database/reactions/R03-磷酸己糖异构化.md)
+- [R04 · 果糖-6-磷酸磷酸化](../database/reactions/R04-果糖-6-磷酸磷酸化.md)
+- [R05 · 果糖-1,6-二磷酸水解](../database/reactions/R05-果糖-1,6-二磷酸水解.md)
+- [R06 · 六碳糖裂解](../database/reactions/R06-六碳糖裂解.md)
+- [R07 · 磷酸丙糖异构化](../database/reactions/R07-磷酸丙糖异构化.md)
+- [R08 · 甘油醛-3-磷酸氧化](../database/reactions/R08-甘油醛-3-磷酸氧化.md)
+- [R09 · 糖酵解首次合成 ATP](../database/reactions/R09-糖酵解首次合成%20ATP.md)
+- [R10 · 磷酸甘油酸变位](../database/reactions/R10-磷酸甘油酸变位.md)
+- [R11 · 烯醇化酶脱水](../database/reactions/R11-烯醇化酶脱水.md)
+- [R12 · 丙酮酸激酶反应](../database/reactions/R12-丙酮酸激酶反应.md)
+- [R13 · 乳酸生成](../database/reactions/R13-乳酸生成.md)
+- [R14 · 磷酸葡萄糖变位](../database/reactions/R14-磷酸葡萄糖变位.md)
+- [R17 · 丙酮酸氧化脱羧](../database/reactions/R17-丙酮酸氧化脱羧.md)
+- [R18 · 丙酮酸羧化](../database/reactions/R18-丙酮酸羧化.md)
+- [R19 · 草酰乙酸生成 PEP](../database/reactions/R19-草酰乙酸生成%20PEP.md)
+- [R20 · 柠檬酸合成](../database/reactions/R20-柠檬酸合成.md)
+- [R21 · 柠檬酸异构化](../database/reactions/R21-柠檬酸异构化.md)
+- [R22 · 异柠檬酸氧化脱羧](../database/reactions/R22-异柠檬酸氧化脱羧.md)
+- [R23 · α-酮戊二酸氧化脱羧](../database/reactions/R23-α-酮戊二酸氧化脱羧.md)
+- [R24 · 琥珀酰CoA 的底物水平磷酸化](../database/reactions/R24-琥珀酰CoA%20的底物水平磷酸化.md)
+- [R25 · 琥珀酸脱氢](../database/reactions/R25-琥珀酸脱氢.md)
+- [R26 · 延胡索酸水合](../database/reactions/R26-延胡索酸水合.md)
+- [R27 · 苹果酸脱氢](../database/reactions/R27-苹果酸脱氢.md)
+- [R28 · 甘油-3-磷酸与糖代谢](../database/reactions/R28-甘油-3-磷酸与糖代谢.md)
+- [R29 · 甘油磷酸化](../database/reactions/R29-甘油磷酸化.md)
+- [R32 · 脂肪酸活化](../database/reactions/R32-脂肪酸活化.md)
+- [R34 · β-氧化第一步脱氢](../database/reactions/R34-β-氧化第一步脱氢.md)
+- [R35 · β-氧化第二步水合](../database/reactions/R35-β-氧化第二步水合.md)
+- [R36 · β-氧化第三步脱氢](../database/reactions/R36-β-氧化第三步脱氢.md)
+- [R37 · β-氧化第四步硫解](../database/reactions/R37-β-氧化第四步硫解.md)
+- [R40 · 丙二酰CoA 合成](../database/reactions/R40-丙二酰CoA%20合成.md)
+- [R42 · 乙酰乙酰CoA 形成](../database/reactions/R42-乙酰乙酰CoA%20形成.md)
+- [R43 · HMG-CoA 合成](../database/reactions/R43-HMG-CoA%20合成.md)
+- [R44 · HMG-CoA 裂解](../database/reactions/R44-HMG-CoA%20裂解.md)
+- [R45 · β-羟丁酸生成](../database/reactions/R45-β-羟丁酸生成.md)
+- [R46 · 丙酮生成](../database/reactions/R46-丙酮生成.md)
+- [R47 · 氨基酸进入丙酮酸](../database/reactions/R47-氨基酸进入丙酮酸.md)
+- [R53 · 氨基酸进入草酰乙酸](../database/reactions/R53-氨基酸进入草酰乙酸.md)
+- [R54 · NADH 向呼吸链供电子](../database/reactions/R54-NADH%20向呼吸链供电子.md)
+- [R55 · 复合体Ⅱ向泛醌供电子](../database/reactions/R55-复合体Ⅱ向泛醌供电子.md)
+- [R56 · 氧还原成水](../database/reactions/R56-氧还原成水.md)
+- [R58 · 氧化磷酸化生成 ATP](../database/reactions/R58-氧化磷酸化生成%20ATP.md)
+- [R59 · GTP 与 ATP 交换磷酸基](../database/reactions/R59-GTP%20与%20ATP%20交换磷酸基.md)
 
-## 糖代谢
+## 净反应
 
-- [R01 葡萄糖磷酸化](葡萄糖--葡萄糖-6-磷酸.md)
-- [R02 葡萄糖-6-磷酸水解](葡萄糖-6-磷酸--葡萄糖.md)
-- [R03 磷酸己糖异构化](葡萄糖-6-磷酸--果糖-6-磷酸.md)
-- [R04 果糖-6-磷酸磷酸化](果糖-6-磷酸--果糖-1,6-二磷酸.md)
-- [R05 果糖-1,6-二磷酸水解](果糖-1,6-二磷酸--果糖-6-磷酸.md)
-- [R06 六碳糖裂解](果糖-1,6-二磷酸--磷酸二羟丙酮.md)
-- [R07 磷酸丙糖异构化](磷酸二羟丙酮--甘油醛-3-磷酸.md)
-- [R08 甘油醛-3-磷酸氧化](甘油醛-3-磷酸--1,3-二磷酸甘油酸.md)
-- [R09 糖酵解首次合成 ATP](1,3-二磷酸甘油酸--3-磷酸甘油酸.md)
-- [R10 磷酸甘油酸变位](3-磷酸甘油酸--2-磷酸甘油酸.md)
-- [R11 烯醇化酶脱水](2-磷酸甘油酸--磷酸烯醇式丙酮酸.md)
-- [R12 丙酮酸激酶反应](磷酸烯醇式丙酮酸--丙酮酸.md)
-- [R13 乳酸生成](丙酮酸--乳酸.md)
-- [R14 磷酸葡萄糖变位](葡萄糖-6-磷酸--葡萄糖-1-磷酸.md)
-- [R15 糖原合成与分解](葡萄糖-1-磷酸--糖原.md)
-- [R16 磷酸戊糖途径](葡萄糖-6-磷酸--磷酸戊糖途径.md)
+- [R30 · 甘油三酯合成](../database/reactions/R30-甘油三酯合成.md)
+- [R31 · 甘油三酯水解](../database/reactions/R31-甘油三酯水解.md)
+- [R41 · 软脂酸合成](../database/reactions/R41-软脂酸合成.md)
 
-## 丙酮酸与三羧酸循环
+## 多步与过程说明
 
-- [R17 丙酮酸氧化脱羧](丙酮酸--乙酰CoA.md)
-- [R18 丙酮酸羧化](丙酮酸--草酰乙酸.md)
-- [R19 草酰乙酸生成 PEP](草酰乙酸--磷酸烯醇式丙酮酸.md)
-- [R20 柠檬酸合成](乙酰CoA--柠檬酸.md)
-- [R21 柠檬酸异构化](柠檬酸--异柠檬酸.md)
-- [R22 异柠檬酸氧化脱羧](异柠檬酸--α-酮戊二酸.md)
-- [R23 α-酮戊二酸氧化脱羧](α-酮戊二酸--琥珀酰CoA.md)
-- [R24 琥珀酰CoA 的底物水平磷酸化](琥珀酰CoA--琥珀酸.md)
-- [R25 琥珀酸脱氢](琥珀酸--延胡索酸.md)
-- [R26 延胡索酸水合](延胡索酸--苹果酸.md)
-- [R27 苹果酸脱氢](苹果酸--草酰乙酸.md)
-
-## 甘油和脂肪酸代谢
-
-- [R28 甘油-3-磷酸与糖代谢](磷酸二羟丙酮--甘油-3-磷酸.md)
-- [R29 甘油磷酸化](甘油--甘油-3-磷酸.md)
-- [R30 甘油三酯合成](甘油-3-磷酸--甘油三酯.md)
-- [R31 甘油三酯水解](甘油三酯--甘油.md)
-- [R32 脂肪酸活化](脂肪酸--脂酰CoA.md)
-- [R33 肉碱穿梭](脂酰CoA--线粒体内脂酰CoA.md)
-- [R34 β-氧化第一步脱氢](线粒体内脂酰CoA--烯脂酰CoA.md)
-- [R35 β-氧化第二步水合](烯脂酰CoA--β-羟脂酰CoA.md)
-- [R36 β-氧化第三步脱氢](β-羟脂酰CoA--β-酮脂酰CoA.md)
-- [R37 β-氧化第四步硫解](β-酮脂酰CoA--乙酰CoA.md)
-- [R38 脂肪酸 β-氧化总览](脂酰CoA--乙酰CoA.md)
-- [R39 柠檬酸穿梭](乙酰CoA--胞质乙酰CoA.md)
-- [R40 丙二酰CoA 合成](乙酰CoA--丙二酰CoA.md)
-- [R41 软脂酸合成](丙二酰CoA--脂肪酸.md)
-
-## 酮体生成
-
-- [R42 乙酰乙酰CoA 形成](乙酰CoA--乙酰乙酰CoA.md)
-- [R43 HMG-CoA 合成](乙酰乙酰CoA--HMG-CoA.md)
-- [R44 HMG-CoA 裂解](HMG-CoA--乙酰乙酸.md)
-- [R45 β-羟丁酸生成](乙酰乙酸--β-羟丁酸.md)
-- [R46 丙酮生成](乙酰乙酸--丙酮.md)
-
-## 氨基酸碳骨架
-
-- [R47 氨基酸进入丙酮酸](丙氨酸等--丙酮酸.md)
-- [R48 氨基酸进入乙酰CoA](亮氨酸等--乙酰CoA.md)
-- [R49 氨基酸进入四碳生酮产物](赖氨酸等--乙酰乙酰CoA.md)
-- [R50 氨基酸进入 α-酮戊二酸](谷氨酸等--α-酮戊二酸.md)
-- [R51 氨基酸进入琥珀酰CoA](缬氨酸等--琥珀酰CoA.md)
-- [R52 氨基酸进入延胡索酸](苯丙氨酸等--延胡索酸.md)
-- [R53 氨基酸进入草酰乙酸](天冬氨酸等--草酰乙酸.md)
-
-## 呼吸链与能量转换
-
-- [R54 NADH 向呼吸链供电子](NADH--呼吸链.md)
-- [R55 复合体Ⅱ向泛醌供电子](FADH₂--呼吸链.md)
-- [R56 氧还原成水](氧气--呼吸链.md)
-- [R57 质子电化学梯度形成](呼吸链--质子电化学梯度.md)
-- [R58 氧化磷酸化生成 ATP](质子电化学梯度--ATP.md)
-- [R59 GTP 与 ATP 交换磷酸基](GTP--ATP.md)
-
-## 跨步骤的代谢途径
-
-- [R60 糖异生的碳流](草酰乙酸--糖异生.md)
-- [R61 肝脏生成酮体](乙酰CoA--生酮途径.md)
-- [R62 三羧酸循环总览](乙酰CoA--三羧酸循环.md)
-- [R63 琥珀酰CoA 到延胡索酸](琥珀酰CoA--延胡索酸.md)
-- [R64 延胡索酸到草酰乙酸](延胡索酸--草酰乙酸.md)
+- [R15 · 糖原合成与分解](../database/reactions/R15-糖原合成与分解.md)
+- [R16 · 磷酸戊糖途径](../database/reactions/R16-磷酸戊糖途径.md)
+- [R33 · 肉碱穿梭](../database/reactions/R33-肉碱穿梭.md)
+- [R38 · 脂肪酸 β-氧化总览](../database/reactions/R38-脂肪酸%20β-氧化总览.md)
+- [R39 · 柠檬酸穿梭](../database/reactions/R39-柠檬酸穿梭.md)
+- [R48 · 氨基酸进入乙酰CoA](../database/reactions/R48-氨基酸进入乙酰CoA.md)
+- [R49 · 氨基酸进入四碳生酮产物](../database/reactions/R49-氨基酸进入四碳生酮产物.md)
+- [R50 · 氨基酸进入 α-酮戊二酸](../database/reactions/R50-氨基酸进入%20α-酮戊二酸.md)
+- [R51 · 氨基酸进入琥珀酰CoA](../database/reactions/R51-氨基酸进入琥珀酰CoA.md)
+- [R52 · 氨基酸进入延胡索酸](../database/reactions/R52-氨基酸进入延胡索酸.md)
+- [R57 · 质子电化学梯度形成](../database/reactions/R57-质子电化学梯度形成.md)
+- [R60 · 糖异生的碳流](../database/reactions/R60-糖异生的碳流.md)
+- [R61 · 肝脏生成酮体](../database/reactions/R61-肝脏生成酮体.md)
+- [R62 · 三羧酸循环总览](../database/reactions/R62-三羧酸循环总览.md)
+- [R63 · 琥珀酰CoA 到延胡索酸](../database/reactions/R63-琥珀酰CoA%20到延胡索酸.md)
+- [R64 · 延胡索酸到草酰乙酸](../database/reactions/R64-延胡索酸到草酰乙酸.md)

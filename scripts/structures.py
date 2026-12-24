@@ -1,7 +1,6 @@
 """Run from repository root with Python + RDKit to regenerate molecular diagrams."""
 from pathlib import Path
 from xml.sax.saxutils import escape
-import re
 import course_figures
 from rdkit import Chem
 from rdkit.Chem.Draw import rdMolDraw2D
@@ -63,6 +62,11 @@ CO₂ co2 O=C=O
 氧气 o2 O=O
 水 water [H]O[H]
 质子 h [H+]
+碳酸氢根 bicarbonate OC(=O)[O-]
+焦磷酸 ppi OP(=O)(O)OP(=O)(O)O
+辅酶A coa [9*]C(=O)NCCC(=O)NCCS
+AMP amp [6*]OP(=O)(O)O
+NADP⁺ nadp [5*][n+]1cc(C(N)=O)ccc1
 无机磷酸 pi OP(=O)(O)O
 ATP atp [6*]OP(=O)(O)OP(=O)(O)OP(=O)(O)O
 ADP adp [6*]OP(=O)(O)OP(=O)(O)O
@@ -103,8 +107,7 @@ for line in amino.strip().splitlines():
     smiles = {'-':'NCC(=O)O','ring':'N1CCC[C@H]1C(=O)O'}.get(side, f'N[C@@H]({side})C(=O)O')
     data += f'{name} {key} {smiles}\n'
 
-names = {}
-labels = {1:'R1',2:'R2',3:'CoA',4:'R3',5:'R',6:'Ado',7:'Guo',8:'Urd'}
+labels = {1:'R1',2:'R2',3:'CoA',4:'R3',5:'R',6:'Ado',7:'Guo',8:'Urd',9:'R'}
 for line in data.strip().splitlines():
     name,key,smiles = line.split()
     mol = Chem.MolFromSmiles(smiles, sanitize=True)
@@ -131,77 +134,11 @@ for line in data.strip().splitlines():
     draw.DrawMolecule(mol)
     draw.FinishDrawing()
     svg = draw.GetDrawingText().replace('iso-8859-1','UTF-8').replace("height='154px'", "height='186px'").replace('320 154','320 186')
-    title = {'udpg':'UDP-葡萄糖 · Urd 代表尿苷','glyc':'糖原 · 主链葡萄糖残基','gtp':'GTP · Guo 代表鸟苷','gdp':'GDP · Guo 代表鸟苷','atp':'ATP · Ado 代表腺苷','adp':'ADP · Ado 代表腺苷','hy':'L-3-羟脂酰CoA','en':'反式 Δ²-烯脂酰CoA'}.get(key,name)
-    if key in ('fad','fadh','nad','nadh','nadph'):
+    title = {'amp':'AMP · Ado 代表腺苷','coa':'辅酶A · 末端巯基','udpg':'UDP-葡萄糖 · Urd 代表尿苷','glyc':'糖原 · 主链葡萄糖残基','gtp':'GTP · Guo 代表鸟苷','gdp':'GDP · Guo 代表鸟苷','atp':'ATP · Ado 代表腺苷','adp':'ADP · Ado 代表腺苷','hy':'L-3-羟脂酰CoA','en':'反式 Δ²-烯脂酰CoA'}.get(key,name)
+    if key in ('fad','fadh','nad','nadh','nadp','nadph'):
         title += ' · 氧化还原中心'
     svg = svg.replace('</svg>',f'<text x="160" y="172" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#12675f">{escape(title)}</text></svg>').replace("height='154.0'", "height='186.0'")
     Path('assets/structures',key+'.svg').write_text(svg)
-    names[key]=name
 
-# Edges use inline Markdown images as terms of their equations. Only the node
-# pages have a separate, generated collection of structures.
+# Markdown and its indexes are maintained separately by npm run sync.
 course_figures.generate()
-nodes = {v:k for k,v in names.items()}
-names['gradient']='质子跨膜转运'
-for key in ('glu','g6p','g1p','f6p','fbp'):
-    names[key+'-ring']=names[key]+'环式'
-    nodes[names[key]]=key+'-ring '+key if key!='g1p' else 'g1p-ring'
-nodes.update({
-    '三羧酸循环':'ac oaa cit','呼吸链':'nadh fadh q o2','生酮途径':'aa bhb ace',
-    '乙酰乙酰CoA 或乙酰乙酸':'aac aa','磷酸戊糖途径':'g6p ru5p r5p',
-    '糖异生':'pyr oaa pep glu','线粒体内脂酰CoA':'fac','胞质乙酰CoA':'ac',
-    '脂酰CoA (n−2)C':'short','质子电化学梯度':'gradient','酮体 或':'aa bhb ace',
-    '酮体合成':'ac aa bhb ace',
-})
-for path in Path('nodes').glob('*、*.md'):
-    nodes[path.stem]=' '.join(nodes[n] for n in path.stem.split('、'))
-
-def figures(keys):
-    keys=keys.split()
-    imgs='\n'.join(f'![{names[k]}结构示意图](../assets/structures/{k}.svg)' for k in keys)
-    notes=[]
-    if any(k.endswith('-ring') for k in keys):
-        notes.append('环式以 α 型为例，紫色 P 表示磷酸基。')
-    if set(keys).intersection('oaa cit acon iso akg sucCoA suc fum mal'.split()):
-        notes.append('循环中间物的羧基按课件画作 COO⁻。')
-    if set(keys).intersection('glu g6p f6p fbp ru5p r5p'.split()):
-        notes.append('部分糖以开链式表示，便于比较碳骨架。')
-    if 'glyc' in keys:
-        notes.append('R1、R2 表示主链两侧相邻残基，未画出分支。')
-    if set(keys).intersection('nadh nad nadph fad fadh q qh'.split()):
-        notes.append('R 省略其余基团，仅展示参与氧化还原的部分。')
-    if set(keys).intersection('fac hy keto short fa tag pa dag car en'.split()):
-        notes.append('R 或带编号的 R 表示烃链，各图链长可不同。')
-    if 'nadph' in keys:
-        notes.append('NADPH 比 NADH 多出的磷酸基位于腺苷核糖的 2′ 位，未在图中展开。')
-    if 'mm' in keys:
-        notes.append('虚楔线指向纸面后方，实楔线指向前方。两种构型的碳数相同。')
-    if 'gradient' in keys:
-        notes.append('橙色箭头表示 H⁺ 从基质泵向膜间隙，绿色箭头表示 H⁺ 经 ATP 合酶回流。图中数量不表示转运比例。')
-    if not all(k.endswith('-ring') or k in ('gradient','co2','o2','water') for k in keys):
-        notes.append('图示主要连接关系，省略部分立体信息与电荷。')
-    return '## 结构示意\n\n'+imgs+'\n\n*'+''.join(notes)+'*\n\n' if notes else '## 结构示意\n\n'+imgs+'\n\n'
-
-def update_node(path,keys):
-    marker = '## 相关反应与途径'
-    source=path.read_text()
-    assert marker in source
-    source=re.sub(r'## 结构示意\n\n.*?(?='+marker+')','',source,flags=re.S)
-    block=figures(keys)
-    # Derive lecture references from linked reaction pages, including aliases.
-    refs = []
-    for reaction in re.findall(r'\[(R\d+) ·',source):
-        text = Path('reactions',reaction+'.md').read_text()
-        for ref in re.findall(r'^- 《.+$',text,re.M):
-            if ref not in refs:
-                refs.append(ref)
-    if path.stem in {'NADH','NADPH','FADH₂'}:
-        refs.insert(0,'- 《4 维生素与辅酶》第 '+('14' if path.stem=='FADH₂' else '15')+' 页')
-    source=source.split('\n## 课件索引')[0].rstrip()+'\n'
-    if refs:
-        source+='\n## 课件索引\n\n'+'\n'.join(dict.fromkeys(refs))+'\n'
-    path.write_text(source.replace(marker,block+marker))
-
-for path in Path('nodes').glob('*.md'):
-    if path.stem!='README':
-        update_node(path,nodes[path.stem.removesuffix('等')])

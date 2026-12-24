@@ -7,10 +7,14 @@
 
 *图示主要连接关系，省略部分立体信息与电荷。*
 
+## 图中物质
+
+[乙酰乙酰CoA](../database/compounds/乙酰乙酰CoA.md) · [乙酰乙酸](../database/compounds/乙酰乙酸.md)
+
 ## 相关反应与途径
 
-- [R49 · 氨基酸进入四碳生酮产物](../edges/赖氨酸等--乙酰乙酰CoA.md)
-- [R61 · 肝脏生成酮体](../edges/乙酰CoA--生酮途径.md)
+- [R49 · 氨基酸进入四碳生酮产物](../database/reactions/R49-氨基酸进入四碳生酮产物.md)
+- [R61 · 肝脏生成酮体](../database/reactions/R61-肝脏生成酮体.md)
 
 ## 课件索引
 
