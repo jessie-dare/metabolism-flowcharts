@@ -1,7 +1,7 @@
 import { setupSearch } from "./search.ts";
 import mermaid from "mermaid";
 import MarkdownIt from "markdown-it";
-import panZoom from "svg-pan-zoom";
+import { navigation } from "./navigation.ts";
 import { parse } from "./parser.ts";
 import "./style.css";
 import structureStyle from "./structures.css?inline";
@@ -67,7 +67,7 @@ mermaid.initialize({
     clusterBorder: "#cededf",
   },
 });
-let view: ReturnType<typeof panZoom> | undefined;
+let view: ReturnType<typeof navigation> | undefined;
 let selected: Element[] = [];
 function select(items: Element[] = []) {
   selected.forEach((el) => el.classList.remove("selected"));
@@ -213,23 +213,17 @@ get("#back").onclick = () => {
   historyStack.pop();
   openDoc(historyStack.at(-1)!, false);
 };
-let start = [0, 0];
-stage.onpointerdown = (e) => {
-  start = [e.clientX, e.clientY];
-};
-const dragged = (e: MouseEvent) =>
-  Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 5 && e.detail > 0;
 stage.onclick = (e) => {
-  if (!dragged(e) && !(e.target as Element).closest(".node,.linked")) close();
+  if (!(e.target as Element).closest(".node,.linked")) close();
 };
 get("#close").onclick = close;
 document.onkeydown = (e) => {
   if (e.key === "Escape" && !document.querySelector("dialog[open]")) close();
 };
-get("#plus").onclick = () => view?.zoomIn();
-get("#minus").onclick = () => view?.zoomOut();
-get("#reset").onclick = () => view?.fit().center();
-window.onresize = () => view?.resize().fit().center();
+get("#plus").onclick = () => view?.zoom(1.25);
+get("#minus").onclick = () => view?.zoom(0.8);
+get("#reset").onclick = () => view?.reset();
+window.onresize = () => view?.resize();
 
 async function draw() {
   close();
@@ -324,16 +318,11 @@ async function draw() {
         el.addEventListener("click", (event) => {
           event.stopPropagation();
           const e = event as MouseEvent;
-          if (!dragged(e)) activate(e);
+          activate(e);
         });
       }
     }
-    view = panZoom(root, {
-      maxZoom: 32,
-      minZoom: 0.3,
-      dblClickZoomEnabled: false,
-      zoomScaleSensitivity: 0.25,
-    });
+    view = navigation(root, tip);
   } catch (e) {
     stage.textContent = String(e);
     console.error(e);

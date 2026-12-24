@@ -42,10 +42,59 @@ try {
   assert.ok(await figures.evaluateAll(images => images.every(img => img.src.startsWith("data:image/svg+xml") && img.width <= img.parentElement.clientWidth)));
   assert.equal(await camera(), before);
   await page.mouse.click(35, 150);
+  const matrix = () => page.locator(".svg-pan-zoom_viewport").evaluate(el => {
+    const { a, e, f } = el.transform.baseVal.getItem(0).matrix;
+    return { scale: a, x: e, y: f };
+  });
+  const settle = () => page.evaluate(() => new Promise(done =>
+    requestAnimationFrame(() => requestAnimationFrame(() => done()))));
+  const initial = await matrix();
+  await label.hover();
+  await page.mouse.down();
+  await page.mouse.move(400, 450);
+  await page.mouse.up();
+  await settle();
   assert.equal(await page.locator("aside").isVisible(), false);
+  assert.notDeepEqual(await matrix(), initial);
+  await page.click("#reset");
+  await settle();
+
+  const cdp = await page.context().newCDPSession(page);
+  async function touch(type, coords) {
+    await cdp.send("Input.dispatchTouchEvent", {
+      type, touchPoints: coords.map(([x,y], id) => ({x,y,id})),
+    });
+    await settle();
+  }
+  await touch("touchStart", [[500,400],[700,400]]);
+  await touch("touchMove", [[450,400],[750,400]]);
+  assert.ok(Math.abs((await matrix()).scale / initial.scale - 1.5) < 0.01);
+  await touch("touchEnd", []);
+  await touch("touchStart", [[500,400]]);
+  const pinch = await matrix();
+  await touch("touchMove", [[530,420]]);
+  await touch("touchMove", [[560,440]]);
+  await touch("touchEnd", []);
+  assert.ok(Math.abs((await matrix()).x - pinch.x - 60) < 1);
+  await page.click("#reset");
+  await settle();
+  assert.equal(await page.locator("aside").isVisible(), false);
+  await page.mouse.move(400, 350);
   await page.mouse.wheel(0, -200);
   await page.waitForTimeout(250);
-  assert.notEqual(await camera(), before);
+  const zoomed = await matrix();
+  const bounds = await page.locator("#stage").boundingBox();
+  const ratio = zoomed.scale / initial.scale;
+  assert.ok(ratio > 1);
+  for (const [axis, cursor] of [["x", 400], ["y", 350]]) {
+    const anchor = cursor - bounds[axis];
+    assert.ok(Math.abs(zoomed[axis] - anchor - (initial[axis] - anchor) * ratio) < 1);
+  }
+  await page.setViewportSize({width: 1460, height: 840});
+  await settle();
+  assert.ok(Math.abs((await matrix()).x - zoomed.x - 50) < 1);
+  await page.setViewportSize({width: 1360, height: 840});
+  await settle();
   const point = await page
     .locator('path.hit[data-doc="edges/柠檬酸--异柠檬酸.md"]')
     .evaluate((path) => {

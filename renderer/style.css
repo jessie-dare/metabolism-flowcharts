@@ -56,13 +56,16 @@ main {
   height: calc(100dvh - 72px);
   background: radial-gradient(#d8e4e9 0.8px, transparent 1px) 0 0/18px 18px;
   cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
   display: grid;
   place-items: center;
   grid-template-columns: 100%;
   grid-template-rows: 100%;
   overflow: hidden;
 }
-main:active {
+#stage svg.dragging, #stage svg.dragging * {
   cursor: grabbing;
 }
 #stage .linked {
