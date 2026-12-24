@@ -4,7 +4,7 @@
 
 ## 反应与碳流
 
-> β-酮脂酰CoA nC + CoA-SH → 乙酰CoA 2C + 脂酰CoA (n−2)C
+> β-酮脂酰CoA + CoA-SH → 乙酰CoA + 脂酰CoA
 
 β-酮硫解酶切开 α、β 碳间的键。余链进入下一轮时重新计作 nC。偶数链最后一轮由 4C 生成两个 2C 乙酰CoA。
 
@@ -18,9 +18,9 @@
 
 ## 对应连线
 
-- [脂肪代谢](../README.md#map-5) · β-酮脂酰CoA nC → 乙酰CoA 2C
-- [脂肪代谢](../README.md#map-5) · β-酮脂酰CoA nC → 脂酰CoA (n−2)C
-- [脂肪代谢](../README.md#map-5) · 脂酰CoA (n−2)C → 线粒体内脂酰CoA nC
+- [脂肪代谢](../README.md#map-5) · β-酮脂酰CoA → 乙酰CoA
+- [脂肪代谢](../README.md#map-5) · β-酮脂酰CoA → 脂酰CoA
+- [脂肪代谢](../README.md#map-5) · 脂酰CoA → 线粒体内脂酰CoA
 
 ## 课件依据
 

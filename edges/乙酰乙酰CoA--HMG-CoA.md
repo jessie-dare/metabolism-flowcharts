@@ -4,7 +4,7 @@
 
 ## 反应与碳流
 
-> 乙酰乙酰CoA 4C + 乙酰CoA 2C + 水 → HMG-CoA 6C + CoA-SH
+> 乙酰乙酰CoA + 乙酰CoA + 水 → HMG-CoA + CoA-SH
 
 线粒体 HMG-CoA 合酶再引入一个乙酰基。图中从四碳到六碳所需的另一个底物是乙酰CoA。
 
@@ -18,7 +18,7 @@
 
 ## 对应连线
 
-- [三大物质代谢总览](../README.md#map-1) · 乙酰乙酰CoA 4C → HMG-CoA 6C
+- [三大物质代谢总览](../README.md#map-1) · 乙酰乙酰CoA → HMG-CoA
 
 ## 课件依据
 

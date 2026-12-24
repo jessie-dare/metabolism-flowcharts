@@ -27,6 +27,7 @@ try {
     '.edgeLabel[data-doc="edges/柠檬酸--异柠檬酸.md"]',
   );
 
+  assert.match(await page.locator(".nodes").first().textContent(), /柠檬酸 6C/);
   await label.hover();
   assert.match(await page.locator("#tip").innerText(), /顺乌头酸/);
   const camera = () =>
@@ -34,6 +35,7 @@ try {
   const before = await camera();
   await label.click();
   assert.match(await page.innerText("article"), /第 83 页/);
+  assert.doesNotMatch(await page.innerText("article"), / 6C/);
   const figures = page.locator("article img.structure");
   assert.equal(await figures.count(), 3);
   await figures.evaluateAll(images => Promise.all(images.map(img => img.decode())));

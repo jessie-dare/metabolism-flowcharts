@@ -4,7 +4,7 @@
 
 ## 反应与碳流
 
-> 脂肪酸 nC + CoA-SH + ATP → 脂酰CoA nC + AMP + PPi
+> 脂肪酸 + CoA-SH + ATP → 脂酰CoA + AMP + PPi
 
 脂酰CoA 合成酶经脂酰腺苷酸中间体形成硫酯。焦磷酸随后水解，活化消耗相当于两个高能磷酸键的能量。
 
@@ -17,8 +17,8 @@
 
 ## 对应连线
 
-- [三大物质代谢总览](../README.md#map-1) · 脂肪酸 nC → 脂酰CoA nC
-- [脂肪代谢](../README.md#map-5) · 脂肪酸 nC → 脂酰CoA nC
+- [三大物质代谢总览](../README.md#map-1) · 脂肪酸 → 脂酰CoA
+- [脂肪代谢](../README.md#map-5) · 脂肪酸 → 脂酰CoA
 
 ## 课件依据
 

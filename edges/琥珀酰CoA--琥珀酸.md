@@ -4,7 +4,7 @@
 
 ## 反应与碳流
 
-> 琥珀酰CoA 4C + GDP + Pi ⇌ 琥珀酸 4C + GTP + CoA-SH
+> 琥珀酰CoA + GDP + Pi ⇌ 琥珀酸 + GTP + CoA-SH
 
 琥珀酰CoA 合成酶利用硫酯键断裂释放的能量合成 GTP。图中采用 GDP 型反应。
 
@@ -18,9 +18,9 @@
 
 ## 对应连线
 
-- [三大物质代谢总览](../README.md#map-1) · 琥珀酰CoA 4C → 琥珀酸 4C
-- [三羧酸循环与呼吸链](../README.md#map-3) · 琥珀酰CoA 4C ⇌ 琥珀酸 4C
-- [三羧酸循环与呼吸链](../README.md#map-3) · 琥珀酰CoA 4C → GTP
+- [三大物质代谢总览](../README.md#map-1) · 琥珀酰CoA → 琥珀酸
+- [三羧酸循环与呼吸链](../README.md#map-3) · 琥珀酰CoA ⇌ 琥珀酸
+- [三羧酸循环与呼吸链](../README.md#map-3) · 琥珀酰CoA → GTP
 
 ## 课件依据
 
