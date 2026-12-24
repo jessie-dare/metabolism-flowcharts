@@ -1,0 +1,129 @@
+:root.dark {
+  color-scheme: dark;
+  --surface: #192d35;
+  --border: #385059;
+  --ink: #e2eff2;
+  --accent: #76e2cf;
+  --highlight: #5cffe0;
+}
+.dark body {
+  background: #101e25;
+  color: var(--ink);
+}
+.dark main {
+  background-image: radial-gradient(#30454d 0.8px, transparent 1px);
+}
+.dark :is(header, nav, aside, .bar, dialog, button, select, dialog input),
+.dark #bubble[data-edge],
+.dark #bubble[data-edge]:not(.detached)::before {
+  background: var(--surface);
+  border-color: var(--border);
+}
+.dark #bubble[data-edge] {
+  box-shadow: 0 0 0 1px var(--border), 0 10px 36px #0005;
+}
+.dark #bubble[data-edge]:not(.detached)::before {
+  box-shadow: -1px -1px var(--border);
+}
+.dark :is(.modes, #library) {
+  background: #0d1c23;
+}
+.dark :is(.modes, #library) button {
+  color: #bcd0d7;
+  background: transparent;
+}
+.dark :is(.modes, #library) button[aria-pressed=true],
+.dark button:hover, .dark blockquote {
+  background: #204642;
+  color: #b7fff1;
+}
+.dark a, .dark dialog small {
+  color: var(--accent);
+}
+.dark input {
+  accent-color: var(--accent);
+  outline-color: var(--accent);
+}
+.dark #search, .dark #tip {
+  background: var(--accent);
+  color: #10262a;
+}
+.dark footer {
+  background: #101e25e6;
+  color: #bcd0d7;
+}
+.dark article p:has(> .structure) + p:has(> em) {
+  color: #bcd0d7;
+}
+.dark article .structure {
+  filter: invert(1) hue-rotate(180deg) brightness(1.1);
+  background: #e6e6e6;
+}
+
+#stage .flowchart-link {
+  stroke: var(--edge-color, #58727a);
+}
+.dark #stage .flowchart-link {
+  stroke: var(--dark-edge, #a4bec7);
+}
+.dark #stage marker path {
+  fill: #a4bec7;
+  stroke: #a4bec7;
+}
+.dark #stage .cluster rect {
+  fill: #152730 !important;
+  stroke: var(--border) !important;
+}
+.dark #stage :is(.edgeLabel, .cluster-label, .nodeLabel, .label, .label p) {
+  color: var(--ink);
+}
+.dark #stage :is(span.edgeLabel, .labelBkg) {
+  background: #152730;
+}
+#stage .edgeLabel:is(.hot, .selected) span p,
+.dark #stage .edgeLabel span p {
+  background: transparent;
+  color: inherit;
+}
+.dark #stage .node {
+  --node-fill: #253e49;
+  --node-stroke: #90b6c2;
+  --node-color: #e2eff2;
+}
+.dark #stage .node:is(.hub, .key, .glucogenic) {
+  --node-fill: #50282f;
+  --node-stroke: #ff8585;
+  --node-color: #ffdadb;
+}
+.dark #stage .node:is(.carbon, .bypass, .ketogenic, .tca) {
+  --node-fill: #153e32;
+  --node-stroke: #57d898;
+  --node-color: #bdfadc;
+}
+.dark #stage .node:is(.energy, .ketone) {
+  --node-fill: #493815;
+  --node-stroke: #efbd55;
+  --node-color: #ffe8a7;
+}
+.dark #stage .node.sugar {
+  --node-fill: #1c365a;
+  --node-stroke: #79afff;
+  --node-color: #d4e8ff;
+}
+.dark #stage .node.amino {
+  --node-fill: #392b53;
+  --node-stroke: #c49afc;
+  --node-color: #ebd8ff;
+}
+.dark #stage .node.fat {
+  --node-fill: #4c301f;
+  --node-stroke: #ff9955;
+  --node-color: #ffdbbf;
+}
+.dark #stage .node rect {
+  fill: var(--node-fill);
+  stroke: var(--node-stroke);
+}
+.dark #stage .node .label p {
+  color: var(--node-color);
+}

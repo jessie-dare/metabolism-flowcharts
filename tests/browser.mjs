@@ -36,6 +36,17 @@ try {
   await label.click();
   const bubble = page.locator("#bubble");
   await bubble.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  await page.emulateMedia({ colorScheme: "dark" });
+  const scheme = () => page.evaluate(() => getComputedStyle(document.body).colorScheme);
+  await page.waitForSelector("html.dark");
+  assert.equal(await scheme(), "dark");
+  assert.equal(await camera(), before);
+  assert.ok(await bubble.isVisible());
+  await page.selectOption("#theme", "light");
+  assert.notEqual(await scheme(), "dark");
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.selectOption("#theme", "dark");
+  assert.equal(await scheme(), "dark");
   const target = await label.boundingBox();
   const card = await bubble.boundingBox();
   assert.equal(await bubble.getAttribute("data-edge"), "left");
@@ -130,6 +141,7 @@ try {
   await page.click("#origin");
   const tab = await popup;
   assert.match(await tab.innerText("article:visible h1"), /R21/);
+  assert.equal(await tab.evaluate(() => getComputedStyle(document.body).colorScheme), "dark");
   await tab.locator("article:visible img.structure").first().evaluate(img => img.decode());
   await tab.locator("article:visible a").first().click();
   assert.equal(await tab.innerText("article:visible h1"), "反应索引");
@@ -138,6 +150,11 @@ try {
   for (let i = 0; i < 5; i++) {
     await page.selectOption("#map", { index: i });
     await ready();
+    assert.ok(await page.locator(".node rect").evaluateAll(nodes =>
+      nodes.length > 0 && nodes.every(node => getComputedStyle(node).fill !== "rgb(255, 255, 255)")));
+    // Some diagrams have only reaction IDs, hidden by default.
+    assert.ok(await page.locator(".edgeLabel span p").evaluateAll(labels =>
+      labels.every(el => getComputedStyle(el).backgroundColor === "rgba(0, 0, 0, 0)")));
     const file = await page.inputValue("#map");
     const source = readFileSync(new URL(file, import.meta.url), "utf8");
     const expected = [...source.matchAll(/\|(R\d+)/g)].map(
@@ -206,6 +223,13 @@ try {
   assert.equal(await page.innerText("article h1"), "反应索引");
   await page.click("#flow");
   assert.equal(await page.locator("aside").isVisible(), false);
+  await page.selectOption("#theme", "system");
+  assert.notEqual(await scheme(), "dark");
+  await page.setViewportSize({ width: 320, height: 680 });
+  const picker = await page.locator("#theme").boundingBox();
+  const map = await page.locator("#map").boundingBox();
+  assert.ok(picker.x + picker.width <= 320 && map.x + map.width <= picker.x);
+  assert.ok(Math.abs(picker.y - map.y) < 4);
   const example = parse(
     "flowchart TD\n A e1@--> B\n B e2@<-->|酶| C\n %% @link e1 ./reactions/R20.md\n %% @link e2 ./edges/柠檬酸--异柠檬酸.md",
   );

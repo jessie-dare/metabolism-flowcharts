@@ -80,7 +80,8 @@ main {
 }
 #stage .flowchart-link:is(.hot, .selected, :focus),
 #stage .node:is(.hot, .selected) rect {
-  stroke: #008c80 !important;
+  --node-stroke: var(--highlight, #008c80);
+  stroke: var(--highlight, #008c80) !important;
   stroke-width: 3px !important;
   vector-effect: non-scaling-stroke;
 }
@@ -305,7 +306,7 @@ article h1 {
 .reading nav,
 .reading footer,
 .reading header label,
-.reading select {
+.reading #map {
   display: none;
 }
 .reading #search {
@@ -427,3 +428,36 @@ article h1 {
 #bubble[data-edge=right]::before { right: -10px; top: calc(var(--pointer) - 10px); transform: rotate(135deg); }
 #bubble[data-edge=top]::before { top: -10px; left: calc(var(--pointer) - 10px); transform: rotate(45deg); }
 #bubble[data-edge=bottom]::before { bottom: -10px; left: calc(var(--pointer) - 10px); transform: rotate(225deg); }
+
+#theme {
+  margin: 0;
+  width: auto;
+  order: 0;
+  font-size: 14px;
+  padding: 8px 5px;
+}
+@media (max-width: 630px) {
+  body:not(.reading) header {
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
+  }
+  header label {
+    grid-column: 2 / 4;
+  }
+  header #map {
+    grid-column: 1 / 4;
+    width: auto;
+  }
+  header #theme {
+    order: 2;
+    flex: none;
+  }
+  .reading #theme {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 360px) {
+  header #search, header .modes button {
+    padding-inline: 5px;
+  }
+}
