@@ -43,8 +43,11 @@
   --radius-xl: 22px;
 
   --tabs-h: 50px;
+  --atlas-tabs-h: 46px;
+  --chapter-top: calc(var(--tabs-h) + var(--atlas-tabs-h));
   --toolbar-h: 62px;
-  --header-h: calc(var(--tabs-h) + var(--toolbar-h));
+  --header-h: calc(var(--chapter-top) + var(--toolbar-h));
+  --wiki-sidebar: 260px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -149,23 +152,6 @@ header {
   padding: 0 clamp(10px, 2vw, 22px);
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-}
-.app-bar [role="tablist"] {
-  display: flex;
-  height: 100%;
-  margin-left: 12px;
-  overflow-x: auto;
-}
-.app-bar [role="tab"] {
-  flex: none;
-  padding: 0 14px;
-  border-radius: 0;
-  color: var(--text-2);
-  font-weight: 600;
-}
-.app-bar [aria-selected="true"] {
-  color: var(--accent-strong);
-  box-shadow: inset 0 -3px var(--accent);
 }
 .app-bar strong {
   font-size: 19px;
@@ -505,7 +491,7 @@ nav,
   z-index: 1;
 }
 nav {
-  left: 18px;
+  left: calc(var(--wiki-sidebar) + 18px);
   bottom: 18px;
   display: flex;
   align-items: center;
@@ -975,6 +961,7 @@ dialog::backdrop {
 @media (max-width: 700px) {
   :root {
     --tabs-h: 44px;
+    --atlas-tabs-h: 42px;
     --toolbar-h: 58px;
   }
   header {
@@ -1027,7 +1014,7 @@ dialog::backdrop {
     justify-self: start;
   }
   .map-field {
-    grid-column: 1 / 4;
+    grid-column: 1 / 5;
     grid-row: 2;
     width: 100%;
     margin-left: 0;
@@ -1063,7 +1050,7 @@ dialog::backdrop {
     flex-wrap: nowrap;
   }
   .reading aside {
-    inset: calc(var(--tabs-h) + 70px) 0 6px;
+    inset: calc(var(--tabs-h) + var(--atlas-tabs-h) + 70px) 0 6px;
     width: auto;
     margin: 0;
     border-radius: 0;
@@ -1073,6 +1060,12 @@ dialog::backdrop {
   }
   .reading article h1 {
     font-size: 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --wiki-sidebar: 0px;
   }
 }
 

@@ -1,5 +1,5 @@
 #tree-panel {
-  height: calc(100dvh - var(--tabs-h));
+  height: calc(100dvh - var(--chapter-top));
   font-variant-numeric: tabular-nums;
   --warning: #a35212;
 }

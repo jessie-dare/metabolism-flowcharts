@@ -19,6 +19,27 @@ try {
   await page.setContent(
     readFileSync(new URL("../dist/index.html", import.meta.url), "utf8"),
   );
+  assert.ok(await page.locator("#wiki-page").isVisible());
+  assert.equal(await page.locator("#atlas-chapter").isVisible(), false);
+  const sugarToggle = page.locator(
+    '.wiki-chapter[data-chapter="sugar"] .wiki-chapter-toggle',
+  );
+  await sugarToggle.click();
+  assert.equal(await sugarToggle.getAttribute("aria-expanded"), "false");
+  assert.equal(
+    await page.locator('.wiki-chapter[data-chapter="sugar"] .wiki-chapter-pages').isVisible(),
+    false,
+  );
+  await sugarToggle.click();
+  await page.locator('.wiki-page-link[data-page="glycolysis"]').click();
+  await page.waitForFunction(
+    () => document.body.dataset.wikiRoute === "glycolysis",
+  );
+  assert.match(await page.locator("#wiki-page").innerText(), /糖酵解与糖异生/);
+  assert.match(await page.locator("#wiki-page").innerText(), /规划中/);
+  assert.equal(await page.locator("#atlas-chapter").isVisible(), false);
+  await page.locator('.wiki-page-link[data-page="atlas"]').click();
+  await page.waitForFunction(() => document.body.dataset.wikiRoute === "atlas");
   const ready = async () => {
     await page.waitForSelector("#map:enabled");
     await page.waitForTimeout(160);
@@ -87,7 +108,8 @@ try {
   await figures.evaluateAll(images => Promise.all(images.map(img => img.decode())));
   assert.ok(await figures.evaluateAll(images => images.every(img => img.src.startsWith("data:image/svg+xml") && img.width <= img.parentElement.clientWidth)));
   assert.equal(await camera(), before);
-  await page.mouse.click(35, 150);
+  const canvasBox = await page.locator("#stage").boundingBox();
+  await page.mouse.click(canvasBox.x + 35, canvasBox.y + 40);
   const matrix = () => page.locator(".svg-pan-zoom_viewport").evaluate(el => {
     const { a, e, f } = el.transform.baseVal.getItem(0).matrix;
     return { scale: a, x: e, y: f };
@@ -290,8 +312,8 @@ try {
   await page.setViewportSize({ width: 320, height: 680 });
   const picker = await page.locator("#theme").boundingBox();
   const map = await page.locator("#map").boundingBox();
-  assert.ok(picker.x + picker.width <= 320 && map.x + map.width <= picker.x);
-  assert.ok(Math.abs(picker.y - map.y) < 4);
+  assert.ok(picker.x + picker.width <= 320 && map.x + map.width <= 320);
+  assert.ok(picker.y < map.y);
   await page.click("#search");
   await page.fill("dialog input", "丙酮酸 + CoA-SH + NAD⁺");
   await page.press("dialog input", "Enter");

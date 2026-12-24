@@ -125,7 +125,12 @@ export function setupSearch(
     if (e.target === dialog) dialog.close();
   };
   document.addEventListener("keydown", (e) => {
-    if (dialog.open || document.getElementById("atlas-panel")!.hidden) return;
+    if (
+      dialog.open ||
+      document.getElementById("atlas-panel")!.hidden ||
+      document.getElementById("atlas-chapter")!.hidden
+    )
+      return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       openSearch();

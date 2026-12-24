@@ -101,6 +101,8 @@ test("离线合成树交互与移动端", async () => {
     await p.setContent(
       readFileSync(new URL("../dist/index.html", import.meta.url), "utf8"),
     );
+    await p.locator('.wiki-page-link[data-page="atlas"]').click();
+    await p.waitForFunction(() => document.body.dataset.wikiRoute === "atlas");
     await p.waitForSelector("#map:enabled");
     const click = (selector) => p.locator(selector).first().click();
     const select = (label) =>

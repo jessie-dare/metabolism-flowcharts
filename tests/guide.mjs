@@ -20,6 +20,10 @@ test("图鉴从物质查合成与用途，反应逐项跳转，手动建树并�
     await page.setContent(
       readFileSync(new URL("../dist/index.html", import.meta.url), "utf8"),
     );
+    await page.locator('.wiki-page-link[data-page="atlas"]').click();
+    await page.waitForFunction(
+      () => document.body.dataset.wikiRoute === "atlas",
+    );
     const { data } = catalog(".");
     const db = indexDatabase(data);
     const guide = page.locator("#guide-panel");

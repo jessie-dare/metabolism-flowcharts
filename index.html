@@ -4,10 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <title>代谢图谱 · Mermaid Link</title>
+    <title>代谢图谱 · 学科 Wiki</title>
   </head>
   <body>
     <div class="app-bar">
+      <button id="wiki-menu" class="wiki-menu" aria-label="打开章节目录" aria-controls="wiki-sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
       <svg class="brand-logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
         <defs>
           <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
@@ -31,42 +36,9 @@
         </g>
       </svg>
       <strong>代谢图谱</strong>
-      <div role="tablist" aria-label="功能">
-        <button id="atlas-tab" role="tab" aria-selected="true" aria-controls="atlas-panel">代谢流程图</button>
-        <button id="tree-tab" role="tab" aria-selected="false" aria-controls="tree-panel">合成树</button>
-        <button id="guide-tab" role="tab" aria-selected="false" aria-controls="guide-panel">图鉴</button>
-      </div>
-    </div>
-    <div id="atlas-panel" role="tabpanel" aria-labelledby="atlas-tab">
-    <header>
-      <div class="modes" role="group" aria-label="阅读方式">
-        <button id="flow" aria-pressed="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3.5" width="6" height="4.5" rx="1.4" />
-            <rect x="15" y="9.5" width="6" height="4.5" rx="1.4" />
-            <rect x="3" y="16" width="6" height="4.5" rx="1.4" />
-            <path d="M9 5.75h3.2a2.8 2.8 0 0 1 2.8 2.8M9 18.25h3.2a2.8 2.8 0 0 0 2.8-2.8" />
-          </svg>
-          <span>流程图</span>
-        </button>
-        <button id="read" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6.5 3.5h6.2L18 8.8V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z" />
-            <path d="M12.7 3.5V9H18M9 13h6M9 17h4" />
-          </svg>
-          <span>文档</span>
-        </button>
-      </div>
-      <div class="map-field">
-        <select id="map" aria-label="代谢途径"></select>
-        <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </div>
-      <label class="switch" title="在流程图上显示 R 编号">
-        <input type="checkbox" id="ids" />
-        <span>显示编号</span>
-      </label>
+      <span class="wiki-badge">学科 Wiki</span>
+      <div id="wiki-crumb" class="wiki-crumb" aria-live="polite"></div>
+      <div class="wiki-app-spacer"></div>
       <div class="theme-field">
         <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -83,89 +55,136 @@
           <path d="m6 9 6 6 6-6" />
         </svg>
       </div>
-      <button id="search" aria-label="搜索文档">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10.5" cy="10.5" r="6.5" />
-          <path d="m15.5 15.5 4 4" />
-        </svg>
-        <span>搜索</span>
-        <kbd>⌘K</kbd>
-      </button>
-    </header>
-    <dialog aria-label="搜索文档">
-      <div class="search-shell">
-        <div class="search-bar">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m15.5 15.5 4 4" />
-          </svg>
-          <input
-            type="search"
-            aria-label="搜索反应或节点"
-            placeholder="搜索代谢物、酶名或 R 编号"
-          />
-          <kbd>Esc</kbd>
-          <button class="icon-btn" aria-label="关闭搜索">×</button>
-        </div>
-        <section></section>
-        <div class="search-meta">
-          <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
-          <span><kbd>Enter</kbd> 打开</span>
-        </div>
-      </div>
-    </dialog>
-    <main id="stage"></main>
-    <nav aria-label="缩放控制">
-      <button id="minus" aria-label="缩小" title="缩小">−</button>
-      <button id="reset" title="适应窗口">全图</button>
-      <button id="plus" aria-label="放大" title="放大">＋</button>
-    </nav>
-    <footer>点击节点、箭头或酶名查看详情 · 滚轮缩放 · 拖动平移</footer>
-    <div id="bubble"><aside hidden>
-      <div class="bar">
-        <button id="back" class="ghost">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14.5 5.5 8 12l6.5 6.5" />
-          </svg>
-          返回
-        </button>
-        <button id="origin" class="ghost">
-          新标签页 <span aria-hidden="true">↗</span>
-        </button>
-        <button id="close" class="icon-btn" aria-label="关闭">×</button>
-      </div>
-      <div id="library">
-        <button id="reactions">反应索引</button>
-        <button id="nodes">节点索引</button>
-        <button id="inspect" hidden>查看图鉴</button>
-      </div>
-      <article></article>
-    </aside></div>
-    <div id="tip" hidden></div>
     </div>
-    <div id="tree-panel" role="tabpanel" aria-labelledby="tree-tab" hidden></div>
-    <div id="guide-panel" role="tabpanel" aria-labelledby="guide-tab" hidden>
-      <div class="gd-browser">
-        <div class="gd-tools">
-          <div class="modes" role="group" aria-label="图鉴分类">
-            <button id="gd-compounds" aria-pressed="true">化合物</button>
-            <button id="gd-reactions" aria-pressed="false">反应</button>
-          </div>
-          <label class="gd-search">
-            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
-              <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4 4" />
-            </svg>
-            <input id="gd-query" type="search" aria-label="搜索图鉴" placeholder="搜索名称、别名、分子式或酶名" />
-          </label>
-        </div>
-        <div class="gd-filters" role="group" aria-label="筛选图鉴"></div>
-        <div class="gd-meta">
-          <span role="status"></span>
-          <span class="gd-keys">指向化合物　<kbd>R</kbd> 合成方式　<kbd>U</kbd> 用途　<kbd>T</kbd> 新建合成树</span>
-        </div>
-        <div class="gd-grid" aria-label="图鉴列表"></div>
+    <div class="wiki-layout">
+      <div id="wiki-sidebar" class="wiki-sidebar" role="navigation" aria-label="Wiki 章节目录">
+        <div id="wiki-nav" class="wiki-nav"></div>
       </div>
-      <section class="gd-detail" aria-label="条目详情" hidden></section>
+      <div id="wiki-backdrop" class="wiki-backdrop" hidden></div>
+      <div class="wiki-main">
+        <section id="wiki-page" class="wiki-page" hidden></section>
+        <section id="atlas-chapter" class="atlas-chapter" hidden>
+          <div class="atlas-tabbar" role="tablist" aria-label="代谢图谱功能">
+            <button id="atlas-tab" role="tab" aria-selected="true" aria-controls="atlas-panel">代谢流程图</button>
+            <button id="tree-tab" role="tab" aria-selected="false" aria-controls="tree-panel">合成树</button>
+            <button id="guide-tab" role="tab" aria-selected="false" aria-controls="guide-panel">图鉴</button>
+          </div>
+          <div id="atlas-panel" role="tabpanel" aria-labelledby="atlas-tab">
+            <header>
+              <div class="modes" role="group" aria-label="阅读方式">
+                <button id="flow" aria-pressed="true">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3.5" width="6" height="4.5" rx="1.4" />
+                    <rect x="15" y="9.5" width="6" height="4.5" rx="1.4" />
+                    <rect x="3" y="16" width="6" height="4.5" rx="1.4" />
+                    <path d="M9 5.75h3.2a2.8 2.8 0 0 1 2.8 2.8M9 18.25h3.2a2.8 2.8 0 0 0 2.8-2.8" />
+                  </svg>
+                  <span>流程图</span>
+                </button>
+                <button id="read" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6.5 3.5h6.2L18 8.8V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V4a.5.5 0 0 1 .5-.5Z" />
+                    <path d="M12.7 3.5V9H18M9 13h6M9 17h4" />
+                  </svg>
+                  <span>文档</span>
+                </button>
+              </div>
+              <div class="map-field">
+                <select id="map" aria-label="代谢途径"></select>
+                <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+              <label class="switch" title="在流程图上显示 R 编号">
+                <input type="checkbox" id="ids" />
+                <span>显示编号</span>
+              </label>
+              <button id="search" aria-label="搜索文档">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m15.5 15.5 4 4" />
+                </svg>
+                <span>搜索</span>
+                <kbd>⌘K</kbd>
+              </button>
+            </header>
+            <dialog aria-label="搜索文档">
+              <div class="search-shell">
+                <div class="search-bar">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" />
+                    <path d="m15.5 15.5 4 4" />
+                  </svg>
+                  <input
+                    type="search"
+                    aria-label="搜索反应或节点"
+                    placeholder="搜索代谢物、酶名或 R 编号"
+                  />
+                  <kbd>Esc</kbd>
+                  <button class="icon-btn" aria-label="关闭搜索">×</button>
+                </div>
+                <section></section>
+                <div class="search-meta">
+                  <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+                  <span><kbd>Enter</kbd> 打开</span>
+                </div>
+              </div>
+            </dialog>
+            <main id="stage"></main>
+            <nav aria-label="缩放控制">
+              <button id="minus" aria-label="缩小" title="缩小">−</button>
+              <button id="reset" title="适应窗口">全图</button>
+              <button id="plus" aria-label="放大" title="放大">＋</button>
+            </nav>
+            <footer>点击节点、箭头或酶名查看详情 · 滚轮缩放 · 拖动平移</footer>
+            <div id="bubble"><aside hidden>
+              <div class="bar">
+                <button id="back" class="ghost">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M14.5 5.5 8 12l6.5 6.5" />
+                  </svg>
+                  返回
+                </button>
+                <button id="origin" class="ghost">
+                  新标签页 <span aria-hidden="true">↗</span>
+                </button>
+                <button id="close" class="icon-btn" aria-label="关闭">×</button>
+              </div>
+              <div id="library">
+                <button id="reactions">反应索引</button>
+                <button id="nodes">节点索引</button>
+                <button id="inspect" hidden>查看图鉴</button>
+              </div>
+              <article></article>
+            </aside></div>
+            <div id="tip" hidden></div>
+          </div>
+          <div id="tree-panel" role="tabpanel" aria-labelledby="tree-tab" hidden></div>
+          <div id="guide-panel" role="tabpanel" aria-labelledby="guide-tab" hidden>
+            <div class="gd-browser">
+              <div class="gd-tools">
+                <div class="modes" role="group" aria-label="图鉴分类">
+                  <button id="gd-compounds" aria-pressed="true">化合物</button>
+                  <button id="gd-reactions" aria-pressed="false">反应</button>
+                </div>
+                <label class="gd-search">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 4 4" />
+                  </svg>
+                  <input id="gd-query" type="search" aria-label="搜索图鉴" placeholder="搜索名称、别名、分子式或酶名" />
+                </label>
+              </div>
+              <div class="gd-filters" role="group" aria-label="筛选图鉴"></div>
+              <div class="gd-meta">
+                <span role="status"></span>
+                <span class="gd-keys">指向化合物　<kbd>R</kbd> 合成方式　<kbd>U</kbd> 用途　<kbd>T</kbd> 新建合成树</span>
+              </div>
+              <div class="gd-grid" aria-label="图鉴列表"></div>
+            </div>
+            <section class="gd-detail" aria-label="条目详情" hidden></section>
+          </div>
+        </section>
+      </div>
     </div>
     <script type="module" src="./renderer/main.ts"></script>
   </body>

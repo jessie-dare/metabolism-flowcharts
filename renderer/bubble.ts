@@ -19,7 +19,7 @@ export function createBubble(box: HTMLElement, stage: HTMLElement) {
     const r = anchor();
     const bounds = stage.getBoundingClientRect();
     const top = bounds.top + 12, bottom = bounds.bottom - 12;
-    const left = 12, right = bounds.right - 12;
+    const left = bounds.left + 12, right = bounds.right - 12;
     const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(v, max));
     const cx = clamp(r.left + r.width / 2, left, right);
     const cy = clamp(r.top + r.height / 2, top, bottom);
@@ -36,7 +36,14 @@ export function createBubble(box: HTMLElement, stage: HTMLElement) {
     const side = east || west;
     const below = bottom - r.bottom >= r.top - top;
     const space = below ? bottom - r.bottom : r.top - top;
-    const height = Math.min(reaction ? 560 : 482, bottom - top, side ? Infinity : Math.max(180, space - gap));
+    const narrow = right - left < 500;
+    // On narrow screens the bubble is the main reading surface; allow it to
+    // use the whole canvas height instead of stopping at the anchor's edge.
+    const height = Math.min(
+      reaction ? 560 : 482,
+      bottom - top,
+      side ? Infinity : narrow ? bottom - top : Math.max(180, space - gap),
+    );
     const edge = east ? "left" : west ? "right" : below ? "top" : "bottom";
     box.dataset.edge = edge;
     box.style.width = width + "px";

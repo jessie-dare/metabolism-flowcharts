@@ -2,6 +2,7 @@ import { setupGuide } from "./guide.ts";
 import { indexDatabase } from "./database/index.ts";
 import { setupTree } from "./tree/ui.ts";
 import { setupTabs } from "./tabs.ts";
+import { setupWiki } from "./wiki.ts";
 import { anchorFor, createBubble } from "./bubble.ts";
 import { layoutReaction, plainFormula, linkEquation } from "./equation.ts";
 import { setupSearch } from "./search.ts";
@@ -18,7 +19,7 @@ import "./theme.css";
 import "./zoom.js";
 import zoomScript from "./zoom.js?raw";
 
-setupTabs(document.querySelector<HTMLElement>('.app-bar [role="tablist"]')!);
+setupTabs(document.querySelector<HTMLElement>('.atlas-tabbar[role="tablist"]')!);
 
 const diagrams = import.meta.glob<string>("../diagrams/*.mmd", {
   query: "?raw",
@@ -272,7 +273,7 @@ stage.onclick = (e) => {
 };
 get("#close").onclick = close;
 document.onkeydown = (e) => {
-  if (get("#atlas-panel").hidden) return;
+  if (get("#atlas-panel").hidden || get("#atlas-chapter").hidden) return;
   if (e.key === "Escape" && !document.querySelector("dialog[open]")) close();
 };
 get("#plus").onclick = () => view?.zoom(1.25);
@@ -399,6 +400,25 @@ async function draw() {
   }
 }
 map.onchange = ids.onchange = draw;
-draw().then(() => {
-  if (location.hash === "#markdown") mode(true);
+let drawn = false;
+function ensureDrawn() {
+  if (drawn) return Promise.resolve();
+  drawn = true;
+  return draw();
+}
+setupWiki({
+  stats: {
+    diagrams: Object.keys(diagrams).length,
+    compounds: data.compounds.length,
+    reactions: data.reactions.length,
+  },
+  onRoute(page) {
+    if (page === "atlas") {
+      ensureDrawn().then(() => {
+        if (location.hash === "#markdown") mode(true);
+      });
+    } else if (document.body.classList.contains("reading")) {
+      close();
+    }
+  },
 });
